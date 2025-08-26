@@ -1,0 +1,674 @@
+---
+title: "R Strings - Text Manipulation and Operations"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 📄 R Strings - Mastering Text Data
+
+## Introduction
+
+Strings (text data) are fundamental in programming and data analysis. Whether you're cleaning datasets, analyzing text, or creating reports, understanding string manipulation is essential. R provides powerful tools for working with text data, from basic operations to advanced pattern matching. This tutorial will teach you everything about strings in R.
+
+## Creating Strings
+
+### 📝 Basic String Creation
+
+```{r string_creation}
+cat("=== Basic String Creation ===\n")
+
+# Single quotes
+string1 <- 'Hello World'
+cat("Single quotes:", string1, "\n")
+
+# Double quotes
+string2 <- "Hello World"
+cat("Double quotes:", string2, "\n")
+
+# Quotes within strings
+string3 <- "It's a beautiful day"
+string4 <- 'He said "Hello there"'
+cat("Quote within string:", string3, "\n")
+cat("Double quote within string:", string4, "\n")
+
+# Empty string
+empty_string <- ""
+cat("Empty string length:", nchar(empty_string), "\n")
+
+# Multi-word strings
+full_name <- "John Michael Smith"
+address <- "123 Main Street, New York, NY"
+cat("Full name:", full_name, "\n")
+cat("Address:", address, "\n")
+
+# String vectors
+colors <- c("red", "green", "blue", "yellow")
+cat("Color vector:", colors, "\n")
+```
+
+### 🔗 String Concatenation
+
+```{r string_concatenation}
+cat("=== String Concatenation ===\n")
+
+# Using paste() function
+first_name <- "John"
+last_name <- "Doe"
+full_name <- paste(first_name, last_name)
+cat("Full name with paste():", full_name, "\n")
+
+# Custom separator
+full_name_comma <- paste(last_name, first_name, sep = ", ")
+cat("Last, First format:", full_name_comma, "\n")
+
+# Multiple strings
+greeting <- paste("Hello", "my", "name", "is", first_name)
+cat("Multiple words:", greeting, "\n")
+
+# paste0() - no separator
+filename <- paste0("data_", "2024", "_", "report", ".csv")
+cat("Filename:", filename, "\n")
+
+# Vector concatenation
+cities <- c("New York", "Los Angeles", "Chicago")
+states <- c("NY", "CA", "IL")
+locations <- paste(cities, states, sep = ", ")
+cat("City, State combinations:", locations, "\n")
+
+# Collapse vector into single string
+all_cities <- paste(cities, collapse = " | ")
+cat("All cities combined:", all_cities, "\n")
+```
+
+## String Properties
+
+### 📏 String Length and Information
+
+```{r string_properties}
+cat("=== String Properties ===\n")
+
+# String length
+text <- "Hello, World!"
+length_text <- nchar(text)
+cat("Text:", text, "\n")
+cat("Length:", length_text, "\n")
+
+# Multiple strings
+sentences <- c("Short", "This is longer", "This is the longest sentence here")
+lengths <- nchar(sentences)
+
+for(i in 1:length(sentences)) {
+  cat("'", sentences[i], "' has", lengths[i], "characters\n")
+}
+
+# String information
+sample_text <- "The Quick Brown Fox Jumps Over The Lazy Dog"
+cat("\nSample text:", sample_text, "\n")
+cat("Number of characters:", nchar(sample_text), "\n")
+cat("Number of words:", length(strsplit(sample_text, " ")[[1]]), "\n")
+
+# Check string properties
+cat("\n=== String Type Checking ===\n")
+mixed_data <- c("123", "abc", "45.67", "TRUE")
+
+for(text in mixed_data) {
+  cat("'", text, "':", 
+      "Is character:", is.character(text),
+      ", Can be numeric:", !is.na(as.numeric(text)), "\n")
+}
+```
+
+## String Manipulation
+
+### ✂️ Substring Operations
+
+```{r substring_operations}
+cat("=== Substring Operations ===\n")
+
+# Extract substring
+full_text <- "R Programming is Amazing"
+cat("Original text:", full_text, "\n")
+
+# substr() function
+first_word <- substr(full_text, 1, 1)  # First character
+programming <- substr(full_text, 3, 13)  # "Programming"
+last_part <- substr(full_text, 15, nchar(full_text))  # "is Amazing"
+
+cat("First character:", first_word, "\n")
+cat("Middle part:", programming, "\n")
+cat("Last part:", last_part, "\n")
+
+# substring() function (vectorized)
+positions <- c(1, 3, 15)
+lengths <- c(1, 11, 10)
+parts <- substring(full_text, positions, positions + lengths - 1)
+cat("Multiple substrings:", parts, "\n")
+
+# Extract file extensions
+filenames <- c("document.pdf", "image.jpg", "data.csv", "script.R")
+extensions <- substring(filenames, 
+                       regexpr("\\.", filenames) + 1,
+                       nchar(filenames))
+cat("\nFilenames:", filenames, "\n")
+cat("Extensions:", extensions, "\n")
+```
+
+### 🔄 String Modification
+
+```{r string_modification}
+cat("=== String Modification ===\n")
+
+# Change case
+original <- "Hello World Programming"
+cat("Original:", original, "\n")
+cat("Uppercase:", toupper(original), "\n")
+cat("Lowercase:", tolower(original), "\n")
+
+# Proper case (title case)
+proper_case <- tools::toTitleCase(tolower(original))
+cat("Title case:", proper_case, "\n")
+
+# Replace characters/words
+text_with_typos <- "Helo Wrold! This has mistakse."
+corrected <- gsub("Helo", "Hello", text_with_typos)
+corrected <- gsub("Wrold", "World", corrected)  
+corrected <- gsub("mistakse", "mistakes", corrected)
+cat("\nOriginal with typos:", text_with_typos, "\n")
+cat("Corrected text:", corrected, "\n")
+
+# Replace patterns
+phone_numbers <- c("123-456-7890", "987-654-3210", "555-123-4567")
+formatted_phones <- gsub("-", ".", phone_numbers)
+cat("\nOriginal phones:", phone_numbers, "\n")
+cat("Formatted phones:", formatted_phones, "\n")
+
+# Remove characters
+messy_text <- "   Remove   extra   spaces   "
+cleaned <- gsub("\\s+", " ", messy_text)  # Multiple spaces to single
+cleaned <- trimws(cleaned)  # Remove leading/trailing spaces
+cat("\nMessy text: '", messy_text, "'\n")
+cat("Cleaned text: '", cleaned, "'\n")
+```
+
+## String Searching and Pattern Matching
+
+### 🔍 Finding Text
+
+```{r string_searching}
+cat("=== String Searching ===\n")
+
+# Simple text search
+fruits <- c("apple", "banana", "orange", "grape", "pineapple")
+cat("Fruits:", fruits, "\n")
+
+# Check if string contains pattern
+has_apple <- grepl("apple", fruits)
+cat("Contains 'apple':", has_apple, "\n")
+
+# Find position of pattern
+apple_positions <- gregexpr("apple", fruits)
+cat("Position of 'apple' in each fruit:\n")
+for(i in 1:length(fruits)) {
+  pos <- apple_positions[[i]][1]
+  if(pos > 0) {
+    cat("  ", fruits[i], ": position", pos, "\n")
+  } else {
+    cat("  ", fruits[i], ": not found\n")
+  }
+}
+
+# Extract matching strings
+fruits_with_a <- fruits[grepl("a", fruits)]
+cat("\nFruits containing 'a':", fruits_with_a, "\n")
+
+# Case-insensitive search
+names <- c("John", "jane", "ALICE", "bob")
+names_with_j <- names[grepl("j", names, ignore.case = TRUE)]
+cat("Names starting with 'j' (any case):", names_with_j, "\n")
+```
+
+### 🎯 Regular Expressions
+
+```{r regular_expressions}
+cat("=== Regular Expressions ===\n")
+
+# Email validation pattern
+emails <- c("user@example.com", "invalid-email", "test@domain.org", "bad@", "@domain.com")
+email_pattern <- "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+valid_emails <- grepl(email_pattern, emails)
+
+cat("Email validation:\n")
+for(i in 1:length(emails)) {
+  cat("  ", emails[i], ":", ifelse(valid_emails[i], "✓ Valid", "✗ Invalid"), "\n")
+}
+
+# Extract numbers from text
+text_with_numbers <- c("Price: $25.99", "Age: 30 years", "Score: 95.5%", "No numbers here")
+number_pattern <- "\\d+\\.?\\d*"
+numbers <- regmatches(text_with_numbers, regexpr(number_pattern, text_with_numbers))
+
+cat("\nExtract numbers from text:\n")
+for(i in 1:length(text_with_numbers)) {
+  num <- if(length(numbers) >= i && numbers[i] != "") numbers[i] else "None"
+  cat("  '", text_with_numbers[i], "' -> ", num, "\n")
+}
+
+# Phone number formatting
+phone_numbers <- c("1234567890", "123-456-7890", "(123) 456-7890", "123.456.7890")
+clean_phones <- gsub("[^0-9]", "", phone_numbers)  # Remove non-digits
+formatted_phones <- paste0("(", substr(clean_phones, 1, 3), ") ",
+                          substr(clean_phones, 4, 6), "-",
+                          substr(clean_phones, 7, 10))
+
+cat("\nPhone number formatting:\n")
+for(i in 1:length(phone_numbers)) {
+  cat("  ", phone_numbers[i], "->", formatted_phones[i], "\n")
+}
+```
+
+## String Splitting and Joining
+
+### ✂️ String Splitting
+
+```{r string_splitting}
+cat("=== String Splitting ===\n")
+
+# Split by delimiter
+csv_data <- "apple,banana,orange,grape"
+fruits <- strsplit(csv_data, ",")[[1]]
+cat("CSV data:", csv_data, "\n")
+cat("Split into fruits:", fruits, "\n")
+
+# Split sentences into words
+sentence <- "The quick brown fox jumps over the lazy dog"
+words <- strsplit(sentence, " ")[[1]]
+cat("\nSentence:", sentence, "\n")
+cat("Words:", words, "\n")
+cat("Word count:", length(words), "\n")
+
+# Split multiple strings
+addresses <- c("123 Main St, New York, NY", "456 Oak Ave, Los Angeles, CA")
+address_parts <- strsplit(addresses, ", ")
+
+cat("\nAddress splitting:\n")
+for(i in 1:length(addresses)) {
+  parts <- address_parts[[i]]
+  cat("  Address", i, ":\n")
+  cat("    Street:", parts[1], "\n")
+  cat("    City:", parts[2], "\n")
+  cat("    State:", parts[3], "\n")
+}
+
+# Split by pattern (regular expression)
+mixed_text <- "word1;word2,word3:word4"
+words_mixed <- strsplit(mixed_text, "[;,:]+")[[1]]
+cat("\nMixed delimiters:", mixed_text, "\n")
+cat("Split result:", words_mixed, "\n")
+```
+
+### 🔗 String Joining
+
+```{r string_joining}
+cat("=== String Joining ===\n")
+
+# Join vector elements
+fruits <- c("apple", "banana", "orange")
+fruits_sentence <- paste(fruits, collapse = ", ")
+fruits_list <- paste(fruits, collapse = " and ")
+
+cat("Fruits vector:", fruits, "\n")
+cat("Comma separated:", fruits_sentence, "\n")
+cat("Natural language:", fruits_list, "\n")
+
+# Create formatted strings
+names <- c("Alice", "Bob", "Charlie")
+ages <- c(25, 30, 35)
+cities <- c("New York", "London", "Tokyo")
+
+profiles <- paste(names, "is", ages, "years old and lives in", cities)
+
+cat("\nPersonal profiles:\n")
+for(profile in profiles) {
+  cat("  ", profile, "\n")
+}
+
+# HTML-like formatting
+products <- c("Laptop", "Mouse", "Keyboard")
+prices <- c(999.99, 29.99, 89.99)
+html_list <- paste0("<li>", products, " - $", prices, "</li>")
+
+cat("\nHTML product list:\n")
+for(item in html_list) {
+  cat("  ", item, "\n")
+}
+```
+
+## Advanced String Operations
+
+### 🛠️ Text Processing
+
+```{r text_processing}
+cat("=== Advanced Text Processing ===\n")
+
+# Read and process a paragraph
+paragraph <- "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."
+
+# Basic text analysis
+words <- strsplit(paragraph, "\\s+")[[1]]
+sentences <- strsplit(paragraph, "\\.")[[1]]
+word_count <- length(words)
+sentence_count <- length(sentences[sentences != ""])
+char_count <- nchar(paragraph)
+
+cat("Text analysis:\n")
+cat("  Characters:", char_count, "\n")
+cat("  Words:", word_count, "\n") 
+cat("  Sentences:", sentence_count, "\n")
+cat("  Average words per sentence:", round(word_count/sentence_count, 1), "\n")
+
+# Word frequency
+word_freq <- table(tolower(gsub("[^a-zA-Z]", "", words)))
+word_freq <- word_freq[word_freq > 0]
+word_freq <- sort(word_freq, decreasing = TRUE)
+
+cat("\nTop 5 most frequent words:\n")
+print(head(word_freq, 5))
+
+# Find longest words
+word_lengths <- nchar(words)
+longest_words <- words[word_lengths == max(word_lengths)]
+cat("\nLongest word(s) (", max(word_lengths), " characters):", longest_words, "\n")
+```
+
+### 📋 String Formatting
+
+```{r string_formatting}
+cat("=== String Formatting ===\n")
+
+# sprintf() formatting
+name <- "Alice"
+age <- 28
+salary <- 75000.50
+
+formatted1 <- sprintf("Name: %s, Age: %d, Salary: $%.2f", name, age, salary)
+cat("Formatted string:", formatted1, "\n")
+
+# Different format specifiers
+numbers <- c(1, 12, 123, 1234)
+cat("\nNumber formatting:\n")
+for(num in numbers) {
+  cat("  Original:", num, 
+      "| Fixed width:", sprintf("%5d", num),
+      "| Zero padded:", sprintf("%04d", num), "\n")
+}
+
+# Percentage formatting
+scores <- c(0.85, 0.92, 0.78, 0.96)
+percentages <- sprintf("%.1f%%", scores * 100)
+cat("\nScores as percentages:", percentages, "\n")
+
+# Scientific notation
+large_numbers <- c(1000000, 2500000, 7800000000)
+scientific <- sprintf("%.2e", large_numbers)
+cat("\nLarge numbers in scientific notation:\n")
+for(i in 1:length(large_numbers)) {
+  cat("  ", format(large_numbers[i], big.mark = ","), "->", scientific[i], "\n")
+}
+```
+
+## String Validation and Cleaning
+
+### ✅ Data Validation
+
+```{r string_validation}
+cat("=== String Validation ===\n")
+
+# Validate different data types
+test_data <- c("123", "45.67", "abc123", "TRUE", "", " ")
+
+cat("Data validation:\n")
+for(item in test_data) {
+  is_numeric <- !is.na(as.numeric(item))
+  is_integer <- grepl("^\\d+$", item)
+  is_empty <- item == "" || trimws(item) == ""
+  
+  cat("  '", item, "':")
+  cat(" Numeric:", is_numeric)
+  cat(", Integer:", is_integer) 
+  cat(", Empty:", is_empty, "\n")
+}
+
+# Password validation
+passwords <- c("password123", "P@ssw0rd!", "weak", "StrongP@ssw0rd123")
+password_pattern <- "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z\\d]).{8,}$"
+
+cat("\nPassword validation (requires: 8+ chars, upper, lower, digit, special):\n")
+for(pwd in passwords) {
+  is_valid <- grepl(password_pattern, pwd)
+  cat("  '", pwd, "':", ifelse(is_valid, "✓ Strong", "✗ Weak"), "\n")
+}
+```
+
+### 🧹 Data Cleaning
+
+```{r data_cleaning}
+cat("=== Data Cleaning ===\n")
+
+# Messy dataset simulation
+messy_names <- c("  John Doe  ", "JANE SMITH", "bob johnson", "  ALICE BROWN  ")
+messy_emails <- c("john@EXAMPLE.com", "Jane@Domain.Com", "BOB@test.net", "alice@WORK.org")
+
+cat("Original messy data:\n")
+cat("Names:", messy_names, "\n")
+cat("Emails:", messy_emails, "\n")
+
+# Clean names
+clean_names <- trimws(messy_names)  # Remove whitespace
+clean_names <- tools::toTitleCase(tolower(clean_names))  # Proper case
+
+# Clean emails  
+clean_emails <- trimws(tolower(messy_emails))  # Lowercase and trim
+
+cat("\nCleaned data:\n")
+cat("Names:", clean_names, "\n")
+cat("Emails:", clean_emails, "\n")
+
+# Remove special characters
+text_with_specials <- c("Hello@World!", "Test#Data$", "Clean&Simple")
+clean_text <- gsub("[^a-zA-Z0-9 ]", "", text_with_specials)
+
+cat("\nSpecial character removal:\n")
+for(i in 1:length(text_with_specials)) {
+  cat("  '", text_with_specials[i], "' -> '", clean_text[i], "'\n")
+}
+
+# Standardize formats
+phone_variations <- c("123-456-7890", "(123) 456-7890", "123.456.7890", "1234567890")
+standardized_phones <- gsub("[^0-9]", "", phone_variations)
+standardized_phones <- paste0("(", substr(standardized_phones, 1, 3), ") ",
+                             substr(standardized_phones, 4, 6), "-",
+                             substr(standardized_phones, 7, 10))
+
+cat("\nPhone number standardization:\n")
+for(i in 1:length(phone_variations)) {
+  cat("  ", phone_variations[i], "->", standardized_phones[i], "\n")
+}
+```
+
+## Practical Applications
+
+### 📊 Text Analysis Example
+
+```{r text_analysis_example}
+cat("=== Practical Text Analysis ===\n")
+
+# Simulate customer reviews
+reviews <- c(
+  "Great product! Highly recommended. Excellent quality and fast shipping.",
+  "Poor quality. Would not recommend. Shipping was slow.",
+  "Average product. Nothing special but gets the job done.",
+  "Excellent service! Great quality and amazing customer support!",
+  "Terrible experience. Product broke immediately. Poor customer service."
+)
+
+# Analyze sentiment (simple approach)
+positive_words <- c("great", "excellent", "amazing", "recommended", "quality", "fast")
+negative_words <- c("poor", "terrible", "slow", "broke", "bad", "worst")
+
+sentiment_scores <- numeric(length(reviews))
+
+for(i in 1:length(reviews)) {
+  review_lower <- tolower(reviews[i])
+  
+  positive_count <- sum(sapply(positive_words, function(word) {
+    length(gregexpr(word, review_lower)[[1]]) - (gregexpr(word, review_lower)[[1]][1] == -1)
+  }))
+  
+  negative_count <- sum(sapply(negative_words, function(word) {
+    length(gregexpr(word, review_lower)[[1]]) - (gregexpr(word, review_lower)[[1]][1] == -1)
+  }))
+  
+  sentiment_scores[i] <- positive_count - negative_count
+}
+
+cat("Review sentiment analysis:\n")
+for(i in 1:length(reviews)) {
+  sentiment <- if(sentiment_scores[i] > 0) "Positive" else if(sentiment_scores[i] < 0) "Negative" else "Neutral"
+  cat("Review", i, "(", sentiment, "):\n")
+  cat("  '", substr(reviews[i], 1, 50), "...'\n")
+  cat("  Score:", sentiment_scores[i], "\n\n")
+}
+```
+
+### 📁 File Processing Example
+
+```{r file_processing_example}
+cat("=== File Processing Example ===\n")
+
+# Simulate file processing
+filenames <- c("report_2024_01.pdf", "data_backup_2024.csv", 
+               "image_vacation_2023.jpg", "script_analysis.R",
+               "presentation_final_v2.pptx")
+
+# Extract file information
+file_info <- data.frame(
+  filename = filenames,
+  extension = substring(filenames, regexpr("\\.", filenames) + 1),
+  name_only = substring(filenames, 1, regexpr("\\.", filenames) - 1),
+  has_date = grepl("20\\d{2}", filenames),
+  file_type = "",
+  stringsAsFactors = FALSE
+)
+
+# Categorize by extension
+for(i in 1:nrow(file_info)) {
+  ext <- file_info$extension[i]
+  file_info$file_type[i] <- switch(ext,
+    "pdf" = "Document",
+    "csv" = "Data", 
+    "jpg" = "Image",
+    "R" = "Script",
+    "pptx" = "Presentation",
+    "Other"
+  )
+}
+
+cat("File analysis:\n")
+print(file_info)
+
+# Summary statistics
+cat("\nFile type distribution:\n")
+print(table(file_info$file_type))
+
+cat("\nFiles with dates:", sum(file_info$has_date), "out of", nrow(file_info), "\n")
+```
+
+## Best Practices and Summary
+
+### ✅ String Best Practices
+
+```{r string_best_practices}
+cat("=== String Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Performance", "Safety", "Readability", "Maintenance", "Validation"),
+  Practice = c(
+    "Use vectorized operations when possible",
+    "Validate input strings before processing", 
+    "Use meaningful variable names for text",
+    "Use regular expressions for complex patterns",
+    "Always handle edge cases (empty, NULL)"
+  ),
+  Example = c(
+    "gsub() on vectors vs. loops",
+    "Check is.character() and !is.na()",
+    "user_email not ue", 
+    "Email pattern: ^[a-zA-Z0-9._%+-]+@...",
+    "Handle '', NA, NULL cases"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common String Mistakes to Avoid ===\n")
+mistakes <- c(
+  "Not handling missing or empty strings",
+  "Forgetting case sensitivity in comparisons",
+  "Using wrong escape characters in regex",
+  "Not trimming whitespace before processing",
+  "Assuming all text data is clean"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Strings are created with single or double quotes",
+  "Use paste() and paste0() for concatenation", 
+  "nchar() gives string length, not length()",
+  "Regular expressions are powerful for pattern matching",
+  "Always validate and clean text data",
+  "Use vectorized string functions when possible",
+  "trimws() removes leading/trailing whitespace",
+  "Case sensitivity matters in string operations"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Useful string functions summary
+cat("\n=== Essential String Functions ===\n")
+string_functions <- data.frame(
+  Function = c("nchar()", "paste()", "substr()", "strsplit()", "gsub()", "grepl()", "toupper()", "trimws()"),
+  Purpose = c("Get length", "Concatenate", "Extract part", "Split string", "Replace pattern", "Find pattern", "Change case", "Remove spaces"),
+  Example = c("nchar('hello')", "paste('a','b')", "substr('hello',1,2)", "strsplit('a,b',',')", "gsub('old','new',x)", "grepl('pat',x)", "toupper('hello')", "trimws(' text ')"),
+  stringsAsFactors = FALSE
+)
+
+print(string_functions)
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Math](./R_Math.Rmd) - Mathematical operations in R
+- **Next**: [R Booleans](./R_Booleans.Rmd) - Logical values and operations
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice these string operations with real text data to become proficient in text manipulation!* 🚀

@@ -1,0 +1,705 @@
+---
+title: "R Operators - Complete Guide to R Operators"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# ⚙️ R Operators - Your Programming Toolkit
+
+## Introduction
+
+Operators are the symbols that tell R to perform specific operations on data. They are the building blocks of R expressions and are essential for calculations, comparisons, logical operations, and data manipulation. Understanding operators thoroughly will make you proficient in writing efficient R code. This tutorial covers all types of operators in R with practical examples.
+
+## Arithmetic Operators
+
+### ➕ Basic Arithmetic Operations
+
+```{r arithmetic_operators}
+cat("=== Arithmetic Operators ===\n")
+
+# Basic arithmetic with scalars
+a <- 15
+b <- 4
+
+cat("a =", a, ", b =", b, "\n\n")
+
+# Addition
+result_add <- a + b
+cat("Addition: a + b =", a, "+", b, "=", result_add, "\n")
+
+# Subtraction
+result_sub <- a - b
+cat("Subtraction: a - b =", a, "-", b, "=", result_sub, "\n")
+
+# Multiplication  
+result_mult <- a * b
+cat("Multiplication: a * b =", a, "*", b, "=", result_mult, "\n")
+
+# Division
+result_div <- a / b
+cat("Division: a / b =", a, "/", b, "=", result_div, "\n")
+
+# Integer division
+result_intdiv <- a %/% b
+cat("Integer division: a %/% b =", a, "%/%", b, "=", result_intdiv, "\n")
+
+# Modulus (remainder)
+result_mod <- a %% b
+cat("Modulus: a %% b =", a, "%%", b, "=", result_mod, "\n")
+
+# Exponentiation
+result_exp1 <- a ^ b
+result_exp2 <- a ** b  # Alternative syntax
+cat("Exponentiation: a ^ b =", a, "^", b, "=", result_exp1, "\n")
+cat("Alternative: a ** b =", a, "**", b, "=", result_exp2, "\n")
+```
+
+### 🔢 Vector Arithmetic
+
+```{r vector_arithmetic}
+cat("=== Vector Arithmetic ===\n")
+
+# Vector operations (element-wise)
+vec1 <- c(10, 20, 30, 40)
+vec2 <- c(2, 4, 6, 8)
+
+cat("Vector 1:", vec1, "\n")
+cat("Vector 2:", vec2, "\n\n")
+
+# Element-wise operations
+cat("Addition:", vec1 + vec2, "\n")
+cat("Subtraction:", vec1 - vec2, "\n")
+cat("Multiplication:", vec1 * vec2, "\n")
+cat("Division:", vec1 / vec2, "\n")
+
+# Scalar operations on vectors
+scalar <- 5
+cat("\nScalar operations with", scalar, ":\n")
+cat("vec1 +", scalar, ":", vec1 + scalar, "\n")
+cat("vec1 *", scalar, ":", vec1 * scalar, "\n")
+cat("vec1 ^", scalar, ":", vec1 ^ scalar, "\n")
+
+# Vector recycling (different lengths)
+vec3 <- c(100, 200)
+cat("\nVector recycling (vec1 + vec3):\n")
+cat("vec1:", vec1, "\n")
+cat("vec3:", vec3, "(recycled)\n")
+cat("Result:", vec1 + vec3, "\n")
+```
+
+## Assignment Operators
+
+### 📝 Different Assignment Methods
+
+```{r assignment_operators}
+cat("=== Assignment Operators ===\n")
+
+# Left assignment (most common)
+x1 <- 10
+cat("x1 <- 10, x1 =", x1, "\n")
+
+# Alternative left assignment
+x2 = 15
+cat("x2 = 15, x2 =", x2, "\n")
+
+# Right assignment (rare)
+20 -> x3
+cat("20 -> x3, x3 =", x3, "\n")
+
+# Global assignment
+local_demo <- function() {
+  y1 <- 100  # Local variable
+  y2 <<- 200  # Global variable
+  cat("Inside function: y1 =", y1, ", y2 =", y2, "\n")
+}
+
+local_demo()
+cat("Outside function: y2 =", y2, "\n")
+# cat("y1 =", y1, "\n")  # This would cause an error
+
+# Multiple assignments
+cat("\n=== Multiple Assignments ===\n")
+a <- b <- c <- 42
+cat("a <- b <- c <- 42\n")
+cat("a =", a, ", b =", b, ", c =", c, "\n")
+
+# Assignment with operations
+counter <- 0
+counter <- counter + 1
+cat("counter incremented:", counter, "\n")
+
+# Vector assignments
+numbers <- 1:5
+names(numbers) <- c("first", "second", "third", "fourth", "fifth")
+cat("Named vector:", numbers, "\n")
+```
+
+## Comparison Operators
+
+### ⚖️ Relational Operators
+
+```{r comparison_operators}
+cat("=== Comparison Operators ===\n")
+
+# Sample data
+x <- 10
+y <- 15
+z <- 10
+
+cat("x =", x, ", y =", y, ", z =", z, "\n\n")
+
+# Equal to
+cat("x == y:", x == y, "\n")
+cat("x == z:", x == z, "\n")
+
+# Not equal to
+cat("x != y:", x != y, "\n")
+cat("x != z:", x != z, "\n")
+
+# Less than
+cat("x < y:", x < y, "\n")
+cat("y < x:", y < x, "\n")
+
+# Greater than
+cat("x > y:", x > y, "\n")
+cat("y > x:", y > x, "\n")
+
+# Less than or equal to
+cat("x <= z:", x <= z, "\n")
+cat("x <= y:", x <= y, "\n")
+
+# Greater than or equal to
+cat("x >= z:", x >= z, "\n")
+cat("y >= x:", y >= x, "\n")
+
+# Vector comparisons
+grades <- c(85, 92, 78, 96, 88)
+passing_grade <- 80
+
+cat("\nVector Comparisons:\n")
+cat("Grades:", grades, "\n")
+cat("Passing grade:", passing_grade, "\n")
+cat("Passed (>= 80):", grades >= passing_grade, "\n")
+cat("Failed (< 80):", grades < passing_grade, "\n")
+```
+
+### 🔍 Special Comparisons
+
+```{r special_comparisons}
+cat("=== Special Comparison Operators ===\n")
+
+# %in% operator (membership)
+fruits <- c("apple", "banana", "orange", "grape")
+my_favorites <- c("apple", "grape", "mango")
+
+cat("Fruits:", fruits, "\n")
+cat("My favorites:", my_favorites, "\n")
+cat("Favorites in fruits list:", my_favorites %in% fruits, "\n")
+
+available_favorites <- my_favorites[my_favorites %in% fruits]
+cat("Available favorites:", available_favorites, "\n")
+
+# String comparisons
+names <- c("Alice", "Bob", "Charlie", "alice")
+target <- "alice"
+
+cat("\nString comparisons:\n")
+cat("Names:", names, "\n")
+cat("Target:", target, "\n")
+cat("Exact match:", names == target, "\n")
+cat("Case-insensitive:", tolower(names) == tolower(target), "\n")
+
+# Numeric precision comparisons
+x1 <- 0.1 + 0.2
+x2 <- 0.3
+
+cat("\nFloating point precision:\n")
+cat("x1 = 0.1 + 0.2 =", x1, "\n")
+cat("x2 = 0.3 =", x2, "\n")
+cat("x1 == x2:", x1 == x2, "\n")
+cat("abs(x1 - x2) < 1e-10:", abs(x1 - x2) < 1e-10, "\n")
+```
+
+## Logical Operators
+
+### 🔗 Boolean Logic Operators
+
+```{r logical_operators}
+cat("=== Logical Operators ===\n")
+
+# Basic logical values
+p <- TRUE
+q <- FALSE
+
+cat("p =", p, ", q =", q, "\n\n")
+
+# AND operator (&)
+cat("Logical AND (&):\n")
+cat("p & q:", p & q, "\n")
+cat("p & p:", p & p, "\n")
+cat("q & q:", q & q, "\n")
+
+# OR operator (|)
+cat("\nLogical OR (|):\n")
+cat("p | q:", p | q, "\n")
+cat("p | p:", p | p, "\n")
+cat("q | q:", q | q, "\n")
+
+# NOT operator (!)
+cat("\nLogical NOT (!):\n")
+cat("!p:", !p, "\n")
+cat("!q:", !q, "\n")
+cat("!!p (double negation):", !!p, "\n")
+
+# Vector logical operations
+bool_vec1 <- c(TRUE, FALSE, TRUE, FALSE)
+bool_vec2 <- c(TRUE, TRUE, FALSE, FALSE)
+
+cat("\nVector Logical Operations:\n")
+cat("Vector 1:", bool_vec1, "\n")
+cat("Vector 2:", bool_vec2, "\n")
+cat("vec1 & vec2:", bool_vec1 & bool_vec2, "\n")
+cat("vec1 | vec2:", bool_vec1 | bool_vec2, "\n")
+cat("!vec1:", !bool_vec1, "\n")
+```
+
+### ⚡ Short-Circuit Operators
+
+```{r shortcircuit_operators}
+cat("=== Short-Circuit Operators ===\n")
+
+# && (short-circuit AND) - only evaluates first element
+# || (short-circuit OR) - only evaluates first element
+
+test_function <- function(x, message) {
+  cat("Function called with:", message, "\n")
+  return(x)
+}
+
+cat("Testing && (short-circuit AND):\n")
+result1 <- FALSE && test_function(TRUE, "second condition")
+cat("Result:", result1, "\n")
+
+cat("\nTesting & (regular AND):\n")  
+result2 <- c(FALSE, TRUE) & c(test_function(TRUE, "first"), test_function(FALSE, "second"))
+cat("Result:", result2, "\n")
+
+cat("\nTesting || (short-circuit OR):\n")
+result3 <- TRUE || test_function(FALSE, "second condition not evaluated")
+cat("Result:", result3, "\n")
+
+# Practical example: Safe division
+safe_divide <- function(a, b) {
+  if(b != 0 && a/b > 0) {
+    cat("Safe division: ", a, "/", b, "=", a/b, "\n")
+    return(a/b)
+  } else {
+    cat("Division not safe or result not positive\n")
+    return(NA)
+  }
+}
+
+safe_divide(10, 2)
+safe_divide(10, 0)
+safe_divide(-10, 2)
+```
+
+## Special Operators
+
+### 🔧 Utility Operators
+
+```{r special_operators}
+cat("=== Special Operators ===\n")
+
+# : (sequence operator)
+seq1 <- 1:10
+seq2 <- 5:1
+seq3 <- -3:3
+
+cat("Sequence operator (:):\n")
+cat("1:10 =", seq1, "\n")
+cat("5:1 =", seq2, "\n")  
+cat("-3:3 =", seq3, "\n")
+
+# %in% (membership operator) - already shown but worth repeating
+colors <- c("red", "green", "blue", "yellow")
+primary_colors <- c("red", "blue", "purple")
+
+cat("\nMembership operator (%in%):\n")
+cat("Colors:", colors, "\n")
+cat("Primary colors:", primary_colors, "\n")
+cat("Primary in colors:", primary_colors %in% colors, "\n")
+
+# %*% (matrix multiplication)
+mat1 <- matrix(1:4, nrow = 2)
+mat2 <- matrix(5:8, nrow = 2)
+
+cat("\nMatrix multiplication (%*%):\n")
+cat("Matrix 1:\n")
+print(mat1)
+cat("Matrix 2:\n")
+print(mat2)
+cat("mat1 %*% mat2:\n")
+print(mat1 %*% mat2)
+
+# $ (list/dataframe element access)
+person <- list(name = "John", age = 30, city = "New York")
+cat("\n$ operator (list access):\n")
+cat("person$name:", person$name, "\n")
+cat("person$age:", person$age, "\n")
+cat("person$city:", person$city, "\n")
+```
+
+### 🎯 Indexing Operators
+
+```{r indexing_operators}
+cat("=== Indexing Operators ===\n")
+
+# [ ] (vector/list indexing)
+numbers <- c(10, 20, 30, 40, 50)
+names(numbers) <- c("a", "b", "c", "d", "e")
+
+cat("Vector:", numbers, "\n")
+
+# Single element access
+cat("numbers[1]:", numbers[1], "\n")
+cat("numbers[3]:", numbers[3], "\n")
+
+# Multiple elements
+cat("numbers[c(1,3,5)]:", numbers[c(1,3,5)], "\n")
+cat("numbers[1:3]:", numbers[1:3], "\n")
+
+# Named access
+cat("numbers['b']:", numbers['b'], "\n")
+cat("numbers[c('a','c')]:", numbers[c('a','c')], "\n")
+
+# Logical indexing
+logical_index <- numbers > 25
+cat("numbers > 25:", logical_index, "\n")
+cat("numbers[numbers > 25]:", numbers[numbers > 25], "\n")
+
+# [[ ]] (single element access)
+my_list <- list(
+  data = c(1, 2, 3),
+  info = "test data", 
+  nested = list(x = 10, y = 20)
+)
+
+cat("\nList access with [[ ]]:\n")
+cat("my_list[['info']]:", my_list[['info']], "\n")
+cat("my_list[[1]]:", my_list[[1]], "\n")
+cat("my_list[['nested']][['x']]:", my_list[['nested']][['x']], "\n")
+```
+
+## Operator Precedence
+
+### 📊 Understanding Order of Operations
+
+```{r operator_precedence}
+cat("=== Operator Precedence ===\n")
+
+# Mathematical precedence
+result1 <- 2 + 3 * 4
+result2 <- (2 + 3) * 4
+result3 <- 2 + (3 * 4)
+
+cat("Precedence examples:\n")
+cat("2 + 3 * 4 =", result1, "(multiplication first)\n")
+cat("(2 + 3) * 4 =", result2, "(parentheses first)\n")
+cat("2 + (3 * 4) =", result3, "(same as first)\n")
+
+# Exponentiation precedence
+result4 <- 2 ^ 3 ^ 2
+result5 <- (2 ^ 3) ^ 2
+result6 <- 2 ^ (3 ^ 2)
+
+cat("\nExponentiation precedence (right-associative):\n")
+cat("2 ^ 3 ^ 2 =", result4, "(equivalent to 2^(3^2))\n")
+cat("(2 ^ 3) ^ 2 =", result5, "\n")
+cat("2 ^ (3 ^ 2) =", result6, "(same as first)\n")
+
+# Logical precedence
+x <- 5
+result7 <- x > 3 & x < 10
+result8 <- x > 3 | x < 2 & x > 8
+
+cat("\nLogical precedence:\n")
+cat("x =", x, "\n")
+cat("x > 3 & x < 10 =", result7, "\n")
+cat("x > 3 | x < 2 & x > 8 =", result8, "(& has higher precedence than |)\n")
+
+# Clear expression with parentheses
+result9 <- (x > 3) | ((x < 2) & (x > 8))
+cat("(x > 3) | ((x < 2) & (x > 8)) =", result9, "(explicit grouping)\n")
+
+# Precedence table
+cat("\nOperator Precedence (high to low):\n")
+precedence <- c(
+  "1. :: ::: (namespace)",
+  "2. $ @ (component)",  
+  "3. [ [[ (indexing)",
+  "4. ^ (exponentiation)",
+  "5. - + (unary)",
+  "6. : (sequence)",
+  "7. %any% (special)",
+  "8. * / (multiplication/division)",
+  "9. + - (addition/subtraction)",
+  "10. < <= > >= == != (comparison)",
+  "11. ! (not)",
+  "12. & && (and)", 
+  "13. | || (or)",
+  "14. ~ (formula)",
+  "15. -> ->> (assignment)",
+  "16. <- <<- = (assignment)"
+)
+
+for(i in 1:length(precedence)) {
+  cat(precedence[i], "\n")
+}
+```
+
+## Practical Applications
+
+### 💼 Real-World Examples
+
+```{r practical_applications}
+cat("=== Practical Applications ===\n")
+
+# E-commerce discount calculation
+products <- data.frame(
+  name = c("Laptop", "Mouse", "Keyboard", "Monitor", "Headphones"),
+  price = c(999.99, 29.99, 89.99, 299.99, 149.99),
+  category = c("Electronics", "Accessories", "Accessories", "Electronics", "Electronics"),
+  in_stock = c(TRUE, TRUE, FALSE, TRUE, TRUE),
+  stringsAsFactors = FALSE
+)
+
+print(products)
+
+# Complex business logic with operators
+bulk_discount_threshold <- 200
+bulk_discount_rate <- 0.10
+member_discount_rate <- 0.05
+is_member <- c(TRUE, FALSE, TRUE, FALSE, TRUE)
+
+# Apply discounts using operators
+eligible_bulk <- products$price >= bulk_discount_threshold
+member_discount <- products$price * member_discount_rate * is_member
+bulk_discount <- products$price * bulk_discount_rate * eligible_bulk
+total_discount <- pmax(member_discount, bulk_discount)  # Maximum of two discounts
+final_price <- products$price - total_discount
+
+discount_summary <- data.frame(
+  product = products$name,
+  original_price = products$price,
+  is_member = is_member,
+  eligible_bulk = eligible_bulk,
+  total_discount = round(total_discount, 2),
+  final_price = round(final_price, 2),
+  stringsAsFactors = FALSE
+)
+
+print(discount_summary)
+
+cat("Available products (in stock):\n")
+available_products <- products[products$in_stock, ]
+print(available_products$name)
+```
+
+### 📈 Data Analysis Example
+
+```{r data_analysis_example}
+cat("=== Data Analysis with Operators ===\n")
+
+# Simulate student performance data
+set.seed(123)
+students <- data.frame(
+  id = 1:20,
+  math_score = round(runif(20, 60, 100)),
+  english_score = round(runif(20, 60, 100)), 
+  attendance_rate = round(runif(20, 0.7, 1.0), 2),
+  has_tutor = sample(c(TRUE, FALSE), 20, replace = TRUE),
+  stringsAsFactors = FALSE
+)
+
+print(head(students, 10))
+
+# Analysis using various operators
+passing_math <- students$math_score >= 70
+passing_english <- students$english_score >= 70
+good_attendance <- students$attendance_rate >= 0.85
+has_support <- students$has_tutor
+
+# Complex conditions
+honor_students <- (students$math_score >= 90) & (students$english_score >= 90) & good_attendance
+at_risk <- (students$math_score < 70) | (students$english_score < 70) | !good_attendance
+needs_intervention <- at_risk & !has_support
+
+# Summary statistics
+performance_summary <- data.frame(
+  id = students$id,
+  total_score = students$math_score + students$english_score,
+  average_score = (students$math_score + students$english_score) / 2,
+  performance_level = ifelse(honor_students, "Honor",
+                           ifelse(at_risk, "At Risk", "Average")),
+  needs_intervention = needs_intervention,
+  stringsAsFactors = FALSE
+)
+
+print(head(performance_summary, 10))
+
+# Analytics with operators
+cat("\nStudent Analytics:\n")
+cat("Honor students:", sum(honor_students), "/", nrow(students), "\n")
+cat("At-risk students:", sum(at_risk), "/", nrow(students), "\n")
+cat("Need intervention:", sum(needs_intervention), "/", nrow(students), "\n")
+cat("Average total score:", round(mean(performance_summary$total_score), 1), "\n")
+cat("Students with tutors:", sum(has_support), "/", nrow(students), "\n")
+```
+
+## Best Practices and Summary
+
+### ✅ Operator Best Practices
+
+```{r operator_best_practices}
+cat("=== Operator Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Clarity", "Performance", "Safety", "Style", "Debugging"),
+  Practice = c(
+    "Use parentheses to make precedence clear",
+    "Use vectorized operations when possible",
+    "Handle NA values in comparisons",
+    "Be consistent with assignment operators",
+    "Break complex expressions into steps"
+  ),
+  Example = c(
+    "(a & b) | (c & d) not a & b | c & d",
+    "x[x > 0] not for loops",
+    "is.na(x) | x > 0",
+    "Always use <- for assignment",
+    "step1 <- a > b; step2 <- step1 & c"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Operator Mistakes ===\n")
+mistakes <- c(
+  "Using = instead of == for comparison",
+  "Confusing & vs && (vector vs scalar)",
+  "Not understanding operator precedence",
+  "Ignoring floating-point precision in comparisons",
+  "Using wrong assignment operator (<<- vs <-)"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Demonstrate common mistakes
+cat("\n=== Common Mistake Examples ===\n")
+
+# Assignment vs comparison
+x <- 5
+if(x = 10) {  # This would be an error (should be ==)
+  cat("This won't work\n")
+} else {
+  if(x == 5) {
+    cat("✅ Correct comparison: x equals 5\n")
+  }
+}
+
+# Vector vs scalar logical operators
+vec_condition <- c(TRUE, FALSE, TRUE)
+# if(vec_condition & TRUE) {  # This might give unexpected results
+#   cat("Vector in if condition\n")
+# }
+
+if(all(vec_condition) && TRUE) {  # Correct approach
+  cat("✅ Using all() and && correctly\n")
+}
+```
+
+### 🎯 Operator Reference Summary
+
+```{r operator_reference}
+cat("=== Complete Operator Reference ===\n\n")
+
+# Create comprehensive operator reference
+operator_ref <- data.frame(
+  Category = c(rep("Arithmetic", 7), rep("Assignment", 4), rep("Comparison", 6), 
+               rep("Logical", 5), rep("Special", 4)),
+  Operator = c("+", "-", "*", "/", "%%", "%/%", "^",
+               "<-", "=", "->", "<<-",
+               "==", "!=", "<", ">", "<=", ">=",
+               "&", "|", "!", "&&", "||",
+               "%in%", ":", "$", "%*%"),
+  Description = c("Addition", "Subtraction", "Multiplication", "Division", 
+                 "Modulus", "Integer division", "Exponentiation",
+                 "Left assignment", "Assignment", "Right assignment", "Global assignment",
+                 "Equal to", "Not equal", "Less than", "Greater than", 
+                 "Less/equal", "Greater/equal",
+                 "Vector AND", "Vector OR", "NOT", "Scalar AND", "Scalar OR",
+                 "In/membership", "Sequence", "List access", "Matrix multiply"),
+  Example = c("5+3=8", "5-3=2", "5*3=15", "5/3=1.67", "5%%3=2", "5%/%3=1", "5^3=125",
+             "x<-5", "x=5", "5->x", "x<<-5",
+             "5==5", "5!=3", "3<5", "5>3", "3<=5", "5>=3", 
+             "c(T,F)&c(F,T)", "c(T,F)|c(F,T)", "!TRUE", "T&&F", "T||F",
+             "5 %in% c(1,5)", "1:5", "list$item", "A%*%B"),
+  stringsAsFactors = FALSE
+)
+
+# Print by category
+for(cat in unique(operator_ref$Category)) {
+  cat("=== ", cat, " Operators ===\n")
+  subset_data <- operator_ref[operator_ref$Category == cat, ]
+  for(i in 1:nrow(subset_data)) {
+    cat(sprintf("%-8s %-20s %s\n", 
+                subset_data$Operator[i], 
+                subset_data$Description[i], 
+                subset_data$Example[i]))
+  }
+  cat("\n")
+}
+```
+
+### 📚 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Operators perform operations on data (arithmetic, logical, etc.)",
+  "Use parentheses to clarify complex expressions",
+  "Comparison operators return boolean values",
+  "Logical operators work element-wise on vectors",
+  "Assignment operators: <- (preferred), =, <<- (global)",
+  "Special operators: %in%, :, $, %*% have specific uses",
+  "Operator precedence determines order of operations",
+  "Always handle edge cases (NA, division by zero)"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+cat("\n🎯 **Master operators to write efficient, readable R code!**\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Booleans](./R_Booleans.Rmd) - Logical values and operations
+- **Next**: [R If...Else](./R_If_Else.Rmd) - Conditional statements
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice these operators in different contexts to become proficient in R programming!* 🚀

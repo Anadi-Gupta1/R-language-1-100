@@ -1,0 +1,650 @@
+---
+title: "R Plot - Basic Plotting and Visualization"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🎨 R Plot - Creating Your First Visualizations
+
+## Introduction
+
+Data visualization is one of R's greatest strengths. The ability to quickly create informative plots makes R invaluable for data exploration and presentation. This tutorial introduces you to R's base plotting system, teaching you how to create clear, informative visualizations that tell your data's story.
+
+## The plot() Function - Your Visualization Workhorse
+
+### 🎯 Basic Plot Syntax
+
+The `plot()` function is the foundation of R's base graphics:
+
+```{r basic_plot}
+# Simple scatter plot
+x <- 1:10
+y <- x^2
+
+cat("=== Basic Plot Example ===\n")
+cat("x values:", x, "\n")
+cat("y values:", y, "\n")
+
+# Create the plot
+plot(x, y)
+```
+
+### 📊 Understanding Plot Types
+
+Different data calls for different plot types:
+
+```{r plot_types, fig.width=10, fig.height=8}
+# Sample data
+ages <- c(25, 30, 35, 40, 45, 50, 55)
+salaries <- c(35000, 42000, 51000, 48000, 65000, 72000, 78000)
+categories <- c("A", "B", "A", "C", "B", "C", "A")
+
+# Create multiple plots in one figure
+par(mfrow = c(2, 2))  # 2x2 grid of plots
+
+# 1. Scatter plot (continuous vs continuous)
+plot(ages, salaries, 
+     main = "Scatter Plot: Age vs Salary",
+     xlab = "Age (years)",
+     ylab = "Salary ($)",
+     col = "blue",
+     pch = 16)
+
+# 2. Line plot
+plot(ages, salaries, 
+     type = "l",
+     main = "Line Plot: Age vs Salary",
+     xlab = "Age (years)", 
+     ylab = "Salary ($)",
+     col = "red",
+     lwd = 2)
+
+# 3. Both points and lines
+plot(ages, salaries,
+     type = "b",
+     main = "Points and Lines",
+     xlab = "Age (years)",
+     ylab = "Salary ($)",
+     col = "darkgreen",
+     pch = 19)
+
+# 4. Step plot
+plot(ages, salaries,
+     type = "s", 
+     main = "Step Plot",
+     xlab = "Age (years)",
+     ylab = "Salary ($)",
+     col = "purple",
+     lwd = 2)
+
+# Reset to single plot
+par(mfrow = c(1, 1))
+```
+
+## Customizing Your Plots
+
+### 🎨 Colors, Points, and Lines
+
+Make your plots visually appealing and informative:
+
+```{r plot_customization, fig.width=8, fig.height=6}
+# Load sample data
+sample_data <- read.csv("../sample_data.csv")
+ages <- sample_data$age
+scores <- sample_data$score
+
+cat("=== Plot Customization ===\n")
+cat("Data loaded - Ages range:", min(ages), "to", max(ages), "\n")
+cat("Scores range:", min(scores), "to", max(scores), "\n")
+
+# Highly customized plot
+plot(ages, scores,
+     main = "Student Age vs Test Scores",
+     sub = "Sample of 20 students",
+     xlab = "Age (years)",
+     ylab = "Test Score (0-100)",
+     
+     # Point customization
+     col = "darkblue",           # Point color
+     pch = 19,                   # Point type (filled circle)
+     cex = 1.2,                  # Point size
+     
+     # Plot area customization
+     bg = "lightgray",           # Background color
+     
+     # Axis customization
+     xlim = c(20, 42),           # X-axis limits
+     ylim = c(70, 100),          # Y-axis limits
+     
+     # Grid and frame
+     panel.first = grid()        # Add grid behind points
+)
+
+# Add a trend line
+trend_line <- lm(scores ~ ages)
+abline(trend_line, col = "red", lwd = 2, lty = 2)
+
+# Add legend
+legend("topright", 
+       legend = c("Student Data", "Trend Line"),
+       col = c("darkblue", "red"),
+       pch = c(19, NA),
+       lty = c(NA, 2),
+       lwd = c(NA, 2))
+```
+
+### 📏 Plot Elements and Labels
+
+Adding informative labels and annotations:
+
+```{r plot_labels, fig.width=8, fig.height=6}
+# Monthly temperature data (example)
+months <- c("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+temp_celsius <- c(-2, 0, 5, 12, 18, 23, 26, 25, 20, 13, 6, 1)
+
+# Create comprehensive labeled plot
+plot(1:12, temp_celsius,
+     type = "b",
+     main = "Average Monthly Temperature",
+     sub = "City Weather Data 2023",
+     xlab = "Month",
+     ylab = "Temperature (°C)",
+     
+     # Styling
+     col = "red3",
+     pch = 16,
+     lwd = 2,
+     cex = 1.3,
+     
+     # Axis settings
+     xaxt = "n"  # Remove default x-axis labels
+)
+
+# Custom x-axis with month names
+axis(1, at = 1:12, labels = months, cex.axis = 0.8)
+
+# Add horizontal reference lines
+abline(h = 0, col = "blue", lty = 3, lwd = 1)  # Freezing point
+abline(h = mean(temp_celsius), col = "green", lty = 2, lwd = 2)  # Average
+
+# Add text annotations
+text(7, max(temp_celsius), 
+     paste("Peak:", max(temp_celsius), "°C"), 
+     adj = c(0.5, -0.5),
+     col = "red3")
+
+text(1, min(temp_celsius),
+     paste("Lowest:", min(temp_celsius), "°C"),
+     adj = c(0, -0.5), 
+     col = "blue")
+
+# Add legend
+legend("topleft",
+       legend = c("Temperature", "Freezing Point", "Annual Average"),
+       col = c("red3", "blue", "green"),
+       lty = c(1, 3, 2),
+       lwd = c(2, 1, 2),
+       pch = c(16, NA, NA))
+```
+
+## Working with Different Data Types
+
+### 📊 Plotting Categorical Data
+
+```{r categorical_plots, fig.width=10, fig.height=6}
+# Sample categorical data
+departments <- c("Sales", "Marketing", "IT", "HR", "Finance")
+employee_counts <- c(25, 18, 32, 12, 15)
+satisfaction <- c(7.5, 8.2, 6.8, 8.5, 7.1)
+
+par(mfrow = c(1, 2))
+
+# Plot 1: Categorical vs Numerical (bar-like)
+plot(factor(departments), employee_counts,
+     main = "Employees by Department",
+     xlab = "Department",
+     ylab = "Number of Employees",
+     col = rainbow(length(departments)),
+     pch = 19,
+     cex = 2)
+
+# Add values on top of points
+text(1:length(departments), employee_counts + 2, 
+     labels = employee_counts, 
+     cex = 0.9)
+
+# Plot 2: Relationship between department size and satisfaction
+plot(employee_counts, satisfaction,
+     main = "Department Size vs Satisfaction",
+     xlab = "Number of Employees", 
+     ylab = "Satisfaction Score (1-10)",
+     col = rainbow(length(departments)),
+     pch = 19,
+     cex = 1.5)
+
+# Add department labels
+text(employee_counts, satisfaction,
+     labels = departments,
+     pos = 3,  # Position above points
+     cex = 0.8)
+
+par(mfrow = c(1, 1))
+```
+
+### 📈 Time Series Plotting
+
+```{r time_series, fig.width=8, fig.height=6}
+# Create sample time series data
+dates <- seq(as.Date("2023-01-01"), as.Date("2023-12-31"), by = "month")
+stock_prices <- c(100, 105, 98, 112, 108, 125, 135, 128, 140, 155, 148, 162)
+
+cat("=== Time Series Plot ===\n")
+cat("Date range:", as.character(min(dates)), "to", as.character(max(dates)), "\n")
+cat("Price range: $", min(stock_prices), "to $", max(stock_prices), "\n")
+
+# Time series plot
+plot(dates, stock_prices,
+     type = "l",
+     main = "Stock Price Over Time",
+     xlab = "Date",
+     ylab = "Stock Price ($)",
+     col = "darkgreen",
+     lwd = 3,
+     
+     # Make it look professional
+     panel.first = grid(col = "lightgray", lty = "dotted"))
+
+# Add points at each data point
+points(dates, stock_prices, 
+       col = "darkgreen", 
+       pch = 16, 
+       cex = 0.8)
+
+# Highlight highest and lowest points
+max_idx <- which.max(stock_prices)
+min_idx <- which.min(stock_prices)
+
+points(dates[max_idx], stock_prices[max_idx], 
+       col = "red", pch = 19, cex = 1.5)
+points(dates[min_idx], stock_prices[min_idx], 
+       col = "blue", pch = 19, cex = 1.5)
+
+# Add annotations
+text(dates[max_idx], stock_prices[max_idx],
+     paste("Peak: $", stock_prices[max_idx]),
+     pos = 3, col = "red")
+text(dates[min_idx], stock_prices[min_idx],
+     paste("Low: $", stock_prices[min_idx]),
+     pos = 1, col = "blue")
+```
+
+## Multiple Plots and Comparisons
+
+### 📊 Comparing Multiple Data Sets
+
+```{r multiple_datasets, fig.width=10, fig.height=6}
+# Generate sample data for comparison
+set.seed(123)
+group_a <- rnorm(30, mean = 75, sd = 10)
+group_b <- rnorm(30, mean = 82, sd = 12) 
+group_c <- rnorm(30, mean = 78, sd = 8)
+
+x_vals <- 1:30
+
+# Single plot with multiple data series
+plot(x_vals, group_a,
+     type = "p",
+     main = "Comparison of Three Groups",
+     xlab = "Observation Number",
+     ylab = "Score",
+     col = "red",
+     pch = 16,
+     ylim = c(50, 110))
+
+# Add second group
+points(x_vals, group_b, col = "blue", pch = 17)
+
+# Add third group  
+points(x_vals, group_c, col = "green", pch = 18)
+
+# Add trend lines
+lines(x_vals, predict(loess(group_a ~ x_vals)), col = "red", lwd = 2)
+lines(x_vals, predict(loess(group_b ~ x_vals)), col = "blue", lwd = 2)
+lines(x_vals, predict(loess(group_c ~ x_vals)), col = "green", lwd = 2)
+
+# Add legend
+legend("topright",
+       legend = c("Group A", "Group B", "Group C"),
+       col = c("red", "blue", "green"),
+       pch = c(16, 17, 18),
+       lty = 1,
+       lwd = 2)
+
+# Add summary statistics
+cat("=== Group Comparison Statistics ===\n")
+cat("Group A - Mean:", round(mean(group_a), 2), ", SD:", round(sd(group_a), 2), "\n")
+cat("Group B - Mean:", round(mean(group_b), 2), ", SD:", round(sd(group_b), 2), "\n")
+cat("Group C - Mean:", round(mean(group_c), 2), ", SD:", round(sd(group_c), 2), "\n")
+```
+
+### 🔄 Panel Plots
+
+```{r panel_plots, fig.width=12, fig.height=8}
+# Create a 2x3 panel of different plot types
+par(mfrow = c(2, 3))
+
+# Sample data
+n <- 50
+x <- 1:n
+y1 <- x + rnorm(n, 0, 5)
+y2 <- sin(x/5) * 10 + rnorm(n, 0, 2)
+y3 <- exp(x/20) + rnorm(n, 0, 1)
+
+# Panel 1: Linear relationship
+plot(x, y1, main = "Linear Trend", 
+     xlab = "X", ylab = "Y", col = "red", pch = 16)
+abline(lm(y1 ~ x), col = "blue", lwd = 2)
+
+# Panel 2: Sinusoidal pattern
+plot(x, y2, main = "Sinusoidal Pattern",
+     xlab = "X", ylab = "Y", col = "green", type = "l", lwd = 2)
+
+# Panel 3: Exponential growth
+plot(x, y3, main = "Exponential Growth",
+     xlab = "X", ylab = "Y", col = "purple", pch = 16)
+lines(x, exp(x/20), col = "orange", lwd = 2)
+
+# Panel 4: Histogram of residuals
+hist(residuals(lm(y1 ~ x)), main = "Residuals Distribution",
+     xlab = "Residuals", col = "lightblue", border = "black")
+
+# Panel 5: Box plot comparison
+boxplot(list(Linear = y1, Sinusoidal = y2, Exponential = y3),
+        main = "Data Distribution Comparison",
+        col = c("red", "green", "purple"))
+
+# Panel 6: Correlation plot
+plot(y1, y2, main = "Y1 vs Y2 Relationship",
+     xlab = "Linear Data", ylab = "Sinusoidal Data",
+     col = "darkblue", pch = 19)
+abline(lm(y2 ~ y1), col = "red", lwd = 2)
+
+# Reset to single plot
+par(mfrow = c(1, 1))
+```
+
+## Practical Plotting Examples
+
+### 💼 Real-World Data Visualization
+
+```{r practical_examples, fig.width=10, fig.height=8}
+# Load and explore our sample data
+sample_data <- read.csv("../sample_data.csv")
+
+cat("=== Sample Data Analysis ===\n")
+print(summary(sample_data))
+
+# Create a comprehensive analysis plot
+par(mfrow = c(2, 2))
+
+# Plot 1: Age distribution
+hist(sample_data$age, 
+     main = "Age Distribution",
+     xlab = "Age (years)",
+     ylab = "Frequency",
+     col = "lightblue",
+     border = "darkblue",
+     breaks = 8)
+
+# Add vertical line for mean age
+abline(v = mean(sample_data$age), col = "red", lwd = 2, lty = 2)
+text(mean(sample_data$age), max(hist(sample_data$age, plot = FALSE)$counts),
+     paste("Mean:", round(mean(sample_data$age), 1)),
+     pos = 4, col = "red")
+
+# Plot 2: Score distribution  
+hist(sample_data$score,
+     main = "Score Distribution", 
+     xlab = "Test Score",
+     ylab = "Frequency",
+     col = "lightgreen",
+     border = "darkgreen")
+
+# Plot 3: Age vs Score relationship
+plot(sample_data$age, sample_data$score,
+     main = "Age vs Score Relationship",
+     xlab = "Age (years)",
+     ylab = "Test Score",
+     col = "purple",
+     pch = 19)
+
+# Add trend line and correlation
+trend <- lm(score ~ age, data = sample_data)
+abline(trend, col = "red", lwd = 2)
+correlation <- cor(sample_data$age, sample_data$score)
+text(min(sample_data$age), max(sample_data$score),
+     paste("r =", round(correlation, 3)),
+     pos = 4, col = "red")
+
+# Plot 4: Box plot of scores
+boxplot(sample_data$score,
+        main = "Score Distribution Summary",
+        ylab = "Test Score",
+        col = "orange",
+        border = "darkorange")
+
+# Add individual points
+stripchart(sample_data$score, vertical = TRUE, add = TRUE,
+          pch = 16, col = "red", cex = 0.7)
+
+par(mfrow = c(1, 1))
+```
+
+## Advanced Plot Features
+
+### 🎯 Adding Statistical Information
+
+```{r statistical_plots, fig.width=8, fig.height=6}
+# Create data with clear relationships
+set.seed(42)
+x_data <- seq(1, 10, by = 0.5)
+y_data <- 2 * x_data + rnorm(length(x_data), 0, 1.5)
+
+# Create enhanced statistical plot
+plot(x_data, y_data,
+     main = "Statistical Analysis Plot",
+     xlab = "X Variable",
+     ylab = "Y Variable", 
+     col = "darkblue",
+     pch = 19,
+     cex = 1.2)
+
+# Add regression line
+model <- lm(y_data ~ x_data)
+abline(model, col = "red", lwd = 3)
+
+# Add confidence intervals
+conf_int <- predict(model, interval = "confidence")
+lines(x_data, conf_int[, "lwr"], col = "red", lty = 2)
+lines(x_data, conf_int[, "upr"], col = "red", lty = 2)
+
+# Add prediction intervals
+pred_int <- predict(model, interval = "prediction") 
+lines(x_data, pred_int[, "lwr"], col = "blue", lty = 3)
+lines(x_data, pred_int[, "upr"], col = "blue", lty = 3)
+
+# Add statistical information
+r_squared <- summary(model)$r.squared
+equation <- paste("Y =", round(coef(model)[2], 2), 
+                 "* X +", round(coef(model)[1], 2))
+
+legend("topleft",
+       legend = c("Data Points", 
+                  "Regression Line",
+                  "Confidence Interval",
+                  "Prediction Interval",
+                  paste("R² =", round(r_squared, 3)),
+                  equation),
+       col = c("darkblue", "red", "red", "blue", NA, NA),
+       pch = c(19, NA, NA, NA, NA, NA),
+       lty = c(NA, 1, 2, 3, NA, NA),
+       lwd = c(NA, 3, 1, 1, NA, NA))
+```
+
+## Plot Customization Reference
+
+### 🎨 Complete Customization Guide
+
+```{r customization_reference}
+cat("=== R Plot Customization Reference ===\n\n")
+
+# Create reference tables
+plot_types <- data.frame(
+  Type = c("'p'", "'l'", "'b'", "'o'", "'h'", "'s'", "'n'"),
+  Description = c("Points only", "Lines only", "Both points and lines", 
+                 "Overplotted points and lines", "Histogram-like vertical lines",
+                 "Step function", "No plotting (setup only)"),
+  stringsAsFactors = FALSE
+)
+
+point_types <- data.frame(
+  pch = c("0", "1", "16", "17", "18", "19", "20"),
+  Shape = c("Square", "Circle", "Filled circle", "Triangle", "Diamond", 
+           "Solid circle", "Bullet"),
+  stringsAsFactors = FALSE
+)
+
+colors <- data.frame(
+  Color_Name = c("'red'", "'blue'", "'green'", "'purple'", "'orange'", "'darkgreen'"),
+  Hex_Code = c("#FF0000", "#0000FF", "#00FF00", "#800080", "#FFA500", "#006400"),
+  Usage = c("Attention, warnings", "Trust, calm", "Growth, success", 
+           "Creativity", "Energy", "Nature, money"),
+  stringsAsFactors = FALSE
+)
+
+cat("PLOT TYPES:\n")
+print(plot_types)
+
+cat("\nPOINT TYPES (pch):\n") 
+print(point_types)
+
+cat("\nCOLORS:\n")
+print(colors)
+
+cat("\nKEY PARAMETERS:\n")
+cat("• main: Plot title\n")
+cat("• xlab, ylab: Axis labels\n") 
+cat("• xlim, ylim: Axis limits\n")
+cat("• col: Color\n")
+cat("• pch: Point character\n")
+cat("• cex: Size scaling\n")
+cat("• lwd: Line width\n")
+cat("• lty: Line type (1=solid, 2=dashed, 3=dotted)\n")
+```
+
+## Summary and Best Practices
+
+### ✅ Plotting Best Practices
+
+```{r best_practices}
+cat("=== R Plotting Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Design", "Design", "Design", "Labels", "Labels", "Colors", "Colors", "Data"),
+  Practice = c(
+    "Keep plots simple and focused",
+    "Use appropriate plot type for data",
+    "Maintain consistent style",
+    "Always label axes clearly", 
+    "Include informative titles",
+    "Use color meaningfully",
+    "Ensure accessibility (colorblind-friendly)",
+    "Show data context and scale"
+  ),
+  Example = c(
+    "Don't overcrowd with elements",
+    "Scatter for continuous, bar for categorical",
+    "Same colors/styles within project",
+    "Include units (age in years)",
+    "Describe what plot shows",
+    "Red for negative, green for positive", 
+    "Use patterns/shapes with colors",
+    "Include sample size, time period"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Quick Plotting Checklist ===\n")
+checklist <- c(
+  "Is the plot type appropriate for the data?",
+  "Are axes clearly labeled with units?",
+  "Is there an informative title?",
+  "Are colors used consistently?",
+  "Is the plot easy to read?",
+  "Are important patterns highlighted?",
+  "Is there a legend if needed?",
+  "Does the plot tell the right story?"
+)
+
+for(i in 1:length(checklist)) {
+  cat("☐", checklist[i], "\n")
+}
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "plot() is the foundation of R base graphics",
+  "Choose plot type based on your data type",
+  "Customize colors, points, and lines for clarity",
+  "Always label your axes and add titles",
+  "Use legends when plotting multiple series",
+  "Add statistical information when relevant",
+  "Consider your audience when designing plots",
+  "Practice makes perfect - experiment freely!"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+cat("\n=== Next Steps in Visualization ===\n")
+cat("🎨 Try different plot types and customizations\n")
+cat("📊 Explore specialized plots (histograms, boxplots)\n") 
+cat("🌈 Experiment with color schemes\n")
+cat("📈 Add trend lines and statistical information\n")
+cat("🎯 Focus on telling clear data stories\n")
+```
+
+## Summary
+
+You've learned the fundamentals of creating plots in R! The `plot()` function is incredibly versatile and forms the foundation of R's visualization capabilities.
+
+**What you've mastered:**
+- ✅ Basic `plot()` syntax and parameters
+- ✅ Different plot types for different data
+- ✅ Customizing colors, points, and lines  
+- ✅ Adding labels, titles, and legends
+- ✅ Creating multi-panel plots
+- ✅ Adding statistical information to plots
+- ✅ Best practices for effective visualization
+
+## Next Steps
+
+Ready to explore more specific types of plots?
+
+👉 **Continue to**: [R Line](R_Line.Rmd) to learn about creating detailed line plots for time series and trend analysis.
+
+---
+
+*"A picture is worth a thousand data points!"* 🎨📊✨

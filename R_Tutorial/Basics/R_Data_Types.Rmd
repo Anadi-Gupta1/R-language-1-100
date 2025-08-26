@@ -1,0 +1,623 @@
+---
+title: "R Data Types - Understanding Your Data"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🏷️ R Data Types - The Foundation of Data
+
+## Introduction
+
+Understanding data types is crucial for effective R programming. Every piece of data in R has a specific type that determines what operations you can perform with it. This tutorial explores R's fundamental data types, how to work with them, and how they interact with each other.
+
+## Overview of R Data Types
+
+### 📊 The Big Picture
+
+R has several fundamental data types:
+
+```{r data_types_overview}
+# Create examples of each basic data type
+numeric_example <- 42.5        # Numeric (double)
+integer_example <- 42L         # Integer
+character_example <- "Hello"   # Character (string)
+logical_example <- TRUE        # Logical (boolean)
+complex_example <- 3 + 4i      # Complex numbers
+raw_example <- charToRaw("R")  # Raw bytes
+
+# Display each type
+cat("=== R Basic Data Types ===\n")
+cat("Numeric:", numeric_example, "- Type:", typeof(numeric_example), "\n")
+cat("Integer:", integer_example, "- Type:", typeof(integer_example), "\n")
+cat("Character:", character_example, "- Type:", typeof(character_example), "\n")
+cat("Logical:", logical_example, "- Type:", typeof(logical_example), "\n")
+cat("Complex:", complex_example, "- Type:", typeof(complex_example), "\n")
+cat("Raw:", raw_example, "- Type:", typeof(raw_example), "\n")
+```
+
+### 🎯 Type vs Class
+
+Understanding the difference between `typeof()` and `class()`:
+
+```{r type_vs_class}
+# Create a numeric vector
+numbers <- c(1, 2, 3, 4, 5)
+
+cat("Understanding type vs class:\n")
+cat("typeof(numbers):", typeof(numbers), "\n")
+cat("class(numbers):", class(numbers), "\n")
+cat("mode(numbers):", mode(numbers), "\n")
+
+# For most basic types, they're the same
+cat("\nFor basic types:\n")
+single_number <- 42.5
+cat("typeof():", typeof(single_number), "\n")
+cat("class():", class(single_number), "\n")
+```
+
+## Numeric Data Types
+
+### 🔢 Numeric (Double)
+
+The most common numeric type in R:
+
+```{r numeric_type}
+# Numeric values (double precision)
+temperature <- 23.5
+price <- 99.99
+pi_approx <- 3.14159
+scientific <- 1.23e-4  # Scientific notation
+
+cat("=== Numeric (Double) Type ===\n")
+cat("Temperature:", temperature, "°C\n")
+cat("Price: $", price, "\n")
+cat("Pi approximation:", pi_approx, "\n")
+cat("Scientific notation:", scientific, "\n")
+
+# Properties of numeric values
+cat("\nProperties:\n")
+cat("Class:", class(temperature), "\n")
+cat("Type:", typeof(temperature), "\n")
+cat("Is numeric:", is.numeric(temperature), "\n")
+cat("Is integer:", is.integer(temperature), "\n")
+
+# Special numeric values
+special_values <- c(Inf, -Inf, NaN, NA)
+cat("\nSpecial numeric values:\n")
+for(val in special_values) {
+  cat("Value:", val, "- Class:", class(val), "\n")
+}
+```
+
+### 🎯 Integer Type
+
+Whole numbers with 'L' suffix:
+
+```{r integer_type}
+# Integer values (use L suffix)
+count <- 10L
+age <- 25L
+year <- 2024L
+
+cat("=== Integer Type ===\n")
+cat("Count:", count, "\n")
+cat("Age:", age, "\n")
+cat("Year:", year, "\n")
+
+# Verify they're integers
+cat("\nVerification:\n")
+cat("count - Type:", typeof(count), "- Is integer:", is.integer(count), "\n")
+cat("age - Type:", typeof(age), "- Is integer:", is.integer(age), "\n")
+
+# Without L suffix, they're numeric
+age_numeric <- 25
+cat("\nComparison:\n")
+cat("age (with L):", typeof(age), "\n")
+cat("age_numeric (without L):", typeof(age_numeric), "\n")
+
+# Integer operations
+cat("\nInteger operations:\n")
+result1 <- count + age
+result2 <- count * 2L
+cat("Integer + Integer:", result1, "- Type:", typeof(result1), "\n")
+cat("Integer * Integer:", result2, "- Type:", typeof(result2), "\n")
+```
+
+## Character Data Type
+
+### 📝 Working with Text
+
+Character data represents text strings:
+
+```{r character_type}
+# Character/string values
+name <- "Alice Johnson"
+city <- "New York"
+message <- "Hello, World!"
+empty_string <- ""
+multiline <- "Line 1\nLine 2\nLine 3"
+
+cat("=== Character Type ===\n")
+cat("Name:", name, "\n")
+cat("City:", city, "\n")
+cat("Message:", message, "\n")
+cat("Empty string:", '\"', empty_string, '\"', "\n")
+
+# Character properties
+cat("\nProperties:\n")
+cat("Class of name:", class(name), "\n")
+cat("Type of name:", typeof(name), "\n")
+cat("Length of name:", nchar(name), "\n")  # Number of characters
+cat("Is character:", is.character(name), "\n")
+
+# Multiline strings
+cat("\nMultiline string:\n")
+cat(multiline)
+```
+
+### 🔤 Character Operations
+
+```{r character_operations}
+# String manipulation
+first_name <- "John"
+last_name <- "Doe"
+age <- 30
+
+# Concatenation
+full_name <- paste(first_name, last_name)
+full_name_sep <- paste(first_name, last_name, sep = "_")
+
+cat("=== Character Operations ===\n")
+cat("First name:", first_name, "\n")
+cat("Last name:", last_name, "\n")
+cat("Full name:", full_name, "\n")
+cat("With separator:", full_name_sep, "\n")
+
+# More string operations
+upper_name <- toupper(full_name)
+lower_name <- tolower(full_name)
+name_length <- nchar(full_name)
+
+cat("\nString transformations:\n")
+cat("Uppercase:", upper_name, "\n")
+cat("Lowercase:", lower_name, "\n")
+cat("Length:", name_length, "characters\n")
+
+# Creating strings from other types
+number_as_string <- as.character(age)
+cat("\nType conversion:\n")
+cat("Age as number:", age, "- Type:", typeof(age), "\n")
+cat("Age as string:", number_as_string, "- Type:", typeof(number_as_string), "\n")
+```
+
+## Logical Data Type
+
+### ✅ Boolean Values
+
+Logical data represents TRUE/FALSE values:
+
+```{r logical_type}
+# Logical values
+is_student <- TRUE
+has_license <- FALSE
+is_adult <- TRUE
+completed <- FALSE
+
+cat("=== Logical Type ===\n")
+cat("Is student:", is_student, "\n")
+cat("Has license:", has_license, "\n")
+cat("Is adult:", is_adult, "\n")
+cat("Completed:", completed, "\n")
+
+# Properties
+cat("\nProperties:\n")
+cat("Class:", class(is_student), "\n")
+cat("Type:", typeof(is_student), "\n")
+cat("Is logical:", is.logical(is_student), "\n")
+
+# Logical operations
+can_vote <- is_adult && has_license  # AND operation
+can_participate <- is_student || is_adult  # OR operation
+not_student <- !is_student  # NOT operation
+
+cat("\nLogical operations:\n")
+cat("Can vote (adult AND has license):", can_vote, "\n")
+cat("Can participate (student OR adult):", can_participate, "\n")
+cat("Not student:", not_student, "\n")
+```
+
+### 🎯 Logical from Comparisons
+
+Logical values often result from comparisons:
+
+```{r logical_comparisons}
+# Comparisons create logical values
+x <- 10
+y <- 15
+
+cat("=== Comparisons Create Logicals ===\n")
+cat("x =", x, ", y =", y, "\n\n")
+
+# Comparison operators
+equal_check <- x == y
+not_equal <- x != y
+less_than <- x < y
+greater_than <- x > y
+less_equal <- x <= y
+greater_equal <- x >= y
+
+cat("x == y:", equal_check, "\n")
+cat("x != y:", not_equal, "\n")
+cat("x < y:", less_than, "\n")
+cat("x > y:", greater_than, "\n")
+cat("x <= y:", less_equal, "\n")
+cat("x >= y:", greater_equal, "\n")
+
+# Logical values in conditions
+if (x < y) {
+  cat("\nCondition result: x is less than y\n")
+}
+```
+
+## Complex Data Type
+
+### 🔢 Complex Numbers
+
+R supports complex numbers with real and imaginary parts:
+
+```{r complex_type}
+# Complex numbers
+z1 <- 3 + 4i
+z2 <- complex(real = 2, imaginary = -1)
+z3 <- complex(modulus = 5, argument = pi/4)
+
+cat("=== Complex Type ===\n")
+cat("z1 =", z1, "\n")
+cat("z2 =", z2, "\n")
+cat("z3 =", z3, "\n")
+
+# Properties of complex numbers
+cat("\nProperties of z1:\n")
+cat("Class:", class(z1), "\n")
+cat("Type:", typeof(z1), "\n")
+cat("Real part:", Re(z1), "\n")
+cat("Imaginary part:", Im(z1), "\n")
+cat("Modulus (magnitude):", Mod(z1), "\n")
+cat("Argument (angle):", Arg(z1), "radians\n")
+
+# Complex operations
+z_sum <- z1 + z2
+z_product <- z1 * z2
+z_conjugate <- Conj(z1)
+
+cat("\nComplex operations:\n")
+cat("z1 + z2 =", z_sum, "\n")
+cat("z1 * z2 =", z_product, "\n")
+cat("Conjugate of z1 =", z_conjugate, "\n")
+```
+
+## Type Checking and Testing
+
+### 🔍 Checking Data Types
+
+R provides many functions to test data types:
+
+```{r type_checking}
+# Create test variables
+num_var <- 42.5
+int_var <- 42L
+char_var <- "Hello"
+log_var <- TRUE
+comp_var <- 3 + 4i
+
+# Testing functions
+test_vars <- list(
+  numeric = num_var,
+  integer = int_var, 
+  character = char_var,
+  logical = log_var,
+  complex = comp_var
+)
+
+cat("=== Type Testing Functions ===\n")
+for (name in names(test_vars)) {
+  var <- test_vars[[name]]
+  cat("\nVariable:", name, "=", var, "\n")
+  cat("  is.numeric():", is.numeric(var), "\n")
+  cat("  is.integer():", is.integer(var), "\n")
+  cat("  is.character():", is.character(var), "\n")
+  cat("  is.logical():", is.logical(var), "\n")
+  cat("  is.complex():", is.complex(var), "\n")
+  cat("  class():", class(var), "\n")
+  cat("  typeof():", typeof(var), "\n")
+}
+```
+
+### 🎯 Specialized Type Tests
+
+```{r specialized_tests}
+# More specific type tests
+test_values <- list(
+  regular_number = 42,
+  infinity = Inf,
+  not_a_number = NaN,
+  missing_value = NA,
+  finite_number = 100
+)
+
+cat("=== Specialized Type Tests ===\n")
+for (name in names(test_values)) {
+  val <- test_values[[name]]
+  cat("\nValue:", name, "=", val, "\n")
+  cat("  is.finite():", is.finite(val), "\n")
+  cat("  is.infinite():", is.infinite(val), "\n")
+  cat("  is.nan():", is.nan(val), "\n")
+  cat("  is.na():", is.na(val), "\n")
+}
+```
+
+## Type Conversion (Coercion)
+
+### 🔄 Explicit Conversion
+
+Converting between types:
+
+```{r type_conversion}
+# Original values
+original_num <- 42.7
+original_char <- "123"
+original_log <- TRUE
+
+cat("=== Type Conversion ===\n")
+cat("Original values:\n")
+cat("Number:", original_num, "- Type:", typeof(original_num), "\n")
+cat("Character:", original_char, "- Type:", typeof(original_char), "\n")
+cat("Logical:", original_log, "- Type:", typeof(original_log), "\n\n")
+
+# Convert to different types
+cat("Converting number (42.7):\n")
+cat("  as.integer():", as.integer(original_num), "\n")
+cat("  as.character():", as.character(original_num), "\n")
+cat("  as.logical():", as.logical(original_num), "\n")
+
+cat("\nConverting character ('123'):\n")
+cat("  as.numeric():", as.numeric(original_char), "\n")
+cat("  as.integer():", as.integer(original_char), "\n")
+cat("  as.logical():", as.logical(original_char), "\n")
+
+cat("\nConverting logical (TRUE):\n")
+cat("  as.numeric():", as.numeric(original_log), "\n")
+cat("  as.integer():", as.integer(original_log), "\n")
+cat("  as.character():", as.character(original_log), "\n")
+```
+
+### ⚠️ Automatic Coercion
+
+R automatically converts types when needed:
+
+```{r automatic_coercion}
+# Automatic coercion in operations
+cat("=== Automatic Coercion ===\n")
+
+# Numeric + Logical
+num_result <- 5 + TRUE  # TRUE becomes 1
+cat("5 + TRUE =", num_result, "\n")
+
+# Numeric + Character creates character
+mixed_vector <- c(1, 2, "three", 4)
+cat("Mixed vector:", mixed_vector, "\n")
+cat("Type of mixed vector:", typeof(mixed_vector), "\n")
+
+# Hierarchy of coercion: logical → integer → numeric → character
+hierarchy_demo <- c(TRUE, 1L, 2.5, "text")
+cat("Coercion hierarchy:", hierarchy_demo, "\n")
+cat("Final type:", typeof(hierarchy_demo), "\n")
+
+# Logical operations with numbers
+cat("\nLogical operations with numbers:\n")
+cat("5 > 3:", 5 > 3, "\n")
+cat("(5 > 3) + (2 < 4):", (5 > 3) + (2 < 4), "\n")  # TRUE + TRUE = 2
+```
+
+## Missing Values and Special Values
+
+### ❓ Handling Missing Data
+
+```{r missing_values}
+# Different types of missing/special values
+regular_na <- NA                    # Generic NA
+numeric_na <- NA_real_             # Numeric NA
+integer_na <- NA_integer_          # Integer NA
+character_na <- NA_character_      # Character NA
+logical_na <- NA                   # Logical NA
+
+positive_inf <- Inf                # Positive infinity
+negative_inf <- -Inf               # Negative infinity
+not_a_number <- NaN               # Not a Number
+
+cat("=== Missing and Special Values ===\n")
+cat("Generic NA:", regular_na, "- Type:", typeof(regular_na), "\n")
+cat("Numeric NA:", numeric_na, "- Type:", typeof(numeric_na), "\n")
+cat("Integer NA:", integer_na, "- Type:", typeof(integer_na), "\n")
+cat("Character NA:", character_na, "- Type:", typeof(character_na), "\n")
+
+cat("\nSpecial numeric values:\n")
+cat("Positive infinity:", positive_inf, "- Type:", typeof(positive_inf), "\n")
+cat("Negative infinity:", negative_inf, "- Type:", typeof(negative_inf), "\n")
+cat("Not a Number:", not_a_number, "- Type:", typeof(not_a_number), "\n")
+
+# Testing for special values
+test_values <- c(10, NA, Inf, -Inf, NaN)
+cat("\nTesting values:", test_values, "\n")
+for(i in 1:length(test_values)) {
+  val <- test_values[i]
+  cat("Value", i, ":", val, 
+      "- is.na():", is.na(val),
+      "- is.finite():", is.finite(val),
+      "- is.infinite():", is.infinite(val), "\n")
+}
+```
+
+## Practical Examples
+
+### 💼 Real-World Data Type Usage
+
+```{r practical_examples}
+# Student record system
+cat("=== Student Record System ===\n")
+
+# Different data types for different information
+student_id <- 12345L                    # Integer
+student_name <- "Sarah Connor"          # Character
+current_gpa <- 3.75                     # Numeric
+is_enrolled <- TRUE                     # Logical
+graduation_date <- NA                   # Missing (not yet graduated)
+complex_grade <- 3.5 + 0.5i            # Complex (theoretical use)
+
+# Display student information
+cat("Student ID:", student_id, "(", typeof(student_id), ")\n")
+cat("Name:", student_name, "(", typeof(student_name), ")\n")
+cat("GPA:", current_gpa, "(", typeof(current_gpa), ")\n")
+cat("Enrolled:", is_enrolled, "(", typeof(is_enrolled), ")\n")
+cat("Graduation Date:", graduation_date, "(", typeof(graduation_date), ")\n")
+
+# Data validation
+cat("\nData Validation:\n")
+cat("ID is integer:", is.integer(student_id), "\n")
+cat("Name is character:", is.character(student_name), "\n")
+cat("GPA is numeric:", is.numeric(current_gpa), "\n")
+cat("Enrollment status is logical:", is.logical(is_enrolled), "\n")
+cat("Has graduation date:", !is.na(graduation_date), "\n")
+
+# GPA calculation with type awareness
+test_scores <- c(85.5, 92.0, 78.3, 96.7)  # Numeric grades
+credit_hours <- c(3L, 4L, 3L, 4L)          # Integer credit hours
+
+# Calculate weighted GPA
+total_grade_points <- sum(test_scores * credit_hours)
+total_credits <- sum(credit_hours)
+calculated_gpa <- total_grade_points / total_credits / 100 * 4  # Convert to 4.0 scale
+
+cat("\nGPA Calculation:\n")
+cat("Test scores:", test_scores, "\n")
+cat("Credit hours:", credit_hours, "\n")
+cat("Calculated GPA:", round(calculated_gpa, 2), "\n")
+cat("Type of calculated GPA:", typeof(calculated_gpa), "\n")
+```
+
+### 📊 Data Type Summary Table
+
+```{r data_type_summary}
+# Create a comprehensive summary
+data_type_summary <- data.frame(
+  Type = c("logical", "integer", "numeric", "character", "complex"),
+  Description = c(
+    "TRUE/FALSE values",
+    "Whole numbers with L",
+    "Real numbers (double)",
+    "Text strings", 
+    "Numbers with real + imaginary"
+  ),
+  Example = c("TRUE", "42L", "42.5", "'Hello'", "3+4i"),
+  `Test_Function` = c("is.logical()", "is.integer()", "is.numeric()", "is.character()", "is.complex()"),
+  `Convert_Function` = c("as.logical()", "as.integer()", "as.numeric()", "as.character()", "as.complex()"),
+  stringsAsFactors = FALSE
+)
+
+cat("=== Data Type Summary ===\n")
+print(data_type_summary)
+```
+
+## Best Practices
+
+### ✅ Data Type Best Practices
+
+```{r best_practices}
+cat("=== Data Type Best Practices ===\n\n")
+
+# 1. Always check your data types
+unknown_data <- "123"
+cat("1. Always check data types:\n")
+cat("   Data:", unknown_data, "- Type:", typeof(unknown_data), "\n")
+if (is.character(unknown_data)) {
+  cat("   Converting to numeric:", as.numeric(unknown_data), "\n")
+}
+
+# 2. Use appropriate types for your data
+cat("\n2. Use appropriate types:\n")
+person_age <- 25L        # Integer for counting
+person_height <- 175.5   # Numeric for measurements
+person_name <- "Alice"   # Character for text
+is_student <- TRUE       # Logical for yes/no
+
+cat("   Age (count):", person_age, "(", class(person_age), ")\n")
+cat("   Height (measure):", person_height, "(", class(person_height), ")\n")
+cat("   Name (text):", person_name, "(", class(person_name), ")\n")
+cat("   Student (yes/no):", is_student, "(", class(is_student), ")\n")
+
+# 3. Handle missing values explicitly
+cat("\n3. Handle missing values:\n")
+scores_with_missing <- c(85, 92, NA, 78, 96)
+cat("   Scores:", scores_with_missing, "\n")
+cat("   Mean ignoring NA:", mean(scores_with_missing, na.rm = TRUE), "\n")
+cat("   Count of missing:", sum(is.na(scores_with_missing)), "\n")
+
+# 4. Be careful with automatic coercion
+cat("\n4. Watch automatic coercion:\n")
+mixed_calc <- c(1, 2, 3, "4")  # All become characters
+cat("   Mixed vector:", mixed_calc, "(", class(mixed_calc), ")\n")
+cat("   Better approach: check and convert explicitly\n")
+```
+
+## Summary
+
+### 🎯 Key Takeaways
+
+You've mastered R's fundamental data types:
+
+```{r key_takeaways}
+key_points <- data.frame(
+  Data_Type = c("Logical", "Integer", "Numeric", "Character", "Complex"),
+  Key_Points = c(
+    "TRUE/FALSE, result of comparisons",
+    "Whole numbers, use L suffix",
+    "Real numbers, most common numeric",
+    "Text strings, use quotes",
+    "Real + imaginary parts"
+  ),
+  Common_Use = c(
+    "Conditions, filters, flags",
+    "Counting, indexing",
+    "Measurements, calculations", 
+    "Names, categories, text",
+    "Mathematical computations"
+  ),
+  stringsAsFactors = FALSE
+)
+
+cat("=== Data Types Summary ===\n")
+print(key_points)
+
+cat("\n=== Remember ===\n")
+cat("✅ Every value has a type\n")
+cat("✅ Use typeof() and class() to check\n")
+cat("✅ R can convert types automatically\n")
+cat("✅ Use is.*() functions to test types\n")
+cat("✅ Use as.*() functions to convert types\n")
+cat("✅ Handle missing values (NA) appropriately\n")
+cat("✅ Choose the right type for your data\n")
+```
+
+## Next Steps
+
+Excellent! You now understand R's fundamental data types. This knowledge is essential for working with R's powerful data structures and performing calculations.
+
+👉 **Continue to**: [R Numbers](R_Numbers.Rmd) to dive deeper into working with numeric data in R.
+
+---
+
+*"Understanding data types is like learning the alphabet - essential for everything that follows!"* 🏷️✨

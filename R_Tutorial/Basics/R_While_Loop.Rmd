@@ -1,0 +1,751 @@
+---
+title: "R While Loop - Repetitive Execution and Iteration"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🔁 R While Loop - Mastering Repetitive Tasks
+
+## Introduction
+
+While loops are fundamental control structures that allow you to repeat code execution as long as a specific condition remains true. They are particularly useful when you don't know in advance how many times you need to repeat an operation, or when the repetition depends on changing conditions during execution. This tutorial will teach you everything about while loops in R, from basic concepts to advanced applications.
+
+## Basic While Loop Structure
+
+### 🔄 Simple While Loops
+
+```{r basic_while}
+cat("=== Basic While Loop ===\n")
+
+# Simple counting example
+counter <- 1
+
+cat("Counting from 1 to 5:\n")
+while (counter <= 5) {
+  cat("Count:", counter, "\n")
+  counter <- counter + 1  # Important: increment to avoid infinite loop
+}
+
+cat("Final counter value:", counter, "\n\n")
+
+# Countdown example
+countdown <- 10
+
+cat("Rocket launch countdown:\n")
+while (countdown > 0) {
+  cat(countdown, "... ")
+  countdown <- countdown - 1
+}
+cat("🚀 BLAST OFF!\n\n")
+
+# Sum calculation
+sum_total <- 0
+number <- 1
+target_sum <- 50
+
+cat("Finding numbers that sum to", target_sum, ":\n")
+while (sum_total < target_sum) {
+  sum_total <- sum_total + number
+  cat("Adding", number, ", total so far:", sum_total, "\n")
+  number <- number + 1
+}
+
+cat("Reached target! Total:", sum_total, "using", number - 1, "numbers\n")
+```
+
+### 🎯 Condition-Based Loops
+
+```{r condition_based}
+cat("=== Condition-Based While Loops ===\n")
+
+# Password validation simulation
+attempts <- 0
+max_attempts <- 3
+correct_password <- "secret123"
+user_passwords <- c("password", "123456", "secret123")  # Simulated user attempts
+
+cat("Password validation system:\n")
+while (attempts < max_attempts) {
+  attempts <- attempts + 1
+  current_attempt <- user_passwords[attempts]  # Simulated user input
+  
+  cat("Attempt", attempts, ": Password entered:", current_attempt, "\n")
+  
+  if (current_attempt == correct_password) {
+    cat("✅ Login successful!\n")
+    break  # Exit the loop when password is correct
+  } else {
+    remaining <- max_attempts - attempts
+    if (remaining > 0) {
+      cat("❌ Incorrect password.", remaining, "attempts remaining.\n")
+    }
+  }
+}
+
+if (attempts >= max_attempts && user_passwords[attempts] != correct_password) {
+  cat("🔒 Account locked after", max_attempts, "failed attempts.\n")
+}
+
+# Random number guessing game
+set.seed(123)  # For reproducible results
+secret_number <- sample(1:100, 1)
+guess_attempts <- 0
+max_guesses <- 7
+guesses <- c(50, 75, 62, 68, 71, 69, 70)  # Simulated guesses
+
+cat("\nNumber guessing game (1-100):\n")
+cat("Secret number is:", secret_number, "(hidden from player)\n")
+
+while (guess_attempts < max_guesses) {
+  guess_attempts <- guess_attempts + 1
+  current_guess <- guesses[guess_attempts]
+  
+  cat("Guess", guess_attempts, ":", current_guess, "\n")
+  
+  if (current_guess == secret_number) {
+    cat("🎉 Correct! You won in", guess_attempts, "guesses!\n")
+    break
+  } else if (current_guess < secret_number) {
+    cat("📈 Too low! Try higher.\n")
+  } else {
+    cat("📉 Too high! Try lower.\n")
+  }
+}
+
+if (guess_attempts >= max_guesses && guesses[guess_attempts] != secret_number) {
+  cat("😞 Game over! The number was", secret_number, "\n")
+}
+```
+
+## Advanced While Loop Techniques
+
+### 🛠️ Complex Loop Logic
+
+```{r advanced_while}
+cat("=== Advanced While Loop Techniques ===\n")
+
+# Bank account interest calculation
+initial_balance <- 1000
+target_balance <- 2000
+annual_rate <- 0.05
+years <- 0
+
+current_balance <- initial_balance
+
+cat("Investment growth simulation:\n")
+cat("Initial balance: $", initial_balance, "\n")
+cat("Target balance: $", target_balance, "\n")
+cat("Annual interest rate:", annual_rate * 100, "%\n\n")
+
+while (current_balance < target_balance) {
+  years <- years + 1
+  interest_earned <- current_balance * annual_rate
+  current_balance <- current_balance + interest_earned
+  
+  cat("Year", years, ":")
+  cat(" Balance: $", round(current_balance, 2))
+  cat(" (Interest: $", round(interest_earned, 2), ")\n")
+}
+
+cat("\n💰 Target reached in", years, "years!\n")
+cat("Final balance: $", round(current_balance, 2), "\n\n")
+
+# Fibonacci sequence generation
+cat("Fibonacci sequence generation:\n")
+fibonacci <- c(0, 1)  # Start with first two numbers
+max_value <- 1000
+
+while (TRUE) {  # Infinite loop with break condition
+  next_fib <- fibonacci[length(fibonacci)] + fibonacci[length(fibonacci) - 1]
+  
+  if (next_fib > max_value) {
+    break  # Exit when we exceed max_value
+  }
+  
+  fibonacci <- c(fibonacci, next_fib)
+}
+
+cat("Fibonacci numbers up to", max_value, ":\n")
+cat(fibonacci, "\n")
+cat("Generated", length(fibonacci), "Fibonacci numbers\n\n")
+
+# Prime number finder
+find_primes <- function(limit) {
+  primes <- c()
+  candidate <- 2
+  
+  while (candidate <= limit) {
+    is_prime <- TRUE
+    
+    # Check if candidate is divisible by any known prime
+    test_limit <- sqrt(candidate)
+    for (prime in primes) {
+      if (prime > test_limit) break
+      if (candidate %% prime == 0) {
+        is_prime <- FALSE
+        break
+      }
+    }
+    
+    if (is_prime) {
+      primes <- c(primes, candidate)
+    }
+    
+    candidate <- candidate + 1
+  }
+  
+  return(primes)
+}
+
+prime_limit <- 50
+prime_numbers <- find_primes(prime_limit)
+cat("Prime numbers up to", prime_limit, ":\n")
+cat(prime_numbers, "\n")
+cat("Found", length(prime_numbers), "prime numbers\n")
+```
+
+### 🔄 Nested While Loops
+
+```{r nested_while}
+cat("=== Nested While Loops ===\n")
+
+# Multiplication table
+cat("Multiplication table (1-5):\n")
+cat("     ")
+for (j in 1:5) cat(sprintf("%4d", j))
+cat("\n")
+
+i <- 1
+while (i <= 5) {
+  cat(sprintf("%2d: ", i))
+  j <- 1
+  while (j <= 5) {
+    product <- i * j
+    cat(sprintf("%4d", product))
+    j <- j + 1
+  }
+  cat("\n")
+  i <- i + 1
+}
+
+# Pattern printing
+cat("\nStar pattern:\n")
+row <- 1
+while (row <= 5) {
+  col <- 1
+  while (col <= row) {
+    cat("*")
+    col <- col + 1
+  }
+  cat("\n")
+  row <- row + 1
+}
+
+# Number pyramid
+cat("\nNumber pyramid:\n")
+row <- 1
+while (row <= 4) {
+  # Print spaces for alignment
+  spaces <- 4 - row
+  space_count <- 1
+  while (space_count <= spaces) {
+    cat(" ")
+    space_count <- space_count + 1
+  }
+  
+  # Print numbers
+  num_count <- 1
+  while (num_count <= row) {
+    cat(num_count, " ")
+    num_count <- num_count + 1
+  }
+  
+  cat("\n")
+  row <- row + 1
+}
+```
+
+## Practical While Loop Applications
+
+### 📊 Data Processing Examples
+
+```{r data_processing}
+cat("=== Data Processing with While Loops ===\n")
+
+# Reading data until condition is met
+simulate_sensor_data <- function() {
+  # Simulate temperature sensor readings
+  set.seed(42)
+  temperatures <- round(runif(20, 15, 35), 1)
+  return(temperatures)
+}
+
+sensor_readings <- simulate_sensor_data()
+cat("Simulated temperature readings:", sensor_readings, "\n\n")
+
+# Monitor temperature until it's within safe range
+safe_min <- 18
+safe_max <- 30
+reading_index <- 1
+unsafe_count <- 0
+
+cat("Temperature monitoring system:\n")
+cat("Safe range:", safe_min, "°C -", safe_max, "°C\n\n")
+
+while (reading_index <= length(sensor_readings)) {
+  current_temp <- sensor_readings[reading_index]
+  
+  cat("Reading", reading_index, ": Temperature =", current_temp, "°C")
+  
+  if (current_temp < safe_min) {
+    cat(" ❄️ Too cold! (Below", safe_min, "°C)")
+    unsafe_count <- unsafe_count + 1
+  } else if (current_temp > safe_max) {
+    cat(" 🔥 Too hot! (Above", safe_max, "°C)")
+    unsafe_count <- unsafe_count + 1
+  } else {
+    cat(" ✅ Safe temperature")
+  }
+  
+  cat("\n")
+  reading_index <- reading_index + 1
+}
+
+cat("\nSummary: ", unsafe_count, " unsafe readings out of", length(sensor_readings), "total readings\n")
+safety_percentage <- ((length(sensor_readings) - unsafe_count) / length(sensor_readings)) * 100
+cat("Safety rate:", round(safety_percentage, 1), "%\n\n")
+
+# Process data in batches
+process_batch <- function(batch_data) {
+  # Simulate processing time and return summary
+  total <- sum(batch_data)
+  avg <- mean(batch_data)
+  return(list(total = total, average = avg, count = length(batch_data)))
+}
+
+large_dataset <- 1:50
+batch_size <- 10
+processed_batches <- 0
+batch_start <- 1
+
+cat("Batch processing simulation:\n")
+cat("Dataset size:", length(large_dataset), "items\n")
+cat("Batch size:", batch_size, "items\n\n")
+
+while (batch_start <= length(large_dataset)) {
+  batch_end <- min(batch_start + batch_size - 1, length(large_dataset))
+  current_batch <- large_dataset[batch_start:batch_end]
+  
+  processed_batches <- processed_batches + 1
+  batch_result <- process_batch(current_batch)
+  
+  cat("Batch", processed_batches, "(items", batch_start, "-", batch_end, "):")
+  cat(" Total =", batch_result$total)
+  cat(", Average =", round(batch_result$average, 1))
+  cat(", Count =", batch_result$count, "\n")
+  
+  batch_start <- batch_end + 1
+}
+
+cat("\nProcessed", processed_batches, "batches successfully\n")
+```
+
+### 🎮 Interactive Simulations
+
+```{r interactive_simulations}
+cat("=== Interactive Simulations ===\n")
+
+# Simple economy simulation
+simulate_business <- function() {
+  cash <- 1000
+  day <- 0
+  daily_costs <- 50
+  customers_per_day <- sample(5:15, 1)  # Random customers
+  profit_per_customer <- 20
+  
+  cat("🏪 Business Simulation Started\n")
+  cat("Starting cash: $", cash, "\n")
+  cat("Daily fixed costs: $", daily_costs, "\n")
+  cat("Profit per customer: $", profit_per_customer, "\n\n")
+  
+  while (cash > 0 && day < 30) {  # Run for max 30 days or until bankrupt
+    day <- day + 1
+    
+    # Random customer count each day
+    daily_customers <- sample(0:20, 1)
+    daily_revenue <- daily_customers * profit_per_customer
+    daily_profit <- daily_revenue - daily_costs
+    cash <- cash + daily_profit
+    
+    cat("Day", sprintf("%2d", day), ":")
+    cat(" Customers =", sprintf("%2d", daily_customers))
+    cat(", Revenue = $", sprintf("%3d", daily_revenue))
+    cat(", Profit = $", sprintf("%4d", daily_profit))
+    cat(", Cash = $", sprintf("%4d", cash))
+    
+    if (daily_profit > 0) {
+      cat(" 📈")
+    } else {
+      cat(" 📉")
+    }
+    cat("\n")
+    
+    if (cash <= 0) {
+      cat("\n💸 Business went bankrupt on day", day, "!\n")
+      break
+    }
+  }
+  
+  if (cash > 0) {
+    if (day >= 30) {
+      cat("\n🎉 Business survived 30 days! Final cash: $", cash, "\n")
+    }
+  }
+  
+  return(list(final_cash = cash, days_operated = day))
+}
+
+# Run business simulation
+business_result <- simulate_business()
+
+# Population growth simulation
+cat("\n=== Population Growth Simulation ===\n")
+population <- 100
+growth_rate <- 0.05  # 5% per year
+carrying_capacity <- 2000
+years <- 0
+max_years <- 50
+
+cat("Population dynamics:\n")
+cat("Starting population:", population, "\n")
+cat("Growth rate:", growth_rate * 100, "% per year\n")
+cat("Carrying capacity:", carrying_capacity, "\n\n")
+
+while (population < carrying_capacity * 0.95 && years < max_years) {
+  years <- years + 1
+  
+  # Logistic growth model
+  growth_factor <- 1 + growth_rate * (1 - population / carrying_capacity)
+  new_population <- round(population * growth_factor)
+  growth_this_year <- new_population - population
+  
+  population <- new_population
+  
+  if (years %% 5 == 0 || years <= 10) {  # Print every 5 years or first 10 years
+    cat("Year", sprintf("%2d", years), ":")
+    cat(" Population =", sprintf("%4d", population))
+    cat(" (Growth: +", sprintf("%3d", growth_this_year), ")")
+    
+    capacity_percent <- round((population / carrying_capacity) * 100, 1)
+    cat(" [", capacity_percent, "% of capacity]\n")
+  }
+}
+
+cat("\nSimulation ended after", years, "years\n")
+cat("Final population:", population, "\n")
+cat("Percentage of carrying capacity:", round((population / carrying_capacity) * 100, 1), "%\n")
+```
+
+## Loop Control and Safety
+
+### ⚠️ Avoiding Infinite Loops
+
+```{r loop_safety}
+cat("=== Loop Safety and Control ===\n")
+
+# Safe loop with maximum iterations
+safe_while_demo <- function(start_value, increment, target, max_iterations = 100) {
+  current <- start_value
+  iterations <- 0
+  
+  cat("Safe while loop demo:\n")
+  cat("Start:", start_value, ", Increment:", increment, ", Target:", target, "\n")
+  cat("Maximum iterations allowed:", max_iterations, "\n\n")
+  
+  while (current < target && iterations < max_iterations) {
+    iterations <- iterations + 1
+    current <- current + increment
+    
+    if (iterations <= 10 || iterations %% 10 == 0) {  # Show first 10 and every 10th
+      cat("Iteration", iterations, ": current =", current, "\n")
+    }
+    
+    # Safety check
+    if (iterations >= max_iterations) {
+      cat("⚠️ Maximum iterations reached! Stopping to prevent infinite loop.\n")
+      break
+    }
+  }
+  
+  if (current >= target) {
+    cat("✅ Target reached in", iterations, "iterations\n")
+  } else {
+    cat("❌ Target not reached within", max_iterations, "iterations\n")
+  }
+  
+  return(list(final_value = current, iterations = iterations))
+}
+
+# Test safe loop
+result1 <- safe_while_demo(1, 2, 50, 100)
+cat("\n")
+result2 <- safe_while_demo(1, 0.1, 50, 100)  # This would take too long without safety
+
+# Input validation with while loop
+validate_input <- function(input_values, validation_rules) {
+  cat("\nInput validation system:\n")
+  
+  for (i in seq_along(input_values)) {
+    value <- input_values[i]
+    rule <- validation_rules[i]
+    attempts <- 1
+    max_attempts <- 3
+    
+    cat("Validating input", i, ":", value, "\n")
+    
+    while (attempts <= max_attempts) {
+      is_valid <- switch(rule,
+        "positive" = value > 0,
+        "email" = grepl("@", value),
+        "numeric" = is.numeric(value),
+        "non_empty" = !is.na(value) && value != "",
+        TRUE  # Default: assume valid
+      )
+      
+      if (is_valid) {
+        cat("  ✅ Valid on attempt", attempts, "\n")
+        break
+      } else {
+        cat("  ❌ Invalid (rule:", rule, ") - attempt", attempts, "/", max_attempts, "\n")
+        
+        if (attempts < max_attempts) {
+          # In real application, you might prompt for new input here
+          # For demo, we'll modify the value slightly
+          if (rule == "positive" && is.numeric(value)) {
+            value <- abs(value) + 1  # Make positive
+            cat("     Corrected value to:", value, "\n")
+          }
+        }
+      }
+      
+      attempts <- attempts + 1
+    }
+    
+    if (attempts > max_attempts && !exists("is_valid") || !is_valid) {
+      cat("  🚫 Input rejected after", max_attempts, "attempts\n")
+    }
+  }
+}
+
+# Test input validation
+test_inputs <- c(-5, "not_an_email", 42, "")
+test_rules <- c("positive", "email", "numeric", "non_empty")
+validate_input(test_inputs, test_rules)
+```
+
+### 🔧 Break and Next Statements
+
+```{r break_next}
+cat("=== Break and Next Statements ===\n")
+
+# Break statement example - find first number divisible by 7 and 13
+cat("Finding first number divisible by both 7 and 13:\n")
+number <- 1
+
+while (TRUE) {  # Infinite loop
+  if (number %% 7 == 0 && number %% 13 == 0) {
+    cat("Found it! The number is:", number, "\n")
+    break  # Exit the loop
+  }
+  number <- number + 1
+  
+  if (number > 1000) {  # Safety break
+    cat("Searched up to 1000 but no number found.\n")
+    break
+  }
+}
+
+# Next statement example (skip even numbers)
+cat("\nProcessing odd numbers only (1-20):\n")
+current <- 0
+
+while (current < 20) {
+  current <- current + 1
+  
+  if (current %% 2 == 0) {
+    next  # Skip even numbers
+  }
+  
+  cat("Processing odd number:", current, "\n")
+}
+
+# Complex break/next example - processing student grades
+cat("\nStudent grade processing:\n")
+student_scores <- c(85, 45, 92, 0, 78, -1, 88, 95, 12, 89)
+student_index <- 1
+processed_count <- 0
+failed_count <- 0
+
+while (student_index <= length(student_scores)) {
+  score <- student_scores[student_index]
+  
+  cat("Student", student_index, "- Score:", score)
+  
+  # Validate score
+  if (score < 0 || score > 100) {
+    cat(" ❌ Invalid score! Skipping...\n")
+    student_index <- student_index + 1
+    next  # Skip to next student
+  }
+  
+  # Special handling for zero scores
+  if (score == 0) {
+    cat(" ⚠️ Zero score - needs manual review\n")
+    student_index <- student_index + 1
+    next
+  }
+  
+  # Process valid scores
+  processed_count <- processed_count + 1
+  
+  if (score < 60) {
+    failed_count <- failed_count + 1
+    cat(" 📉 Failing grade")
+  } else if (score >= 90) {
+    cat(" 🌟 Excellent!")
+  } else if (score >= 80) {
+    cat(" 👍 Good job!")
+  } else {
+    cat(" 📝 Passing")
+  }
+  
+  cat("\n")
+  student_index <- student_index + 1
+}
+
+cat("\nProcessing summary:\n")
+cat("Total students:", length(student_scores), "\n")
+cat("Valid scores processed:", processed_count, "\n")
+cat("Failed grades:", failed_count, "\n")
+cat("Pass rate:", round(((processed_count - failed_count) / processed_count) * 100, 1), "%\n")
+```
+
+## Best Practices and Summary
+
+### ✅ While Loop Best Practices
+
+```{r while_best_practices}
+cat("=== While Loop Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Safety", "Performance", "Readability", "Logic", "Testing"),
+  Practice = c(
+    "Always include loop termination conditions",
+    "Use break and next appropriately",
+    "Use meaningful variable names for counters",
+    "Update loop variables inside the loop",
+    "Test edge cases and boundary conditions"
+  ),
+  Example = c(
+    "iterations < max_iterations",
+    "break when target found",
+    "student_count not i",
+    "counter <- counter + 1",
+    "Test with empty data, single item"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common While Loop Mistakes ===\n")
+mistakes <- c(
+  "Forgetting to update loop variable (infinite loop)",
+  "Wrong comparison operator in condition",
+  "Not handling edge cases (empty data, zero values)",
+  "Using while when for loop would be better",
+  "Not including safety maximum iteration limits"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Good vs Bad examples
+cat("\n=== Good vs Bad While Loop Examples ===\n")
+
+cat("❌ BAD - Infinite loop risk:\n")
+cat("while (x > 0) {\n")
+cat("  # Missing: x modification\n")
+cat("  process(x)\n")
+cat("}\n\n")
+
+cat("✅ GOOD - Safe loop:\n")
+cat("iterations <- 0\n")
+cat("while (x > 0 && iterations < 1000) {\n")
+cat("  x <- x - 1  # Update loop variable\n")
+cat("  process(x)\n")
+cat("  iterations <- iterations + 1\n")
+cat("}\n\n")
+
+# When to use while vs for
+cat("=== When to Use While vs For ===\n")
+comparison <- data.frame(
+  Scenario = c("Known iterations", "Unknown iterations", "Condition-based", "Array processing", "Time-based loops"),
+  While_Loop = c("❌ Overkill", "✅ Perfect", "✅ Ideal", "❌ Complex", "✅ Good"),
+  For_Loop = c("✅ Perfect", "❌ Not suitable", "❌ Complex", "✅ Ideal", "❌ Complex"),
+  stringsAsFactors = FALSE
+)
+
+print(comparison)
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "While loops repeat code as long as condition is TRUE",
+  "Always modify loop variables to avoid infinite loops",
+  "Use break to exit loop early when condition is met",
+  "Use next to skip current iteration and continue",
+  "Include safety maximum iteration counters",
+  "While loops are ideal for unknown iteration counts",
+  "Test loop termination conditions thoroughly",
+  "Use meaningful names for loop control variables"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# While loop components reference
+cat("\n=== While Loop Components ===\n")
+components <- data.frame(
+  Component = c("Condition", "Body", "Update", "Break", "Next", "Safety"),
+  Purpose = c("Controls execution", "Code to repeat", "Modify variables", "Exit early", "Skip iteration", "Prevent infinite loops"),
+  Example = c("while(x < 10)", "{process(x)}", "x <- x + 1", "if(found) break", "if(invalid) next", "iter < max_iter"),
+  stringsAsFactors = FALSE
+)
+
+print(components)
+
+cat("\n🎯 **Master while loops to handle dynamic, condition-based repetition!**\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R If...Else](./R_If_Else.Rmd) - Conditional statements  
+- **Next**: [R For Loop](./R_For_Loop.Rmd) - For loops and iterations
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice while loops with different scenarios to master repetitive programming patterns!* 🚀

@@ -1,0 +1,480 @@
+---
+title: "R Syntax - Basic Rules and Structure"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 📝 R Syntax - The Building Blocks
+
+## Introduction
+
+Learning R syntax is like learning the grammar of a new language. Once you understand the basic rules, you can start building more complex expressions and programs. This tutorial covers the fundamental syntax rules that govern how R code is written and executed.
+
+## Basic Syntax Rules
+
+### 🔤 Case Sensitivity
+
+R is **case-sensitive**, which means that `Variable`, `variable`, and `VARIABLE` are three different things!
+
+```{r case_sensitivity}
+# R is case-sensitive - these are all different!
+myVar <- 10
+MyVar <- 20  
+MYVAR <- 30
+
+# Display each variable
+cat("myVar =", myVar, "\n")
+cat("MyVar =", MyVar, "\n") 
+cat("MYVAR =", MYVAR, "\n")
+
+# This would cause an error if uncommented:
+# print(myvar)  # Error! 'myvar' doesn't exist
+```
+
+### 📋 Assignment Operators
+
+R has several ways to assign values to variables:
+
+```{r assignment_operators}
+# Different assignment operators
+x <- 5          # Left arrow (preferred)
+y = 10          # Equal sign (also works)
+15 -> z         # Right arrow (rarely used)
+
+# Display results
+cat("x =", x, "\n")
+cat("y =", y, "\n")
+cat("z =", z, "\n")
+
+# The <- operator is preferred in R community
+preferred_way <- "This is the R way!"
+print(preferred_way)
+```
+
+### 💬 Statement Separators
+
+You can write multiple statements on one line using semicolons:
+
+```{r statement_separators}
+# Multiple statements on one line
+a <- 1; b <- 2; c <- 3
+
+# Display results
+print(c(a, b, c))
+
+# But it's usually better to write them on separate lines for readability
+d <- 4
+e <- 5
+f <- 6
+print(c(d, e, f))
+```
+
+### 🔤 Valid Names and Identifiers
+
+R has rules for naming variables and functions:
+
+```{r naming_rules}
+# Valid names
+valid_name <- "OK"
+valid.name <- "OK"  
+valid_name_2 <- "OK"
+.valid_name <- "OK"  # starts with dot (hidden variable)
+
+# Display valid names
+cat("All these names are valid:\n")
+cat("valid_name:", valid_name, "\n")
+cat("valid.name:", valid.name, "\n")
+cat("valid_name_2:", valid_name_2, "\n")
+
+# Invalid names (would cause errors if uncommented):
+# 2invalid <- "Error!"     # Can't start with number
+# invalid-name <- "Error!" # Can't use hyphens
+# invalid name <- "Error!" # Can't have spaces
+```
+
+### 🎨 Naming Conventions
+
+R community follows certain naming conventions:
+
+```{r naming_conventions}
+# Different naming styles
+camelCase <- "likeThis"           # Less common in R
+snake_case <- "like_this"         # Most common in R
+dot.notation <- "like.this"       # Traditional R style
+PascalCase <- "LikeThis"         # For classes/constructors
+
+# Function names often use dots or underscores
+my_function <- function() "Hello!"
+my.function <- function() "Hello!"
+
+# Constants often use ALL_CAPS
+MAX_ITERATIONS <- 1000
+PI_APPROXIMATION <- 3.14159
+
+cat("Naming conventions examples:\n")
+cat("snake_case:", snake_case, "\n")
+cat("dot.notation:", dot.notation, "\n")
+cat("MAX_ITERATIONS:", MAX_ITERATIONS, "\n")
+```
+
+## Comments in R
+
+Comments are crucial for code documentation:
+
+### 📝 Single Line Comments
+
+```{r single_comments}
+# This is a single line comment
+x <- 10  # Comment at end of line
+
+# You can use multiple hash symbols for emphasis
+### This is an important section ###
+## Secondary importance ##
+# Regular comment
+
+# Comments are ignored during execution
+result <- x * 2  # Calculate double the value
+print(result)    # Display the result
+```
+
+### 📄 Multi-line Comments
+
+```{r multiline_comments}
+# R doesn't have built-in multi-line comments like /* */
+# So you need to use # for each line:
+
+# This is a multi-line comment
+# explaining what the next code block does.
+# It calculates the area of a circle
+# given the radius.
+
+radius <- 5
+area <- pi * radius^2
+cat("Area of circle with radius", radius, "is", round(area, 2), "\n")
+
+# Alternative: You can use if(FALSE) to "comment out" blocks
+if(FALSE) {
+  # This entire block is ignored
+  unused_variable <- "This won't execute"
+  print("This won't print")
+}
+```
+
+## R Expressions and Objects
+
+### 🧮 Simple Expressions
+
+```{r simple_expressions}
+# R evaluates expressions and returns results
+2 + 3              # Simple arithmetic
+sqrt(16)           # Function call
+c(1, 2, 3, 4)      # Vector creation
+length(c(1, 2, 3)) # Nested function calls
+
+# Expressions can be assigned to variables
+calculation <- 2^3 + sqrt(9)
+cat("Calculation result:", calculation, "\n")
+```
+
+### 🎯 Everything is an Object
+
+In R, everything is an object:
+
+```{r everything_object}
+# Numbers are objects
+num <- 42
+cat("Class of number:", class(num), "\n")
+
+# Functions are objects
+func <- mean
+cat("Class of function:", class(func), "\n")
+
+# Even operators are functions!
+cat("2 + 3 =", 2 + 3, "\n")
+cat("Same as: `+`(2, 3) =", `+`(2, 3), "\n")
+
+# Data structures are objects
+vec <- c(1, 2, 3)
+cat("Class of vector:", class(vec), "\n")
+```
+
+## Code Formatting and Style
+
+### 📐 Spacing and Indentation
+
+Good formatting makes code readable:
+
+```{r formatting_examples}
+# Good spacing
+x <- 10
+y <- 20
+result <- x + y
+
+# Function calls with good spacing
+numbers <- c(1, 2, 3, 4, 5)
+mean_value <- mean(numbers)
+
+# Conditional with good indentation
+if (mean_value > 2) {
+  cat("Mean is greater than 2\n")
+} else {
+  cat("Mean is 2 or less\n")
+}
+
+# Function definition with good style
+calculate_area <- function(radius) {
+  area <- pi * radius^2
+  return(area)
+}
+
+cat("Circle area:", calculate_area(3), "\n")
+```
+
+### 🎨 Line Length and Breaking
+
+Keep lines readable:
+
+```{r line_breaking}
+# Long lines should be broken for readability
+long_vector <- c(
+  "first_element",
+  "second_element", 
+  "third_element",
+  "fourth_element"
+)
+
+# Function calls with multiple parameters
+result <- paste(
+  "This", "is", "a", "long", "sentence",
+  sep = " ",
+  collapse = NULL
+)
+
+print(result)
+```
+
+## Error Handling in Syntax
+
+### ⚠️ Common Syntax Errors
+
+Let's look at common mistakes:
+
+```{r syntax_errors, error=TRUE}
+# Missing parentheses
+tryCatch({
+  # sqrt(16  # This would cause an error - missing closing parenthesis
+  result <- sqrt(16)
+  print(result)
+}, error = function(e) cat("Error caught:", e$message, "\n"))
+
+# Unmatched quotes
+tryCatch({
+  # text <- "Hello world  # This would cause an error - missing closing quote
+  text <- "Hello world"
+  print(text)
+}, error = function(e) cat("Error caught:", e$message, "\n"))
+
+# Invalid variable names
+tryCatch({
+  # 2variable <- "Invalid"  # This would cause an error
+  variable2 <- "Valid"
+  print(variable2)
+}, error = function(e) cat("Error caught:", e$message, "\n"))
+```
+
+### 🛠️ Debugging Tips
+
+```{r debugging_tips}
+# Use str() to examine objects
+data_example <- data.frame(
+  name = c("Alice", "Bob", "Charlie"),
+  age = c(25, 30, 35),
+  score = c(85, 92, 78)
+)
+
+cat("Structure of data_example:\n")
+str(data_example)
+
+# Use class() to check object types
+cat("\nObject classes:\n")
+cat("data_example is:", class(data_example), "\n")
+cat("data_example$name is:", class(data_example$name), "\n")
+cat("data_example$age is:", class(data_example$age), "\n")
+```
+
+## Working with the R Console
+
+### 🖥️ Interactive Features
+
+```{r console_features}
+# R console features (for interactive use)
+# 
+# Tab completion: Type 'mea' and press Tab
+# History: Use up/down arrows to navigate command history
+# Multi-line input: R waits for complete expressions
+# 
+# Example of incomplete expression (R waits with +):
+# > if (TRUE) {
+# + # R is waiting for the closing brace
+# + print("Hello")
+# + }
+
+# You can check if R is waiting for more input
+cat("In RStudio, look for the '>' prompt (ready) vs '+' prompt (waiting)\n")
+```
+
+### 🔍 Getting Help with Syntax
+
+```{r syntax_help}
+# Ways to get help with syntax
+cat("Getting Help with R Syntax:\n")
+cat("1. ?function_name - Help for specific functions\n")
+cat("2. ??keyword - Search help for keywords\n")
+cat("3. help.start() - Open help system\n")
+cat("4. example(function_name) - See examples\n")
+cat("5. RSiteSearch('topic') - Search online\n")
+
+# Example: getting help for assignment operators
+# ?'<-'  # Help for assignment operator
+# ?'='   # Help for equals operator
+```
+
+## Practical Syntax Examples
+
+### 🎯 Real-World Code Structure
+
+```{r practical_examples}
+# A complete example showing good R syntax
+# Load required libraries (if available)
+# library(ggplot2)  # Would load ggplot2 if installed
+
+# Define constants
+SALES_TAX_RATE <- 0.08
+DISCOUNT_THRESHOLD <- 100
+
+# Create sample data
+products <- data.frame(
+  name = c("Laptop", "Mouse", "Keyboard", "Monitor"),
+  price = c(799.99, 29.99, 89.99, 299.99),
+  category = c("Electronics", "Accessories", "Accessories", "Electronics"),
+  stringsAsFactors = FALSE
+)
+
+# Function to calculate final price
+calculate_final_price <- function(price, apply_discount = TRUE) {
+  # Apply discount if price is above threshold
+  if (apply_discount && price > DISCOUNT_THRESHOLD) {
+    discounted_price <- price * 0.9  # 10% discount
+  } else {
+    discounted_price <- price
+  }
+  
+  # Add sales tax
+  final_price <- discounted_price * (1 + SALES_TAX_RATE)
+  
+  return(round(final_price, 2))
+}
+
+# Apply the function to all products
+products$final_price <- sapply(products$price, calculate_final_price)
+
+# Display results
+print(products)
+
+# Summary statistics
+cat("\nPrice Summary:\n")
+cat("Average original price: $", round(mean(products$price), 2), "\n")
+cat("Average final price: $", round(mean(products$final_price), 2), "\n")
+cat("Total savings: $", round(sum(products$price - products$final_price), 2), "\n")
+```
+
+## Style Guide Summary
+
+### 📏 R Style Guidelines
+
+```{r style_guidelines}
+# R Style Guidelines Summary
+style_rules <- data.frame(
+  Element = c(
+    "Variable names",
+    "Function names", 
+    "Constants",
+    "Spacing around operators",
+    "Line length",
+    "Indentation",
+    "Braces",
+    "Comments"
+  ),
+  Recommendation = c(
+    "snake_case or dot.notation",
+    "snake_case or dot.notation",
+    "ALL_CAPS_WITH_UNDERSCORES", 
+    "Spaces around + - * / = <-",
+    "Max 80-100 characters",
+    "2 or 4 spaces (be consistent)",
+    "{ on same line, } on new line",
+    "Use # for all comments"
+  ),
+  Example = c(
+    "user_name, user.name",
+    "calculate_mean, calculate.mean",
+    "MAX_ITERATIONS, PI_VALUE",
+    "x <- a + b",
+    "# Break long lines",
+    "  # Consistent indentation",
+    "if (condition) { }",
+    "# Explain what code does"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(style_rules)
+```
+
+## Summary
+
+In this tutorial, you've learned:
+
+### ✅ Key Takeaways
+
+- **Case Sensitivity**: R distinguishes between uppercase and lowercase
+- **Assignment**: Use `<-` (preferred) or `=` for assignment
+- **Naming Rules**: Variables can't start with numbers, can't contain spaces or hyphens
+- **Comments**: Use `#` for single-line comments
+- **Objects**: Everything in R is an object
+- **Style**: Consistent formatting makes code readable
+- **Debugging**: Use `str()`, `class()`, and help functions
+
+### 🎯 Best Practices
+
+```{r best_practices}
+best_practices <- c(
+  "Use meaningful variable names",
+  "Add comments to explain complex logic",
+  "Follow consistent naming conventions", 
+  "Keep lines under 80-100 characters",
+  "Use proper spacing and indentation",
+  "Test code frequently in small pieces",
+  "Use R's built-in help system",
+  "Practice good error handling"
+)
+
+cat("R Syntax Best Practices:\n")
+for(i in 1:length(best_practices)) {
+  cat(sprintf("✅ %s\n", best_practices[i]))
+}
+```
+
+## Next Steps
+
+Now that you understand R's basic syntax, you're ready to dive deeper:
+
+👉 **Continue to**: [R Comments](R_Comments.Rmd) to learn more about documenting your code effectively.
+
+---
+
+*"Code is read more often than it is written. Make it beautiful!"* ✨📝

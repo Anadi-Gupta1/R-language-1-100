@@ -1,0 +1,550 @@
+---
+title: "R Variables - Storing and Managing Data"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 📦 R Variables - Your Data Containers
+
+## Introduction
+
+Variables are fundamental building blocks in R programming. Think of variables as labeled containers that store data values you can use throughout your program. This tutorial will teach you everything about creating, naming, using, and managing variables in R.
+
+## What Are Variables?
+
+### 🎯 Understanding Variables
+
+A variable is a name that refers to a data object stored in memory. Variables allow you to:
+- Store values for later use
+- Make your code readable and maintainable
+- Perform operations on stored data
+- Build complex data structures
+
+```{r variable_concept}
+# Creating variables - think of them as labeled boxes
+student_name <- "Alice"      # A box labeled 'student_name' containing "Alice"
+student_age <- 20           # A box labeled 'student_age' containing 20
+student_gpa <- 3.75         # A box labeled 'student_gpa' containing 3.75
+
+# Display the contents of our variables
+cat("Student Name:", student_name, "\n")
+cat("Student Age:", student_age, "\n")
+cat("Student GPA:", student_gpa, "\n")
+```
+
+## Variable Assignment
+
+### ⬅️ Assignment Operators
+
+R provides multiple ways to assign values to variables:
+
+```{r assignment_operators}
+# Method 1: Left arrow <- (most preferred in R)
+x <- 10
+name <- "John"
+
+# Method 2: Right arrow -> (rarely used)
+15 -> y
+"Jane" -> name2
+
+# Method 3: Equals sign = (acceptable but less R-like)
+z = 20
+name3 = "Bob"
+
+# Display all assignments
+cat("Left arrow:  x =", x, ", name =", name, "\n")
+cat("Right arrow: y =", y, ", name2 =", name2, "\n") 
+cat("Equals sign: z =", z, ", name3 =", name3, "\n")
+
+# Why <- is preferred: it's unambiguous and traditional in R
+preferred_method <- "This is the R way!"
+cat("Best practice:", preferred_method, "\n")
+```
+
+### 🔄 Reassigning Variables
+
+Variables can be changed after creation:
+
+```{r reassignment}
+# Initial assignment
+counter <- 0
+cat("Initial counter:", counter, "\n")
+
+# Reassign new value
+counter <- 5
+cat("After reassignment:", counter, "\n")
+
+# Update based on current value
+counter <- counter + 1
+cat("After increment:", counter, "\n")
+
+# Multiple reassignments in sequence
+temperature <- 20           # Start at 20 degrees
+cat("Morning temperature:", temperature, "\n")
+
+temperature <- 25           # Afternoon warming
+cat("Afternoon temperature:", temperature, "\n")
+
+temperature <- temperature - 3  # Evening cooling
+cat("Evening temperature:", temperature, "\n")
+```
+
+## Variable Naming Rules
+
+### 📝 Valid Variable Names
+
+R has specific rules for naming variables:
+
+```{r naming_rules}
+# Valid variable names
+valid_name_1 <- "OK"          # Letters and numbers
+my_variable <- "OK"           # Underscores allowed
+my.variable <- "OK"           # Dots allowed
+variable123 <- "OK"           # Numbers at end
+.hidden_var <- "OK"           # Starting with dot (creates hidden variable)
+
+# Display valid names
+cat("All these variable names are valid:\n")
+cat("valid_name_1:", valid_name_1, "\n")
+cat("my_variable:", my_variable, "\n")
+cat("my.variable:", my.variable, "\n")
+cat("variable123:", variable123, "\n")
+# Note: .hidden_var won't show in ls() by default
+
+# Invalid names (these would cause errors):
+# 123variable <- "Error!"    # Can't start with number
+# my-variable <- "Error!"    # Hyphens not allowed
+# my variable <- "Error!"    # Spaces not allowed
+# for <- "Error!"            # Can't use reserved words
+```
+
+### 🎨 Naming Conventions
+
+Good naming makes your code readable:
+
+```{r naming_conventions}
+# Different naming styles
+snake_case_variable <- "recommended_in_R"     # Most common
+camelCaseVariable <- "common_in_other_languages" 
+dot.notation.variable <- "traditional_R_style"
+CONSTANT_VARIABLE <- "for_constants"
+
+# Descriptive names vs cryptic names
+# Bad names
+x <- 25
+y <- 3.5
+z <- x * y
+
+# Good names  
+student_age <- 25
+hourly_rate <- 3.5
+total_pay <- student_age * hourly_rate
+
+cat("Compare these approaches:\n")
+cat("Cryptic: x =", x, ", y =", y, ", z =", z, "\n")
+cat("Clear: student_age =", student_age, 
+    ", hourly_rate =", hourly_rate,
+    ", total_pay =", total_pay, "\n")
+```
+
+### 🚫 Reserved Words
+
+R has reserved words that cannot be used as variable names:
+
+```{r reserved_words}
+# Examples of reserved words in R
+reserved_words <- c(
+  "if", "else", "for", "while", "function",
+  "TRUE", "FALSE", "NULL", "Inf", "NaN",
+  "in", "next", "break", "repeat"
+)
+
+cat("Some R reserved words (cannot be used as variable names):\n")
+cat(paste(reserved_words, collapse = ", "), "\n")
+
+# These would cause errors:
+# if <- 5        # Error! 'if' is reserved
+# TRUE <- 10     # Error! 'TRUE' is reserved
+
+# But you can use them with backticks (not recommended):
+`if` <- 5  # This works but is confusing
+cat("Using backticks (not recommended): `if` =", `if`, "\n")
+
+# Clean up
+rm(`if`)  # Remove the confusing variable
+```
+
+## Variable Types and Classes
+
+### 🏷️ Understanding Variable Classes
+
+Every variable in R has a class (type):
+
+```{r variable_classes}
+# Different types of variables
+numeric_var <- 42.5
+integer_var <- 42L          # L suffix makes it integer
+character_var <- "Hello"
+logical_var <- TRUE
+complex_var <- 3 + 4i
+
+# Check classes
+cat("Variable classes:\n")
+cat("numeric_var:", class(numeric_var), "- value:", numeric_var, "\n")
+cat("integer_var:", class(integer_var), "- value:", integer_var, "\n")
+cat("character_var:", class(character_var), "- value:", character_var, "\n")
+cat("logical_var:", class(logical_var), "- value:", logical_var, "\n")
+cat("complex_var:", class(complex_var), "- value:", complex_var, "\n")
+```
+
+### 🔄 Type Coercion
+
+R can automatically convert between types:
+
+```{r type_coercion}
+# Automatic coercion
+num1 <- 10      # numeric
+num2 <- 5L      # integer
+
+result <- num1 + num2  # integer is coerced to numeric
+cat("10 + 5L =", result, "- class:", class(result), "\n")
+
+# Mixing character with numbers
+mixed <- c("10", 20, 30)  # All become characters
+cat("Mixed vector:", mixed, "- class:", class(mixed), "\n")
+
+# Explicit coercion
+text_number <- "123"
+converted_number <- as.numeric(text_number)
+cat("'123' as text:", text_number, "- class:", class(text_number), "\n")
+cat("'123' as number:", converted_number, "- class:", class(converted_number), "\n")
+
+# Coercion functions
+examples <- data.frame(
+  Function = c("as.numeric()", "as.character()", "as.logical()", "as.integer()"),
+  Purpose = c("Convert to number", "Convert to text", "Convert to TRUE/FALSE", "Convert to integer"),
+  stringsAsFactors = FALSE
+)
+print(examples)
+```
+
+## Working with Variables
+
+### 🔍 Examining Variables
+
+R provides many functions to examine variables:
+
+```{r examining_variables}
+# Create sample variables for examination
+sample_number <- 42.7
+sample_vector <- c(1, 2, 3, 4, 5)
+sample_text <- "Hello R!"
+sample_list <- list(numbers = 1:3, letters = c("a", "b", "c"))
+
+# Functions to examine variables
+cat("=== Examining Variables ===\n")
+
+# Check if variable exists
+cat("Does 'sample_number' exist?", exists("sample_number"), "\n")
+cat("Does 'nonexistent' exist?", exists("nonexistent"), "\n")
+
+# Get class and type information
+cat("sample_number class:", class(sample_number), "\n")
+cat("sample_vector class:", class(sample_vector), "\n")
+cat("sample_text class:", class(sample_text), "\n")
+
+# Get structure information
+cat("\nStructure of sample_list:\n")
+str(sample_list)
+
+# Check length
+cat("\nLengths:\n")
+cat("sample_number length:", length(sample_number), "\n")
+cat("sample_vector length:", length(sample_vector), "\n")
+cat("sample_text length:", length(sample_text), "\n")
+```
+
+### 📊 Variable Information Summary
+
+```{r variable_info}
+# Create a comprehensive example
+person_data <- list(
+  name = "Alice Johnson",
+  age = 28,
+  height = 165.5,
+  is_student = FALSE,
+  grades = c(85, 92, 78, 96, 88),
+  subjects = c("Math", "Science", "History", "English", "Art")
+)
+
+# Function to get detailed variable information
+examine_variable <- function(var_name) {
+  var <- get(var_name)
+  cat("\n=== Variable:", var_name, "===\n")
+  cat("Class:", class(var), "\n")
+  cat("Type:", typeof(var), "\n")
+  cat("Length:", length(var), "\n")
+  cat("Size in memory:", object.size(var), "bytes\n")
+  
+  if(is.numeric(var) && length(var) > 1) {
+    cat("Range:", min(var), "to", max(var), "\n")
+    cat("Mean:", round(mean(var), 2), "\n")
+  }
+}
+
+# Apply to our person_data components
+for(component in names(person_data)) {
+  assign(component, person_data[[component]])
+  examine_variable(component)
+}
+```
+
+## Variable Scope and Environment
+
+### 🌍 Global vs Local Variables
+
+Understanding where variables exist:
+
+```{r variable_scope}
+# Global variable (exists in main environment)
+global_var <- "I'm global!"
+
+# Function demonstrating local scope
+scope_demo <- function() {
+  # Local variable (only exists inside this function)
+  local_var <- "I'm local!"
+  
+  # Can access global variables from inside functions
+  cat("Inside function - global_var:", global_var, "\n")
+  cat("Inside function - local_var:", local_var, "\n")
+  
+  # Modify global variable (creates local copy unless using <<-)
+  global_var <- "Modified locally"
+  cat("Inside function - modified global_var:", global_var, "\n")
+  
+  return(local_var)
+}
+
+# Test the function
+cat("Before function call - global_var:", global_var, "\n")
+returned_value <- scope_demo()
+cat("After function call - global_var:", global_var, "\n")
+cat("Returned value:", returned_value, "\n")
+
+# local_var doesn't exist outside the function
+# print(local_var)  # This would cause an error
+```
+
+### 📋 Managing Your Variables
+
+```{r variable_management}
+# List all variables in current environment
+cat("Current variables:\n")
+current_vars <- ls()
+cat(paste(current_vars, collapse = ", "), "\n")
+
+# Get detailed information about workspace
+cat("\nWorkspace information:\n")
+cat("Number of objects:", length(ls()), "\n")
+
+# Remove specific variables
+temp_var1 <- 1
+temp_var2 <- 2
+temp_var3 <- 3
+
+cat("Before removal:", length(ls()), "objects\n")
+rm(temp_var1, temp_var2)  # Remove specific variables
+cat("After removing 2 vars:", length(ls()), "objects\n")
+
+# Remove all variables starting with "temp"
+rm(list = ls(pattern = "temp"))
+cat("After removing temp vars:", length(ls()), "objects\n")
+
+# WARNING: rm(list = ls()) removes ALL variables!
+# Don't run this unless you want to clear everything
+```
+
+## Practical Variable Examples
+
+### 💼 Real-World Variable Usage
+
+```{r practical_examples}
+# Example: Personal Finance Calculator
+monthly_income <- 4500.00
+monthly_rent <- 1200.00
+monthly_utilities <- 200.00
+monthly_groceries <- 400.00
+monthly_transport <- 300.00
+monthly_entertainment <- 250.00
+
+# Calculate total expenses
+total_expenses <- monthly_rent + monthly_utilities + 
+                 monthly_groceries + monthly_transport + 
+                 monthly_entertainment
+
+# Calculate savings
+monthly_savings <- monthly_income - total_expenses
+savings_rate <- (monthly_savings / monthly_income) * 100
+
+# Financial summary
+cat("=== Personal Finance Summary ===\n")
+cat("Monthly Income: $", monthly_income, "\n")
+cat("Total Expenses: $", total_expenses, "\n")
+cat("Monthly Savings: $", monthly_savings, "\n")
+cat("Savings Rate: ", round(savings_rate, 1), "%\n")
+
+# Financial advice based on savings rate
+if (savings_rate >= 20) {
+  advice <- "Excellent! You're saving well for the future."
+} else if (savings_rate >= 10) {
+  advice <- "Good job! Try to increase savings if possible."
+} else {
+  advice <- "Consider reducing expenses to increase savings."
+}
+cat("Advice:", advice, "\n")
+```
+
+### 🎮 Interactive Variable Example
+
+```{r interactive_example}
+# Example: Simple Game Score System
+player_name <- "Alex"
+level <- 1
+score <- 0
+lives <- 3
+has_powerup <- FALSE
+
+# Simulate game actions
+cat("=== Game Status ===\n")
+cat("Player:", player_name, "\n")
+cat("Level:", level, "\n")
+cat("Score:", score, "\n")
+cat("Lives:", lives, "\n")
+cat("Power-up:", ifelse(has_powerup, "Yes", "No"), "\n")
+
+# Simulate scoring points
+cat("\n--- Action: Player defeats enemy ---\n")
+score <- score + 100
+cat("Score after enemy defeat:", score, "\n")
+
+# Simulate finding power-up
+cat("\n--- Action: Player finds power-up ---\n")
+has_powerup <- TRUE
+cat("Power-up status:", ifelse(has_powerup, "Active", "Inactive"), "\n")
+
+# Simulate level completion
+cat("\n--- Action: Level completed ---\n")
+level <- level + 1
+score <- score + 500  # Bonus points
+cat("New level:", level, "\n")
+cat("Total score:", score, "\n")
+
+# Create game summary
+game_summary <- data.frame(
+  Metric = c("Player", "Current Level", "Total Score", "Lives Remaining", "Power-up"),
+  Value = c(player_name, level, score, lives, ifelse(has_powerup, "Active", "Inactive")),
+  stringsAsFactors = FALSE
+)
+
+cat("\n=== Game Summary ===\n")
+print(game_summary)
+```
+
+## Variable Best Practices
+
+### ✅ Best Practices Summary
+
+```{r best_practices}
+# Best practices for R variables
+best_practices <- data.frame(
+  Practice = c(
+    "Use descriptive names",
+    "Follow naming conventions",
+    "Avoid reserved words",
+    "Initialize variables clearly",
+    "Check variable types",
+    "Clean up unused variables",
+    "Use consistent style",
+    "Document complex variables"
+  ),
+  Good_Example = c(
+    "student_average_grade",
+    "snake_case_naming",
+    "user_input (not 'if')",
+    "total_cost <- 0",
+    "class(my_variable)",
+    "rm(unused_var)",
+    "Always use <-",
+    "# Contains survey responses"
+  ),
+  Bad_Example = c(
+    "x, y, z",
+    "inconsistent_Style",
+    "if <- 5",
+    "Undefined variables",
+    "Assuming types",
+    "Cluttered workspace",
+    "Mixed = and <-",
+    "Mysterious variables"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+```
+
+### 🎯 Quick Reference
+
+```{r quick_reference}
+cat("=== Variable Quick Reference ===\n\n")
+
+cat("CREATION:\n")
+cat("variable_name <- value    # Preferred method\n")
+cat("variable_name = value     # Alternative\n\n")
+
+cat("EXAMINATION:\n")
+cat("class(var)               # Get variable type\n")
+cat("str(var)                 # Structure info\n") 
+cat("length(var)              # Length/size\n")
+cat("exists('var_name')       # Check if exists\n\n")
+
+cat("MANAGEMENT:\n")
+cat("ls()                     # List all variables\n")
+cat("rm(var)                  # Remove variable\n")
+cat("rm(list = ls())          # Remove all (careful!)\n\n")
+
+cat("NAMING RULES:\n")
+cat("✅ letters, numbers, dots, underscores\n")
+cat("✅ must start with letter or dot\n")
+cat("❌ no spaces or hyphens\n")
+cat("❌ no reserved words\n")
+```
+
+## Summary
+
+### 🎯 Key Takeaways
+
+You've learned the fundamentals of R variables:
+
+- ✅ Variables are containers for storing data values
+- ✅ Use `<-` for assignment (R convention)
+- ✅ Choose descriptive, meaningful names
+- ✅ Follow R naming conventions (snake_case recommended)
+- ✅ Understand variable types and classes
+- ✅ Know how to examine and manage variables
+- ✅ Understand variable scope (global vs local)
+- ✅ Apply best practices for clean, maintainable code
+
+## Next Steps
+
+Now that you understand variables, you're ready to explore the different types of data they can hold.
+
+👉 **Continue to**: [R Data Types](R_Data_Types.Rmd) to learn about the various data types R can work with.
+
+---
+
+*"Variables are the vocabulary of your program - choose them wisely!"* 📦✨

@@ -1,0 +1,1172 @@
+---
+title: "R Functions - Creating Reusable Code"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🔧 R Functions - Building Powerful Reusable Code
+
+## Introduction
+
+Functions are the building blocks of programming in R. They allow you to create reusable pieces of code that perform specific tasks, making your programs more organized, efficient, and maintainable. Think of functions as mini-programs within your program - they take inputs, process them, and return outputs. This tutorial will teach you everything you need to know about creating and using functions in R.
+
+## Understanding Functions
+
+### 🎯 What is a Function?
+
+```{r function_concepts}
+cat("=== Understanding Functions ===\n")
+
+# Functions we use every day
+cat("Built-in functions you already know:\n")
+built_in_examples <- c("mean()", "sum()", "length()", "sqrt()", "print()")
+for(func in built_in_examples) {
+  cat("-", func, "\n")
+}
+
+# Demonstrate function anatomy
+cat("\nFunction anatomy: function_name(arguments) -> output\n")
+
+# Example with built-in function
+numbers <- c(10, 20, 30, 40, 50)
+cat("Example: mean(c(10, 20, 30, 40, 50)) =", mean(numbers), "\n")
+cat("- Function name: mean\n")
+cat("- Argument: c(10, 20, 30, 40, 50)\n") 
+cat("- Output:", mean(numbers), "\n")
+
+# Why create your own functions?
+cat("\n=== Why Create Your Own Functions? ===\n")
+benefits <- c(
+  "Avoid repeating code (DRY principle)",
+  "Make code more readable and organized",
+  "Easier to debug and maintain",
+  "Enable complex operations with simple calls",
+  "Share functionality across projects"
+)
+
+for(i in 1:length(benefits)) {
+  cat("✅", benefits[i], "\n")
+}
+```
+
+### 🏗️ Basic Function Structure
+
+```{r basic_function_structure}
+cat("=== Basic Function Structure ===\n")
+
+# Basic function syntax
+cat("Basic function syntax:\n")
+cat("function_name <- function(argument1, argument2, ...) {\n")
+cat("  # Function body - code that does the work\n")
+cat("  result <- some_computation\n")
+cat("  return(result)  # Optional: R returns last expression\n")
+cat("}\n\n")
+
+# First simple function
+greet <- function(name) {
+  message <- paste("Hello,", name, "!")
+  return(message)
+}
+
+cat("=== First Function Example ===\n")
+cat("Function definition:\n")
+cat("greet <- function(name) {\n")
+cat("  message <- paste('Hello,', name, '!')\n")
+cat("  return(message)\n")
+cat("}\n\n")
+
+# Test the function
+cat("Testing the function:\n")
+result1 <- greet("Alice")
+result2 <- greet("Bob")
+cat("greet('Alice') ->", result1, "\n")
+cat("greet('Bob') ->", result2, "\n")
+
+# Function without explicit return
+simple_add <- function(a, b) {
+  a + b  # R automatically returns the last expression
+}
+
+cat("\nFunction without explicit return:\n")
+cat("simple_add <- function(a, b) { a + b }\n")
+cat("simple_add(5, 3) ->", simple_add(5, 3), "\n")
+```
+
+## Creating Functions
+
+### 📝 Simple Functions
+
+```{r simple_functions}
+cat("=== Simple Functions ===\n")
+
+# 1. Calculator functions
+cat("1. Basic Calculator Functions:\n")
+
+add <- function(x, y) {
+  x + y
+}
+
+subtract <- function(x, y) {
+  x - y
+}
+
+multiply <- function(x, y) {
+  x * y
+}
+
+divide <- function(x, y) {
+  if(y == 0) {
+    return("Error: Division by zero!")
+  }
+  x / y
+}
+
+# Test calculator functions
+a <- 15
+b <- 3
+cat("Testing with a =", a, ", b =", b, ":\n")
+cat("add(a, b) =", add(a, b), "\n")
+cat("subtract(a, b) =", subtract(a, b), "\n")
+cat("multiply(a, b) =", multiply(a, b), "\n")
+cat("divide(a, b) =", divide(a, b), "\n")
+cat("divide(a, 0) =", divide(a, 0), "\n")
+
+# 2. Text processing functions
+cat("\n2. Text Processing Functions:\n")
+
+word_count <- function(text) {
+  words <- strsplit(text, "\\s+")[[1]]
+  length(words)
+}
+
+to_title_case <- function(text) {
+  words <- strsplit(tolower(text), "\\s+")[[1]]
+  title_words <- paste(toupper(substring(words, 1, 1)), 
+                      substring(words, 2), sep = "")
+  paste(title_words, collapse = " ")
+}
+
+# Test text functions
+sample_text <- "this is a sample text for testing"
+cat("Sample text: '", sample_text, "'\n", sep = "")
+cat("Word count:", word_count(sample_text), "\n")
+cat("Title case:", to_title_case(sample_text), "\n")
+
+# 3. Mathematical functions
+cat("\n3. Mathematical Functions:\n")
+
+# Calculate factorial
+factorial_custom <- function(n) {
+  if(n < 0) return("Error: Factorial not defined for negative numbers")
+  if(n == 0 || n == 1) return(1)
+  
+  result <- 1
+  for(i in 2:n) {
+    result <- result * i
+  }
+  return(result)
+}
+
+# Check if number is prime
+is_prime <- function(n) {
+  if(n < 2) return(FALSE)
+  if(n == 2) return(TRUE)
+  if(n %% 2 == 0) return(FALSE)
+  
+  for(i in 3:sqrt(n)) {
+    if(n %% i == 0) return(FALSE)
+  }
+  return(TRUE)
+}
+
+# Test mathematical functions
+cat("factorial_custom(5) =", factorial_custom(5), "\n")
+cat("factorial_custom(0) =", factorial_custom(0), "\n")
+cat("is_prime(17) =", is_prime(17), "\n")
+cat("is_prime(18) =", is_prime(18), "\n")
+
+# Find primes up to n
+find_primes <- function(n) {
+  primes <- c()
+  for(i in 2:n) {
+    if(is_prime(i)) {
+      primes <- c(primes, i)
+    }
+  }
+  return(primes)
+}
+
+cat("Primes up to 20:", paste(find_primes(20), collapse = ", "), "\n")
+```
+
+### 🎛️ Functions with Multiple Arguments
+
+```{r multiple_arguments}
+cat("=== Functions with Multiple Arguments ===\n")
+
+# Function with multiple required arguments
+calculate_bmi <- function(weight_kg, height_m) {
+  bmi <- weight_kg / (height_m ^ 2)
+  return(round(bmi, 2))
+}
+
+# Function with default arguments
+calculate_bmi_enhanced <- function(weight_kg, height_m, units = "metric") {
+  # Convert to metric if needed
+  if(units == "imperial") {
+    weight_kg <- weight_kg * 0.453592  # pounds to kg
+    height_m <- height_m * 0.3048     # feet to meters
+  }
+  
+  bmi <- weight_kg / (height_m ^ 2)
+  
+  # BMI categories
+  category <- if(bmi < 18.5) {
+    "Underweight"
+  } else if(bmi < 25) {
+    "Normal weight"
+  } else if(bmi < 30) {
+    "Overweight"
+  } else {
+    "Obese"
+  }
+  
+  return(list(
+    bmi = round(bmi, 2),
+    category = category,
+    weight_kg = round(weight_kg, 2),
+    height_m = round(height_m, 2)
+  ))
+}
+
+cat("=== BMI Calculator Examples ===\n")
+
+# Test basic BMI function
+weight1 <- 70  # kg
+height1 <- 1.75  # meters
+bmi1 <- calculate_bmi(weight1, height1)
+cat("Basic BMI calculation:\n")
+cat("Weight:", weight1, "kg, Height:", height1, "m\n")
+cat("BMI:", bmi1, "\n\n")
+
+# Test enhanced BMI function
+cat("Enhanced BMI calculation (metric):\n")
+result1 <- calculate_bmi_enhanced(70, 1.75)
+print(result1)
+
+cat("\nEnhanced BMI calculation (imperial):\n")
+result2 <- calculate_bmi_enhanced(154, 5.75, units = "imperial")  # 154 lbs, 5.75 feet
+print(result2)
+
+# Function with variable number of arguments
+statistics_summary <- function(..., na.rm = TRUE) {
+  # Combine all arguments into a single vector
+  values <- c(...)
+  
+  if(length(values) == 0) {
+    return("No values provided")
+  }
+  
+  list(
+    count = length(values),
+    mean = round(mean(values, na.rm = na.rm), 3),
+    median = round(median(values, na.rm = na.rm), 3),
+    min = min(values, na.rm = na.rm),
+    max = max(values, na.rm = na.rm),
+    sd = round(sd(values, na.rm = na.rm), 3),
+    range = max(values, na.rm = na.rm) - min(values, na.rm = na.rm)
+  )
+}
+
+cat("\n=== Variable Arguments Example ===\n")
+cat("statistics_summary(10, 20, 30, 40, 50):\n")
+stats1 <- statistics_summary(10, 20, 30, 40, 50)
+print(stats1)
+
+cat("\nstatistics_summary with individual numbers:\n")
+stats2 <- statistics_summary(1, 5, 3, 9, 2, 7, 4)
+print(stats2)
+```
+
+### 🔄 Functions with Conditional Logic
+
+```{r conditional_functions}
+cat("=== Functions with Conditional Logic ===\n")
+
+# Grade calculator with multiple conditions
+calculate_grade <- function(score, curve = 0) {
+  # Apply curve
+  adjusted_score <- score + curve
+  
+  # Ensure score is within 0-100 range
+  adjusted_score <- pmax(0, pmin(100, adjusted_score))
+  
+  grade <- if(adjusted_score >= 97) {
+    "A+"
+  } else if(adjusted_score >= 93) {
+    "A"
+  } else if(adjusted_score >= 90) {
+    "A-"
+  } else if(adjusted_score >= 87) {
+    "B+"
+  } else if(adjusted_score >= 83) {
+    "B"
+  } else if(adjusted_score >= 80) {
+    "B-"
+  } else if(adjusted_score >= 77) {
+    "C+"
+  } else if(adjusted_score >= 73) {
+    "C"
+  } else if(adjusted_score >= 70) {
+    "C-"
+  } else if(adjusted_score >= 67) {
+    "D+"
+  } else if(adjusted_score >= 65) {
+    "D"
+  } else {
+    "F"
+  }
+  
+  return(list(
+    original_score = score,
+    curve = curve,
+    final_score = adjusted_score,
+    letter_grade = grade
+  ))
+}
+
+# Test grade calculator
+cat("Grade Calculator Examples:\n")
+test_scores <- c(95, 87, 78, 65, 45)
+
+for(score in test_scores) {
+  result <- calculate_grade(score)
+  cat(sprintf("Score %d -> %s (%.1f%%)\n", 
+              result$original_score, 
+              result$letter_grade, 
+              result$final_score))
+}
+
+cat("\nWith 5-point curve:\n")
+for(score in test_scores[3:5]) {  # Show curve effect on lower scores
+  result <- calculate_grade(score, curve = 5)
+  cat(sprintf("Score %d + 5 curve -> %s (%.1f%%)\n", 
+              result$original_score, 
+              result$letter_grade, 
+              result$final_score))
+}
+
+# Password strength checker
+check_password_strength <- function(password) {
+  length_check <- nchar(password) >= 8
+  upper_check <- grepl("[A-Z]", password)
+  lower_check <- grepl("[a-z]", password) 
+  digit_check <- grepl("[0-9]", password)
+  special_check <- grepl("[^A-Za-z0-9]", password)
+  
+  strength_score <- sum(length_check, upper_check, lower_check, digit_check, special_check)
+  
+  strength_level <- if(strength_score == 5) {
+    "Very Strong"
+  } else if(strength_score == 4) {
+    "Strong"  
+  } else if(strength_score == 3) {
+    "Medium"
+  } else if(strength_score >= 2) {
+    "Weak"
+  } else {
+    "Very Weak"
+  }
+  
+  return(list(
+    password_length = nchar(password),
+    has_uppercase = upper_check,
+    has_lowercase = lower_check,
+    has_digits = digit_check,
+    has_special = special_check,
+    strength_score = strength_score,
+    strength_level = strength_level,
+    recommendations = if(strength_score < 5) {
+      missing <- c()
+      if(!length_check) missing <- c(missing, "at least 8 characters")
+      if(!upper_check) missing <- c(missing, "uppercase letters")
+      if(!lower_check) missing <- c(missing, "lowercase letters")
+      if(!digit_check) missing <- c(missing, "numbers")
+      if(!special_check) missing <- c(missing, "special characters")
+      paste("Add:", paste(missing, collapse = ", "))
+    } else {
+      "Password meets all criteria!"
+    }
+  ))
+}
+
+cat("\n=== Password Strength Checker ===\n")
+test_passwords <- c("password", "Password123", "MyP@ssw0rd!", "abc", "SuperSecure2024!")
+
+for(pwd in test_passwords) {
+  result <- check_password_strength(pwd)
+  cat(sprintf("'%s' -> %s (%d/5)\n", pwd, result$strength_level, result$strength_score))
+  if(result$strength_score < 5) {
+    cat(sprintf("   %s\n", result$recommendations))
+  }
+  cat("\n")
+}
+```
+
+## Advanced Function Concepts
+
+### 🎯 Functions that Return Functions
+
+```{r return_functions}
+cat("=== Functions that Return Functions ===\n")
+
+# Function factory - creates specialized functions
+create_multiplier <- function(factor) {
+  function(x) {
+    x * factor
+  }
+}
+
+# Create specialized functions
+double <- create_multiplier(2)
+triple <- create_multiplier(3)
+times_ten <- create_multiplier(10)
+
+cat("Function factory example:\n")
+cat("double(5) =", double(5), "\n")
+cat("triple(5) =", triple(5), "\n") 
+cat("times_ten(5) =", times_ten(5), "\n")
+
+# Unit converter factory
+create_unit_converter <- function(from_unit, to_unit, conversion_factor) {
+  function(value) {
+    converted_value <- value * conversion_factor
+    result <- list(
+      original_value = value,
+      original_unit = from_unit,
+      converted_value = round(converted_value, 4),
+      converted_unit = to_unit,
+      conversion_factor = conversion_factor
+    )
+    return(result)
+  }
+}
+
+# Create specific converters
+celsius_to_fahrenheit <- create_unit_converter("Celsius", "Fahrenheit", 9/5)
+meters_to_feet <- create_unit_converter("Meters", "Feet", 3.28084)
+kg_to_pounds <- create_unit_converter("Kilograms", "Pounds", 2.20462)
+
+cat("\n=== Unit Converter Factory ===\n")
+temp_result <- celsius_to_fahrenheit(25)
+cat("25°C to Fahrenheit:\n")
+print(temp_result)
+
+distance_result <- meters_to_feet(10) 
+cat("\n10 meters to feet:\n")
+print(distance_result)
+
+# Grade curve function generator
+create_grade_curve <- function(curve_points) {
+  function(scores) {
+    curved_scores <- pmin(100, scores + curve_points)
+    list(
+      original_scores = scores,
+      curved_scores = curved_scores,
+      curve_applied = curve_points,
+      improvement = curved_scores - scores
+    )
+  }
+}
+
+# Create different curve functions
+apply_5_point_curve <- create_grade_curve(5)
+apply_10_point_curve <- create_grade_curve(10)
+
+cat("\n=== Grade Curve Generator ===\n")
+test_scores <- c(78, 82, 91, 67, 95)
+curve_5_result <- apply_5_point_curve(test_scores)
+cat("Original scores:", paste(test_scores, collapse = ", "), "\n")
+cat("With 5-point curve:", paste(curve_5_result$curved_scores, collapse = ", "), "\n")
+```
+
+### 🔍 Functions with Error Handling
+
+```{r error_handling}
+cat("=== Functions with Error Handling ===\n")
+
+# Robust division function
+safe_divide <- function(x, y) {
+  # Input validation
+  if(!is.numeric(x) || !is.numeric(y)) {
+    return(list(
+      success = FALSE,
+      error = "Both inputs must be numeric",
+      result = NA
+    ))
+  }
+  
+  if(length(x) != 1 || length(y) != 1) {
+    return(list(
+      success = FALSE,
+      error = "Inputs must be single numbers",
+      result = NA
+    ))
+  }
+  
+  if(y == 0) {
+    return(list(
+      success = FALSE,
+      error = "Division by zero is not allowed",
+      result = NA
+    ))
+  }
+  
+  # Perform calculation
+  result <- x / y
+  
+  return(list(
+    success = TRUE,
+    error = NULL,
+    result = result
+  ))
+}
+
+# Test error handling
+cat("Safe division function tests:\n")
+test_cases <- list(
+  list(x = 10, y = 2, desc = "Normal division"),
+  list(x = 10, y = 0, desc = "Division by zero"),
+  list(x = "10", y = 2, desc = "Non-numeric input"),
+  list(x = c(1,2), y = 2, desc = "Vector input")
+)
+
+for(case in test_cases) {
+  result <- safe_divide(case$x, case$y)
+  cat(sprintf("%-20s: ", case$desc))
+  if(result$success) {
+    cat("Success - Result =", result$result, "\n")
+  } else {
+    cat("Error -", result$error, "\n")
+  }
+}
+
+# Robust statistical function
+robust_statistics <- function(data, remove_outliers = FALSE) {
+  # Input validation
+  if(!is.numeric(data)) {
+    stop("Input data must be numeric")
+  }
+  
+  if(length(data) == 0) {
+    stop("Input data cannot be empty")
+  }
+  
+  # Handle missing values
+  original_length <- length(data)
+  clean_data <- data[!is.na(data)]
+  na_count <- original_length - length(clean_data)
+  
+  if(length(clean_data) == 0) {
+    stop("No valid (non-NA) data points found")
+  }
+  
+  # Outlier removal if requested
+  outliers_removed <- 0
+  if(remove_outliers && length(clean_data) > 4) {
+    Q1 <- quantile(clean_data, 0.25)
+    Q3 <- quantile(clean_data, 0.75)
+    IQR <- Q3 - Q1
+    lower_bound <- Q1 - 1.5 * IQR
+    upper_bound <- Q3 + 1.5 * IQR
+    
+    before_outlier_removal <- length(clean_data)
+    clean_data <- clean_data[clean_data >= lower_bound & clean_data <= upper_bound]
+    outliers_removed <- before_outlier_removal - length(clean_data)
+  }
+  
+  if(length(clean_data) == 0) {
+    stop("No data remaining after outlier removal")
+  }
+  
+  # Calculate statistics
+  return(list(
+    original_count = original_length,
+    na_count = na_count,
+    outliers_removed = outliers_removed,
+    final_count = length(clean_data),
+    mean = round(mean(clean_data), 3),
+    median = round(median(clean_data), 3),
+    sd = round(sd(clean_data), 3),
+    min = min(clean_data),
+    max = max(clean_data),
+    range = max(clean_data) - min(clean_data)
+  ))
+}
+
+cat("\n=== Robust Statistics Function ===\n")
+
+# Test data with various issues
+test_data <- c(10, 12, 15, 11, 13, 14, NA, 16, 100, 9, 12, NA, 11)  # Has NAs and outlier
+
+cat("Test data (with NAs and outlier):", paste(test_data, collapse = ", "), "\n")
+
+# Test without outlier removal
+stats1 <- robust_statistics(test_data, remove_outliers = FALSE)
+cat("\nWithout outlier removal:\n")
+print(stats1)
+
+# Test with outlier removal
+stats2 <- robust_statistics(test_data, remove_outliers = TRUE)
+cat("\nWith outlier removal:\n")
+print(stats2)
+```
+
+## Working with Real Data
+
+### 📊 Data Analysis Functions
+
+```{r data_analysis_functions}
+# Load sample data for function demonstrations
+sample_data <- read.csv("../sample_data.csv")
+
+cat("=== Data Analysis Functions ===\n")
+
+# Comprehensive data profiling function
+profile_dataset <- function(data, detailed = TRUE) {
+  profile <- list()
+  
+  # Basic information
+  profile$basic_info <- list(
+    rows = nrow(data),
+    columns = ncol(data),
+    total_cells = nrow(data) * ncol(data),
+    column_names = names(data)
+  )
+  
+  # Data types
+  profile$data_types <- sapply(data, class)
+  
+  # Missing data analysis
+  missing_counts <- sapply(data, function(x) sum(is.na(x)))
+  profile$missing_data <- list(
+    total_missing = sum(missing_counts),
+    missing_percentage = round(sum(missing_counts) / (nrow(data) * ncol(data)) * 100, 2),
+    by_column = missing_counts[missing_counts > 0]
+  )
+  
+  # Numeric column analysis
+  numeric_cols <- sapply(data, is.numeric)
+  if(any(numeric_cols)) {
+    numeric_data <- data[, numeric_cols, drop = FALSE]
+    profile$numeric_summary <- list(
+      count = sum(numeric_cols),
+      columns = names(numeric_data),
+      summary_stats = lapply(numeric_data, function(x) {
+        list(
+          mean = round(mean(x, na.rm = TRUE), 3),
+          median = round(median(x, na.rm = TRUE), 3),
+          sd = round(sd(x, na.rm = TRUE), 3),
+          min = min(x, na.rm = TRUE),
+          max = max(x, na.rm = TRUE),
+          na_count = sum(is.na(x))
+        )
+      })
+    )
+  }
+  
+  # Character/Factor column analysis
+  categorical_cols <- sapply(data, function(x) is.character(x) || is.factor(x))
+  if(any(categorical_cols)) {
+    categorical_data <- data[, categorical_cols, drop = FALSE]
+    profile$categorical_summary <- list(
+      count = sum(categorical_cols),
+      columns = names(categorical_data),
+      unique_counts = sapply(categorical_data, function(x) length(unique(x[!is.na(x)])))
+    )
+  }
+  
+  if(detailed) {
+    # Correlation analysis for numeric variables
+    if(sum(numeric_cols) > 1) {
+      cor_matrix <- cor(data[, numeric_cols], use = "complete.obs")
+      # Find strongest correlations
+      cor_pairs <- data.frame(
+        Var1 = character(0),
+        Var2 = character(0),
+        Correlation = numeric(0),
+        stringsAsFactors = FALSE
+      )
+      
+      for(i in 1:(ncol(cor_matrix) - 1)) {
+        for(j in (i + 1):ncol(cor_matrix)) {
+          cor_pairs <- rbind(cor_pairs, data.frame(
+            Var1 = rownames(cor_matrix)[i],
+            Var2 = colnames(cor_matrix)[j], 
+            Correlation = cor_matrix[i, j],
+            stringsAsFactors = FALSE
+          ))
+        }
+      }
+      
+      cor_pairs <- cor_pairs[order(abs(cor_pairs$Correlation), decreasing = TRUE), ]
+      profile$correlations <- cor_pairs
+    }
+  }
+  
+  return(profile)
+}
+
+# Test the profiling function
+cat("Dataset Profile for Sample Data:\n")
+data_profile <- profile_dataset(sample_data, detailed = TRUE)
+
+cat("\n=== Basic Information ===\n")
+cat("Rows:", data_profile$basic_info$rows, "\n")
+cat("Columns:", data_profile$basic_info$columns, "\n") 
+cat("Column names:", paste(data_profile$basic_info$column_names, collapse = ", "), "\n")
+
+cat("\n=== Data Types ===\n")
+for(col in names(data_profile$data_types)) {
+  cat(sprintf("%-6s: %s\n", col, data_profile$data_types[col]))
+}
+
+cat("\n=== Missing Data ===\n")
+cat("Total missing values:", data_profile$missing_data$total_missing, 
+    "(", data_profile$missing_data$missing_percentage, "%)\n")
+
+if(length(data_profile$missing_data$by_column) > 0) {
+  cat("Missing by column:\n")
+  print(data_profile$missing_data$by_column)
+} else {
+  cat("✓ No missing values found\n")
+}
+
+cat("\n=== Numeric Variables Summary ===\n")
+if(!is.null(data_profile$numeric_summary)) {
+  for(col in names(data_profile$numeric_summary$summary_stats)) {
+    stats <- data_profile$numeric_summary$summary_stats[[col]]
+    cat(sprintf("%-6s: Mean=%.2f, Median=%.2f, SD=%.2f, Range=[%.1f, %.1f]\n",
+                col, stats$mean, stats$median, stats$sd, stats$min, stats$max))
+  }
+}
+
+cat("\n=== Correlations ===\n")
+if(!is.null(data_profile$correlations)) {
+  print(head(data_profile$correlations, 3))
+}
+
+# Student performance analyzer function
+analyze_student_performance <- function(student_data) {
+  # Validate input
+  required_cols <- c("score")
+  if(!all(required_cols %in% names(student_data))) {
+    stop("Student data must contain 'score' column")
+  }
+  
+  analysis <- list()
+  
+  # Performance categories
+  student_data$performance_category <- cut(
+    student_data$score,
+    breaks = c(0, 60, 70, 80, 90, 100),
+    labels = c("Failing", "Poor", "Fair", "Good", "Excellent"),
+    include.lowest = TRUE
+  )
+  
+  # Basic statistics
+  analysis$overall_stats <- list(
+    total_students = nrow(student_data),
+    mean_score = round(mean(student_data$score, na.rm = TRUE), 2),
+    median_score = round(median(student_data$score, na.rm = TRUE), 2),
+    std_dev = round(sd(student_data$score, na.rm = TRUE), 2),
+    min_score = min(student_data$score, na.rm = TRUE),
+    max_score = max(student_data$score, na.rm = TRUE),
+    pass_rate = round(mean(student_data$score >= 70, na.rm = TRUE) * 100, 1)
+  )
+  
+  # Performance distribution
+  analysis$performance_distribution <- table(student_data$performance_category)
+  
+  # Grade recommendations
+  analysis$recommendations <- list()
+  
+  if(analysis$overall_stats$mean_score < 75) {
+    analysis$recommendations <- c(analysis$recommendations, 
+                                "Consider additional tutoring or review sessions")
+  }
+  
+  if(analysis$overall_stats$pass_rate < 80) {
+    analysis$recommendations <- c(analysis$recommendations,
+                                "Review curriculum difficulty and teaching methods")
+  }
+  
+  failing_students <- sum(student_data$score < 60, na.rm = TRUE)
+  if(failing_students > 0) {
+    analysis$recommendations <- c(analysis$recommendations,
+                                paste("Provide immediate intervention for", failing_students, "failing students"))
+  }
+  
+  if(length(analysis$recommendations) == 0) {
+    analysis$recommendations <- "Class performance is satisfactory"
+  }
+  
+  return(analysis)
+}
+
+cat("\n=== Student Performance Analysis ===\n")
+performance_analysis <- analyze_student_performance(sample_data)
+
+cat("Overall Statistics:\n")
+stats <- performance_analysis$overall_stats
+cat(sprintf("- Total students: %d\n", stats$total_students))
+cat(sprintf("- Mean score: %.1f ± %.1f\n", stats$mean_score, stats$std_dev))
+cat(sprintf("- Score range: %.1f - %.1f\n", stats$min_score, stats$max_score))
+cat(sprintf("- Pass rate (≥70): %.1f%%\n", stats$pass_rate))
+
+cat("\nPerformance Distribution:\n")
+print(performance_analysis$performance_distribution)
+
+cat("\nRecommendations:\n")
+for(rec in performance_analysis$recommendations) {
+  cat("•", rec, "\n")
+}
+```
+
+### 🎯 Custom Visualization Functions
+
+```{r visualization_functions, fig.width=10, fig.height=6}
+cat("=== Custom Visualization Functions ===\n")
+
+# Enhanced histogram function
+enhanced_histogram <- function(data, title = "Histogram", 
+                             color = "lightblue", 
+                             add_stats = TRUE,
+                             bins = 30) {
+  
+  # Create histogram
+  hist(data, 
+       main = title,
+       col = color,
+       border = "darkblue",
+       breaks = bins,
+       xlab = "Values",
+       ylab = "Frequency")
+  
+  if(add_stats) {
+    # Add mean line
+    abline(v = mean(data, na.rm = TRUE), col = "red", lwd = 2)
+    
+    # Add median line
+    abline(v = median(data, na.rm = TRUE), col = "blue", lwd = 2, lty = 2)
+    
+    # Add legend
+    legend("topright", 
+           legend = c(paste("Mean:", round(mean(data, na.rm = TRUE), 2)),
+                     paste("Median:", round(median(data, na.rm = TRUE), 2))),
+           col = c("red", "blue"),
+           lty = c(1, 2),
+           lwd = c(2, 2),
+           cex = 0.8)
+    
+    # Add text statistics
+    stats_text <- paste(
+      "n =", length(data[!is.na(data)]),
+      "\nSD =", round(sd(data, na.rm = TRUE), 2),
+      "\nRange =", round(diff(range(data, na.rm = TRUE)), 2)
+    )
+    
+    text(max(data, na.rm = TRUE) * 0.8, 
+         max(hist(data, plot = FALSE)$counts) * 0.8,
+         stats_text, cex = 0.8, pos = 2)
+  }
+}
+
+# Multi-variable comparison plot
+compare_distributions <- function(data1, data2, 
+                                 labels = c("Group 1", "Group 2"),
+                                 title = "Distribution Comparison") {
+  
+  # Create side-by-side boxplot
+  par(mfrow = c(2, 2))
+  
+  # Boxplots
+  boxplot(list(data1, data2),
+          names = labels,
+          main = paste(title, "- Boxplots"),
+          col = c("lightcoral", "lightblue"),
+          ylab = "Values")
+  
+  # Overlaid histograms
+  hist(data1, col = rgb(1, 0, 0, 0.5), 
+       main = paste(title, "- Histograms"),
+       xlab = "Values", ylab = "Frequency",
+       xlim = range(c(data1, data2), na.rm = TRUE))
+  hist(data2, col = rgb(0, 0, 1, 0.5), add = TRUE)
+  legend("topright", legend = labels, 
+         fill = c(rgb(1, 0, 0, 0.5), rgb(0, 0, 1, 0.5)))
+  
+  # Q-Q plot for comparison
+  qqplot(data1, data2, 
+         main = paste(title, "- Q-Q Plot"),
+         xlab = labels[1], ylab = labels[2])
+  abline(0, 1, col = "red")
+  
+  # Density plots
+  plot(density(data1, na.rm = TRUE), 
+       main = paste(title, "- Density Plots"),
+       col = "red", lwd = 2,
+       xlim = range(c(data1, data2), na.rm = TRUE))
+  lines(density(data2, na.rm = TRUE), col = "blue", lwd = 2)
+  legend("topright", legend = labels, 
+         col = c("red", "blue"), lwd = c(2, 2))
+  
+  par(mfrow = c(1, 1))
+  
+  # Statistical comparison
+  cat("\n=== Statistical Comparison ===\n")
+  cat(sprintf("%-12s: n=%d, Mean=%.2f, SD=%.2f\n", 
+              labels[1], length(data1[!is.na(data1)]),
+              mean(data1, na.rm = TRUE), sd(data1, na.rm = TRUE)))
+  cat(sprintf("%-12s: n=%d, Mean=%.2f, SD=%.2f\n",
+              labels[2], length(data2[!is.na(data2)]), 
+              mean(data2, na.rm = TRUE), sd(data2, na.rm = TRUE)))
+  
+  # T-test
+  t_test <- t.test(data1, data2)
+  cat(sprintf("t-test p-value: %.4f (%s)\n", 
+              t_test$p.value,
+              ifelse(t_test$p.value < 0.05, "Significant difference", "No significant difference")))
+}
+
+# Test visualization functions
+cat("Testing Enhanced Histogram:\n")
+enhanced_histogram(sample_data$score, 
+                  title = "Student Test Scores Distribution",
+                  color = "lightgreen")
+
+cat("\nTesting Distribution Comparison:\n")
+# Create two groups for comparison
+high_age <- sample_data$score[sample_data$age > median(sample_data$age)]
+low_age <- sample_data$score[sample_data$age <= median(sample_data$age)]
+
+compare_distributions(high_age, low_age,
+                     labels = c("Older Students", "Younger Students"),
+                     title = "Score Comparison by Age Group")
+```
+
+## Best Practices and Summary
+
+### ✅ Function Best Practices
+
+```{r best_practices}
+cat("=== Function Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Design", "Design", "Implementation", "Implementation", "Documentation", "Testing"),
+  Practice = c(
+    "Write functions that do one thing well",
+    "Use descriptive function and parameter names",
+    "Include input validation and error handling",
+    "Return consistent data types",
+    "Add comments explaining complex logic",
+    "Test functions with various inputs"
+  ),
+  Example = c(
+    "calculate_bmi() vs do_everything()",
+    "calculate_grade(score) vs calc(s)",
+    "Check if inputs are valid before processing",
+    "Always return same type (list, number, etc.)",
+    "# Convert temperature from C to F",
+    "Test with normal, edge, and error cases"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Function Mistakes to Avoid ===\n")
+mistakes <- c(
+  "Functions that are too long or complex",
+  "Poor error handling (functions crash unexpectedly)",
+  "Inconsistent return types",
+  "Side effects (modifying global variables)",
+  "No input validation", 
+  "Unclear or missing documentation"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Demonstrate good vs bad function examples
+cat("\n=== Good vs Bad Function Examples ===\n")
+
+# Bad function example (don't do this)
+cat("❌ BAD EXAMPLE (don't do this):\n")
+cat("messy_function <- function(x, y) {\n")
+cat("  # No input validation, unclear purpose, side effects\n")
+cat("  global_var <<- x  # Modifies global variable\n") 
+cat("  if(y > 0) return(x/y) else return('error')  # Inconsistent return types\n")
+cat("}\n\n")
+
+# Good function example
+cat("✅ GOOD EXAMPLE:\n")
+cat("safe_divide_with_validation <- function(dividend, divisor) {\n")
+cat("  # Input validation\n")
+cat("  if(!is.numeric(dividend) || !is.numeric(divisor)) {\n")
+cat("    stop('Both inputs must be numeric')\n")
+cat("  }\n")
+cat("  \n")
+cat("  # Check for division by zero\n")
+cat("  if(divisor == 0) {\n") 
+cat("    stop('Cannot divide by zero')\n")
+cat("  }\n")
+cat("  \n")
+cat("  # Perform calculation and return result\n")
+cat("  return(dividend / divisor)\n")
+cat("}\n")
+
+# Function documentation example
+document_function_example <- function(values, method = "mean", na.rm = TRUE) {
+  #' Calculate Central Tendency
+  #' 
+  #' This function calculates various measures of central tendency
+  #' for a numeric vector.
+  #' 
+  #' @param values A numeric vector
+  #' @param method Character string specifying the method: "mean", "median", or "mode"
+  #' @param na.rm Logical, should missing values be removed?
+  #' 
+  #' @return Numeric value representing the central tendency
+  #' 
+  #' @examples
+  #' data <- c(1, 2, 3, 4, 5)
+  #' calculate_central_tendency(data, method = "mean")
+  #' calculate_central_tendency(data, method = "median")
+  
+  # Input validation
+  if(!is.numeric(values)) {
+    stop("Input 'values' must be numeric")
+  }
+  
+  valid_methods <- c("mean", "median", "mode")
+  if(!method %in% valid_methods) {
+    stop(paste("Method must be one of:", paste(valid_methods, collapse = ", ")))
+  }
+  
+  # Calculate based on method
+  result <- switch(method,
+    "mean" = mean(values, na.rm = na.rm),
+    "median" = median(values, na.rm = na.rm),
+    "mode" = {
+      # Simple mode calculation
+      freq_table <- table(values)
+      as.numeric(names(freq_table)[which.max(freq_table)])
+    }
+  )
+  
+  return(result)
+}
+
+cat("\n=== Well-Documented Function Example ===\n")
+test_values <- c(1, 2, 2, 3, 4, 5, 5, 5)
+cat("Test data:", paste(test_values, collapse = ", "), "\n")
+cat("Mean:", document_function_example(test_values, "mean"), "\n")
+cat("Median:", document_function_example(test_values, "median"), "\n")
+cat("Mode:", document_function_example(test_values, "mode"), "\n")
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Functions make code reusable, organized, and maintainable",
+  "Always validate inputs and handle errors gracefully",
+  "Use descriptive names for functions and parameters",
+  "Write functions that do one specific task well",
+  "Test functions with various input scenarios",
+  "Document complex functions with comments",
+  "Return consistent data types from your functions",
+  "Functions can return other functions (higher-order functions)"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+cat("\n=== Function Creation Workflow ===\n")
+workflow <- c(
+  "1. Define the purpose and requirements",
+  "2. Choose descriptive function and parameter names", 
+  "3. Write the basic function structure",
+  "4. Add input validation and error handling",
+  "5. Implement the core logic",
+  "6. Test with various inputs",
+  "7. Add documentation and comments",
+  "8. Refactor and optimize if needed"
+)
+
+for(step in workflow) {
+  cat("📋", step, "\n")
+}
+
+cat("\n=== Essential Function Elements ===\n")
+elements <- data.frame(
+  Element = c("Name", "Parameters", "Body", "Return", "Documentation", "Error Handling"),
+  Purpose = c("Describes what function does", "Define inputs", "Contains the logic", "Provides output", "Explains usage", "Handles invalid inputs"),
+  Example = c("calculate_bmi", "(weight, height)", "bmi <- weight / height^2", "return(bmi)", "# Calculates BMI", "if(!is.numeric(weight)) stop(...)"),
+  stringsAsFactors = FALSE
+)
+
+print(elements)
+
+# Summary statistics about functions we created
+cat("\n=== Tutorial Summary ===\n")
+cat("Functions created in this tutorial:\n")
+function_list <- c(
+  "greet", "simple_add", "add/subtract/multiply/divide", "word_count", "to_title_case",
+  "factorial_custom", "is_prime", "find_primes", "calculate_bmi", "calculate_bmi_enhanced",
+  "statistics_summary", "calculate_grade", "check_password_strength", "create_multiplier",
+  "create_unit_converter", "safe_divide", "robust_statistics", "profile_dataset",
+  "analyze_student_performance", "enhanced_histogram", "compare_distributions"
+)
+
+cat("Total functions demonstrated:", length(function_list), "\n")
+cat("Categories covered:\n")
+cat("- Basic arithmetic and math functions\n")
+cat("- Text processing functions\n") 
+cat("- Statistical analysis functions\n")
+cat("- Data validation functions\n")
+cat("- Visualization functions\n")
+cat("- Higher-order functions (function factories)\n")
+cat("- Error handling and robust functions\n")
+```
+
+## Summary
+
+Congratulations! You've mastered creating and using functions in R. You now understand:
+
+- ✅ **Function Basics**: Structure, syntax, and calling functions
+- ✅ **Function Creation**: Simple to complex function development  
+- ✅ **Arguments & Parameters**: Required, optional, and variable arguments
+- ✅ **Advanced Concepts**: Function factories and higher-order functions
+- ✅ **Error Handling**: Input validation and robust function design
+- ✅ **Real Applications**: Data analysis and visualization functions
+- ✅ **Best Practices**: Clean, maintainable, and documented functions
+
+## Next Steps
+
+Ready to continue your R journey?
+
+👉 **Continue to**: Explore more advanced R topics like data manipulation with specialized packages, or dive deeper into statistical analysis methods.
+
+---
+
+*"Functions in R: Write once, use everywhere - the secret to efficient and elegant code!"* 🔧✨

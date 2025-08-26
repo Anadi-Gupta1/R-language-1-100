@@ -1,0 +1,791 @@
+---
+title: "R If...Else - Conditional Statements and Decision Making"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# ⚡ R If...Else - Making Decisions in Code
+
+## Introduction
+
+Conditional statements are the backbone of decision-making in programming. They allow your code to execute different actions based on different conditions, making your programs dynamic and responsive. R provides several ways to implement conditional logic, from simple if-else statements to complex nested conditions and vectorized alternatives. This tutorial will teach you everything about conditional programming in R.
+
+## Basic If Statement
+
+### 🎯 Simple Conditions
+
+```{r basic_if}
+cat("=== Basic If Statement ===\n")
+
+# Simple if statement
+temperature <- 75
+
+if (temperature > 70) {
+  cat("It's warm outside! Temperature:", temperature, "°F\n")
+}
+
+# Another example
+score <- 85
+
+if (score >= 80) {
+  cat("Congratulations! You passed with a score of", score, "\n")
+}
+
+# Boolean variable as condition
+is_weekend <- TRUE
+
+if (is_weekend) {
+  cat("Enjoy your weekend!\n")
+}
+
+# Multiple statements in if block
+age <- 18
+
+if (age >= 18) {
+  cat("You are eligible to:\n")
+  cat("- Vote in elections\n")
+  cat("- Get a driver's license\n")
+  cat("- Sign legal documents\n")
+}
+
+# Condition with logical operators
+username <- "admin"
+password <- "secret123"
+user_type <- "premium"
+
+if (username == "admin" && password == "secret123") {
+  cat("Admin access granted\n")
+  if (user_type == "premium") {
+    cat("Premium features unlocked\n")
+  }
+}
+```
+
+## If-Else Statements
+
+### 🔄 Binary Decisions
+
+```{r if_else}
+cat("=== If-Else Statements ===\n")
+
+# Basic if-else
+weather <- "sunny"
+
+if (weather == "sunny") {
+  cat("Perfect day for a picnic!\n")
+} else {
+  cat("Maybe stay inside today.\n")
+}
+
+# Numeric comparison
+bank_balance <- 250.75
+
+if (bank_balance >= 0) {
+  cat("Your account balance is $", bank_balance, "\n")
+  cat("Account status: Active\n")
+} else {
+  cat("Your account balance is $", bank_balance, "\n")
+  cat("Account status: Overdrawn - please contact your bank\n")
+}
+
+# Grade calculation
+exam_score <- 78
+
+if (exam_score >= 70) {
+  cat("Score:", exam_score, "- You passed the exam!\n")
+} else {
+  cat("Score:", exam_score, "- You need to retake the exam.\n")
+  cat("Required score: 70 or higher\n")
+}
+
+# Boolean logic example
+has_ticket <- TRUE
+has_id <- FALSE
+
+if (has_ticket && has_id) {
+  cat("Welcome to the concert!\n")
+} else {
+  cat("Sorry, you need both a ticket and valid ID to enter.\n")
+  if (!has_ticket) cat("- Missing: Concert ticket\n")
+  if (!has_id) cat("- Missing: Valid identification\n")
+}
+```
+
+### 🎭 Multiple Conditions with Else If
+
+```{r else_if}
+cat("=== Else If Statements ===\n")
+
+# Grade letter assignment
+numerical_grade <- 87
+
+if (numerical_grade >= 95) {
+  letter_grade <- "A+"
+  performance <- "Outstanding"
+} else if (numerical_grade >= 90) {
+  letter_grade <- "A"
+  performance <- "Excellent"
+} else if (numerical_grade >= 85) {
+  letter_grade <- "B+"
+  performance <- "Very Good"
+} else if (numerical_grade >= 80) {
+  letter_grade <- "B"
+  performance <- "Good"
+} else if (numerical_grade >= 75) {
+  letter_grade <- "C+"
+  performance <- "Above Average"
+} else if (numerical_grade >= 70) {
+  letter_grade <- "C"
+  performance <- "Average"
+} else if (numerical_grade >= 65) {
+  letter_grade <- "D"
+  performance <- "Below Average"
+} else {
+  letter_grade <- "F"
+  performance <- "Failing"
+}
+
+cat("Numerical Grade:", numerical_grade, "\n")
+cat("Letter Grade:", letter_grade, "\n")
+cat("Performance:", performance, "\n")
+
+# Traffic light simulation
+traffic_light <- "yellow"
+
+if (traffic_light == "green") {
+  cat("🟢 GO - Proceed safely\n")
+} else if (traffic_light == "yellow") {
+  cat("🟡 CAUTION - Prepare to stop\n")
+} else if (traffic_light == "red") {
+  cat("🔴 STOP - Do not proceed\n")
+} else {
+  cat("⚠️ MALFUNCTION - Traffic light not working properly\n")
+}
+
+# BMI calculation and classification
+weight_kg <- 70  # kg
+height_m <- 1.75  # meters
+bmi <- weight_kg / (height_m^2)
+
+cat("\nBMI Calculation:\n")
+cat("Weight:", weight_kg, "kg\n")
+cat("Height:", height_m, "m\n")
+cat("BMI:", round(bmi, 1), "\n")
+
+if (bmi < 18.5) {
+  cat("Category: Underweight\n")
+  cat("Recommendation: Consider consulting a nutritionist\n")
+} else if (bmi < 25) {
+  cat("Category: Normal weight\n")
+  cat("Recommendation: Maintain current lifestyle\n")
+} else if (bmi < 30) {
+  cat("Category: Overweight\n")
+  cat("Recommendation: Consider diet and exercise\n")
+} else {
+  cat("Category: Obese\n")
+  cat("Recommendation: Consult healthcare provider\n")
+}
+```
+
+## Nested Conditions
+
+### 🔗 Complex Decision Trees
+
+```{r nested_conditions}
+cat("=== Nested Conditions ===\n")
+
+# University admission system
+gpa <- 3.7
+sat_score <- 1350
+extracurriculars <- TRUE
+essay_quality <- "good"
+financial_need <- FALSE
+
+cat("University Admission Evaluation:\n")
+cat("GPA:", gpa, "\n")
+cat("SAT Score:", sat_score, "\n")
+cat("Extracurriculars:", extracurriculars, "\n")
+cat("Essay Quality:", essay_quality, "\n")
+cat("Financial Need:", financial_need, "\n\n")
+
+if (gpa >= 3.5) {
+  cat("✅ GPA requirement met\n")
+  
+  if (sat_score >= 1300) {
+    cat("✅ SAT requirement met\n")
+    
+    if (extracurriculars) {
+      cat("✅ Extracurricular requirement met\n")
+      
+      if (essay_quality == "excellent") {
+        cat("🎉 FULL SCHOLARSHIP offered!\n")
+      } else if (essay_quality == "good") {
+        if (financial_need) {
+          cat("🎓 ACCEPTED with partial financial aid!\n")
+        } else {
+          cat("🎓 ACCEPTED with merit scholarship!\n")
+        }
+      } else {
+        cat("🎓 ACCEPTED (standard admission)\n")
+      }
+      
+    } else {
+      cat("⚠️ Consider joining extracurricular activities\n")
+      if (sat_score >= 1400 && gpa >= 3.8) {
+        cat("🎓 ACCEPTED (exceptional academics)\n")
+      } else {
+        cat("📝 WAITLISTED - please submit additional materials\n")
+      }
+    }
+    
+  } else {
+    cat("❌ SAT requirement not met (minimum: 1300)\n")
+    if (gpa >= 3.9 && extracurriculars) {
+      cat("📝 CONDITIONAL ACCEPTANCE - retake SAT\n")
+    } else {
+      cat("❌ REJECTED - reapply next year\n")
+    }
+  }
+  
+} else {
+  cat("❌ GPA requirement not met (minimum: 3.5)\n")
+  cat("❌ REJECTED - improve GPA and reapply\n")
+}
+```
+
+### 🏪 Real-World Example: Shopping Cart
+
+```{r shopping_cart}
+cat("=== Shopping Cart Processing ===\n")
+
+# Shopping cart variables
+cart_total <- 150.75
+is_member <- TRUE
+has_coupon <- TRUE
+coupon_type <- "percentage"  # "percentage" or "fixed"
+coupon_value <- 15  # 15% or $15
+free_shipping_threshold <- 100
+member_discount_rate <- 0.05
+
+cat("Shopping Cart Analysis:\n")
+cat("Cart Total: $", cart_total, "\n")
+cat("Member Status:", ifelse(is_member, "Premium Member", "Regular Customer"), "\n")
+cat("Has Coupon:", has_coupon, "\n")
+
+# Calculate discounts
+total_discount <- 0
+final_total <- cart_total
+
+# Member discount
+if (is_member) {
+  member_discount <- cart_total * member_discount_rate
+  total_discount <- total_discount + member_discount
+  cat("✅ Member discount applied: $", round(member_discount, 2), "\n")
+}
+
+# Coupon discount
+if (has_coupon) {
+  if (coupon_type == "percentage") {
+    coupon_discount <- cart_total * (coupon_value / 100)
+    cat("✅ ", coupon_value, "% coupon applied: $", round(coupon_discount, 2), "\n")
+  } else if (coupon_type == "fixed") {
+    coupon_discount <- min(coupon_value, cart_total)  # Can't discount more than total
+    cat("✅ $", coupon_discount, " coupon applied\n")
+  }
+  
+  # Apply best discount (member vs coupon)
+  if (exists("coupon_discount")) {
+    if (exists("member_discount")) {
+      if (coupon_discount > member_discount) {
+        total_discount <- coupon_discount
+        cat("💡 Coupon provides better savings than member discount\n")
+      } else {
+        cat("💡 Member discount provides better savings than coupon\n")
+      }
+    } else {
+      total_discount <- coupon_discount
+    }
+  }
+}
+
+# Calculate final total
+final_total <- cart_total - total_discount
+
+# Shipping calculation
+shipping_cost <- 0
+if (final_total >= free_shipping_threshold) {
+  cat("✅ FREE SHIPPING (order over $", free_shipping_threshold, ")\n")
+} else {
+  if (is_member) {
+    shipping_cost <- 5.99  # Reduced shipping for members
+    cat("📦 Member shipping rate: $", shipping_cost, "\n")
+  } else {
+    shipping_cost <- 9.99  # Standard shipping
+    cat("📦 Standard shipping: $", shipping_cost, "\n")
+    
+    needed_for_free <- free_shipping_threshold - final_total
+    cat("💡 Add $", round(needed_for_free, 2), " more for free shipping!\n")
+  }
+}
+
+# Final summary
+final_total_with_shipping <- final_total + shipping_cost
+
+cat("\n=== ORDER SUMMARY ===\n")
+cat("Subtotal: $", round(cart_total, 2), "\n")
+cat("Discount: -$", round(total_discount, 2), "\n")
+cat("Shipping: $", round(shipping_cost, 2), "\n")
+cat("TOTAL: $", round(final_total_with_shipping, 2), "\n")
+
+if (total_discount > 0) {
+  savings_percent <- (total_discount / cart_total) * 100
+  cat("💰 You saved $", round(total_discount, 2), " (", round(savings_percent, 1), "%)\n")
+}
+```
+
+## Vectorized Alternatives
+
+### 🚀 ifelse() Function
+
+```{r ifelse_function}
+cat("=== ifelse() Function ===\n")
+
+# Basic ifelse usage
+ages <- c(16, 21, 18, 25, 14, 30, 17, 22)
+can_vote <- ifelse(ages >= 18, "Yes", "No")
+
+voting_data <- data.frame(
+  Age = ages,
+  Can_Vote = can_vote
+)
+
+print(voting_data)
+
+# Multiple conditions with ifelse
+temperatures <- c(32, 45, 68, 85, 95, 28, 72, 89)
+weather_description <- ifelse(temperatures < 32, "Freezing",
+                             ifelse(temperatures < 50, "Cold",
+                                   ifelse(temperatures < 70, "Mild",
+                                         ifelse(temperatures < 85, "Warm", "Hot"))))
+
+weather_data <- data.frame(
+  Temperature = temperatures,
+  Description = weather_description
+)
+
+print(weather_data)
+
+# Grade assignment with ifelse
+scores <- c(95, 87, 92, 78, 85, 91, 76, 88)
+grades <- ifelse(scores >= 90, "A",
+                ifelse(scores >= 80, "B", 
+                      ifelse(scores >= 70, "C",
+                            ifelse(scores >= 60, "D", "F"))))
+
+grade_data <- data.frame(
+  Student = paste("Student", 1:length(scores)),
+  Score = scores,
+  Grade = grades
+)
+
+print(grade_data)
+
+# Business logic with ifelse
+sales_amounts <- c(150, 75, 300, 45, 200, 85, 450, 120)
+customer_types <- c("regular", "premium", "regular", "regular", "premium", "regular", "vip", "premium")
+
+# Calculate discount based on customer type and amount
+discount_rate <- ifelse(customer_types == "vip", 0.15,
+                       ifelse(customer_types == "premium", 0.10,
+                             ifelse(sales_amounts >= 100, 0.05, 0)))
+
+discounted_price <- sales_amounts * (1 - discount_rate)
+
+sales_summary <- data.frame(
+  Amount = sales_amounts,
+  Customer_Type = customer_types,
+  Discount_Rate = paste0(discount_rate * 100, "%"),
+  Final_Price = round(discounted_price, 2)
+)
+
+print(sales_summary)
+```
+
+### 🔄 switch() Statement
+
+```{r switch_statement}
+cat("=== switch() Statement ===\n")
+
+# Basic switch usage
+calculate_operation <- function(operation, a, b) {
+  result <- switch(operation,
+    "add" = a + b,
+    "subtract" = a - b,
+    "multiply" = a * b,
+    "divide" = if(b != 0) a / b else "Cannot divide by zero",
+    "power" = a ^ b,
+    "Unknown operation"
+  )
+  return(result)
+}
+
+# Test the switch function
+operations <- c("add", "subtract", "multiply", "divide", "power", "invalid")
+x <- 10
+y <- 3
+
+cat("Calculator results (x =", x, ", y =", y, "):\n")
+for(op in operations) {
+  result <- calculate_operation(op, x, y)
+  cat(op, ":", result, "\n")
+}
+
+# Day of week example
+get_day_type <- function(day) {
+  day_type <- switch(tolower(day),
+    "monday" = "Start of work week",
+    "tuesday" = "Work day", 
+    "wednesday" = "Hump day",
+    "thursday" = "Almost Friday",
+    "friday" = "TGIF!",
+    "saturday" = "Weekend fun",
+    "sunday" = "Day of rest",
+    "Invalid day"
+  )
+  return(day_type)
+}
+
+days <- c("Monday", "Friday", "Saturday", "Wednesday", "Invalid")
+cat("\nDay descriptions:\n")
+for(day in days) {
+  cat(day, ":", get_day_type(day), "\n")
+}
+
+# Grade point calculation
+get_grade_points <- function(letter_grade) {
+  points <- switch(letter_grade,
+    "A" = 4.0,
+    "A-" = 3.7,
+    "B+" = 3.3,
+    "B" = 3.0,
+    "B-" = 2.7,
+    "C+" = 2.3,
+    "C" = 2.0,
+    "C-" = 1.7,
+    "D+" = 1.3,
+    "D" = 1.0,
+    "F" = 0.0,
+    NA  # Invalid grade
+  )
+  return(points)
+}
+
+transcript_grades <- c("A", "B+", "A-", "B", "C+", "Invalid")
+cat("\nGrade point conversion:\n")
+for(grade in transcript_grades) {
+  points <- get_grade_points(grade)
+  if(is.na(points)) {
+    cat(grade, ": Invalid grade\n")
+  } else {
+    cat(grade, ":", points, "points\n")
+  }
+}
+```
+
+## Error Handling in Conditionals
+
+### ⚠️ Safe Conditional Logic
+
+```{r error_handling}
+cat("=== Error Handling in Conditionals ===\n")
+
+# Safe division function
+safe_divide <- function(numerator, denominator) {
+  if(is.null(numerator) || is.null(denominator)) {
+    return("Error: NULL values not allowed")
+  }
+  
+  if(!is.numeric(numerator) || !is.numeric(denominator)) {
+    return("Error: Both values must be numeric")
+  }
+  
+  if(length(numerator) != 1 || length(denominator) != 1) {
+    return("Error: Only single values allowed")
+  }
+  
+  if(is.na(numerator) || is.na(denominator)) {
+    return("Error: NA values not allowed")
+  }
+  
+  if(denominator == 0) {
+    return("Error: Division by zero")
+  }
+  
+  result <- numerator / denominator
+  return(paste("Result:", round(result, 3)))
+}
+
+# Test safe division
+test_cases <- list(
+  list(10, 2),
+  list(10, 0),
+  list("10", 2),
+  list(10, NA),
+  list(NULL, 5),
+  list(c(1,2), 3)
+)
+
+cat("Safe division testing:\n")
+for(i in 1:length(test_cases)) {
+  case <- test_cases[[i]]
+  result <- safe_divide(case[[1]], case[[2]])
+  cat("Case", i, ":", paste(case[[1]], "/", case[[2]]), "->", result, "\n")
+}
+
+# Data validation example
+validate_user_input <- function(age, email, phone) {
+  errors <- character(0)
+  
+  # Age validation
+  if(is.na(age) || !is.numeric(age)) {
+    errors <- c(errors, "Age must be a number")
+  } else if(age < 0 || age > 150) {
+    errors <- c(errors, "Age must be between 0 and 150")
+  }
+  
+  # Email validation
+  if(is.na(email) || email == "") {
+    errors <- c(errors, "Email is required")
+  } else if(!grepl("@", email)) {
+    errors <- c(errors, "Email must contain @")
+  }
+  
+  # Phone validation
+  if(is.na(phone) || phone == "") {
+    errors <- c(errors, "Phone number is required")
+  } else if(nchar(gsub("[^0-9]", "", phone)) != 10) {
+    errors <- c(errors, "Phone must contain 10 digits")
+  }
+  
+  if(length(errors) == 0) {
+    return("✅ All inputs valid")
+  } else {
+    return(paste("❌ Errors:", paste(errors, collapse = "; ")))
+  }
+}
+
+# Test user validation
+test_users <- data.frame(
+  age = c(25, -5, 150, NA, 30),
+  email = c("test@email.com", "invalid", "", "user@domain.com", "no-at-sign"),
+  phone = c("123-456-7890", "123", "555-0123", "1234567890", ""),
+  stringsAsFactors = FALSE
+)
+
+cat("\nUser input validation:\n")
+for(i in 1:nrow(test_users)) {
+  result <- validate_user_input(test_users$age[i], test_users$email[i], test_users$phone[i])
+  cat("User", i, ":", result, "\n")
+}
+```
+
+## Practical Applications
+
+### 🎮 Game Logic Example
+
+```{r game_logic}
+cat("=== Game Logic Example ===\n")
+
+# Simple RPG character stats
+create_character <- function(name, class, level, experience) {
+  character <- list(
+    name = name,
+    class = class,
+    level = level,
+    experience = experience,
+    health = 100,
+    magic = 50
+  )
+  
+  # Class-specific modifications
+  if(class == "warrior") {
+    character$health <- character$health + 50
+    character$magic <- character$magic - 20
+    character$strength <- 15
+    character$intelligence <- 8
+  } else if(class == "mage") {
+    character$health <- character$health - 20
+    character$magic <- character$magic + 50
+    character$strength <- 8
+    character$intelligence <- 15
+  } else if(class == "rogue") {
+    character$health <- character$health + 10
+    character$magic <- character$magic + 10
+    character$strength <- 12
+    character$intelligence <- 12
+    character$stealth <- 20
+  } else {
+    # Default balanced character
+    character$strength <- 10
+    character$intelligence <- 10
+  }
+  
+  # Level-based bonuses
+  if(level >= 10) {
+    character$health <- character$health + (level - 10) * 10
+    character$magic <- character$magic + (level - 10) * 5
+  }
+  
+  # Experience-based titles
+  if(experience < 1000) {
+    character$title <- "Novice"
+  } else if(experience < 5000) {
+    character$title <- "Apprentice"
+  } else if(experience < 15000) {
+    character$title <- "Journeyman"
+  } else if(experience < 50000) {
+    character$title <- "Expert"
+  } else {
+    character$title <- "Master"
+  }
+  
+  return(character)
+}
+
+# Create different characters
+characters <- list(
+  create_character("Aragorn", "warrior", 12, 25000),
+  create_character("Gandalf", "mage", 15, 75000),
+  create_character("Legolas", "rogue", 10, 18000),
+  create_character("Frodo", "hobbit", 5, 800)
+)
+
+# Display character stats
+for(i in 1:length(characters)) {
+  char <- characters[[i]]
+  cat("\n=== Character", i, "===\n")
+  cat("Name:", char$name, "\n")
+  cat("Class:", char$class, "\n")
+  cat("Level:", char$level, "\n")
+  cat("Title:", char$title, "\n")
+  cat("Health:", char$health, "\n")
+  cat("Magic:", char$magic, "\n")
+  
+  if(!is.null(char$strength)) cat("Strength:", char$strength, "\n")
+  if(!is.null(char$intelligence)) cat("Intelligence:", char$intelligence, "\n")
+  if(!is.null(char$stealth)) cat("Stealth:", char$stealth, "\n")
+}
+```
+
+## Best Practices and Summary
+
+### ✅ Conditional Logic Best Practices
+
+```{r conditional_best_practices}
+cat("=== Conditional Logic Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Structure", "Performance", "Readability", "Safety", "Testing"),
+  Practice = c(
+    "Use early returns to avoid deep nesting",
+    "Use vectorized ifelse() for data frames",
+    "Use meaningful condition names",
+    "Always validate inputs before conditions",
+    "Test all possible code paths"
+  ),
+  Example = c(
+    "if(!valid) return(error); process();",
+    "ifelse(x > 0, 'pos', 'neg')",
+    "is_eligible not x > 5 & y < 10",
+    "if(is.null(x)) return('error')",
+    "Test TRUE, FALSE, edge cases"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Conditional Mistakes ===\n")
+mistakes <- c(
+  "Using = instead of == in conditions",
+  "Not handling NULL or NA values",
+  "Deep nesting instead of early returns",
+  "Not using else if for mutually exclusive conditions",
+  "Comparing floating point numbers with =="
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Good vs Bad examples
+cat("\n=== Good vs Bad Examples ===\n")
+
+# Bad: Deep nesting
+cat("❌ BAD (deep nesting):\n")
+cat("if(condition1) {\n")
+cat("  if(condition2) {\n") 
+cat("    if(condition3) {\n")
+cat("      # do something\n")
+cat("    }\n")
+cat("  }\n")
+cat("}\n\n")
+
+# Good: Early returns
+cat("✅ GOOD (early returns):\n")
+cat("if(!condition1) return()\n")
+cat("if(!condition2) return()\n")
+cat("if(!condition3) return()\n")
+cat("# do something\n")
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "if statements execute code based on TRUE/FALSE conditions",
+  "else provides alternative execution path",
+  "else if allows multiple mutually exclusive conditions",
+  "Nested conditions create decision trees",
+  "ifelse() is vectorized alternative for data frames",
+  "switch() is useful for multiple discrete options",
+  "Always validate inputs to prevent errors",
+  "Use meaningful variable names for conditions"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Conditional functions reference
+cat("\n=== Conditional Functions Reference ===\n")
+conditional_ref <- data.frame(
+  Function = c("if", "if...else", "if...else if", "ifelse()", "switch()", "&&", "||"),
+  Purpose = c("Execute if TRUE", "Binary choice", "Multiple choices", "Vectorized if", "Multiple options", "Short-circuit AND", "Short-circuit OR"),
+  Use_Case = c("Single condition", "Two outcomes", "Many outcomes", "Vector operations", "Discrete values", "Scalar conditions", "Scalar conditions"),
+  Example = c("if(x>5) print(x)", "if(x>5) 'big' else 'small'", "if...else if...else", "ifelse(x>5,'big','small')", "switch(day, 'Mon'=1)", "x>5 && y<10", "x<0 || y>100"),
+  stringsAsFactors = FALSE
+)
+
+print(conditional_ref)
+
+cat("\n🎯 **Master conditionals to create intelligent, responsive R programs!**\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Operators](./R_Operators.Rmd) - All about R operators
+- **Next**: [R While Loop](./R_While_Loop.Rmd) - While loops in R
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice conditional logic with real scenarios to master decision-making in R!* 🚀

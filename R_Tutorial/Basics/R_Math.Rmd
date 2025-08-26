@@ -1,0 +1,554 @@
+---
+title: "R Math - Mathematical Operations and Functions"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# ➕ R Math - Mathematical Powerhouse
+
+## Introduction
+
+Mathematics is at the heart of data analysis and programming. R provides extensive mathematical capabilities, from basic arithmetic to advanced mathematical functions. This tutorial will teach you everything you need to know about performing mathematical operations in R, making you comfortable with numbers, calculations, and mathematical functions.
+
+## Basic Arithmetic Operations
+
+### ➕ Addition and Subtraction
+
+```{r basic_arithmetic}
+cat("=== Basic Arithmetic Operations ===\n")
+
+# Addition
+result1 <- 10 + 5
+cat("10 + 5 =", result1, "\n")
+
+# Subtraction  
+result2 <- 10 - 5
+cat("10 - 5 =", result2, "\n")
+
+# Multiple operations
+result3 <- 100 + 25 - 15 + 5
+cat("100 + 25 - 15 + 5 =", result3, "\n")
+
+# Vector arithmetic
+numbers1 <- c(1, 2, 3, 4, 5)
+numbers2 <- c(10, 20, 30, 40, 50)
+
+addition_result <- numbers1 + numbers2
+cat("Vector addition: c(1,2,3,4,5) + c(10,20,30,40,50) =", addition_result, "\n")
+
+subtraction_result <- numbers2 - numbers1  
+cat("Vector subtraction: c(10,20,30,40,50) - c(1,2,3,4,5) =", subtraction_result, "\n")
+```
+
+### ✖️ Multiplication and Division
+
+```{r multiplication_division}
+cat("=== Multiplication and Division ===\n")
+
+# Multiplication
+result1 <- 6 * 7
+cat("6 * 7 =", result1, "\n")
+
+# Division
+result2 <- 42 / 6
+cat("42 / 6 =", result2, "\n")
+
+# Integer division
+result3 <- 17 %/% 5  
+cat("17 %/% 5 = ", result3, " (integer division)\n")
+
+# Modulus (remainder)
+result4 <- 17 %% 5
+cat("17 %% 5 = ", result4, " (remainder)\n")
+
+# Vector operations
+prices <- c(10.99, 25.50, 8.75, 15.25)
+discount <- 0.20
+
+discounted_prices <- prices * (1 - discount)
+cat("Original prices:", prices, "\n")
+cat("After 20% discount:", round(discounted_prices, 2), "\n")
+
+# Division by vector
+total_items <- c(100, 200, 150, 300)
+price_per_item <- total_items / c(4, 8, 6, 12)
+cat("Price per item:", round(price_per_item, 2), "\n")
+```
+
+## Powers and Roots
+
+### 🚀 Exponentiation
+
+```{r powers_roots}
+cat("=== Powers and Roots ===\n")
+
+# Exponentiation
+result1 <- 2^8
+cat("2^8 =", result1, "\n")
+
+result2 <- 5^3
+cat("5^3 =", result2, "\n")
+
+# Square root
+result3 <- sqrt(144)
+cat("sqrt(144) =", result3, "\n")
+
+# Cube root
+result4 <- 27^(1/3)
+cat("27^(1/3) =", round(result4, 2), "\n")
+
+# nth root using power
+result5 <- 32^(1/5)  # 5th root of 32
+cat("32^(1/5) =", result5, "\n")
+
+# Complex calculations
+compound_interest <- 1000 * (1 + 0.05)^10
+cat("$1000 at 5% compound interest for 10 years: $", round(compound_interest, 2), "\n")
+
+# Vector operations
+numbers <- c(1, 4, 9, 16, 25)
+square_roots <- sqrt(numbers)
+squares <- numbers^2
+
+cat("Numbers:", numbers, "\n")
+cat("Square roots:", square_roots, "\n")
+cat("Squares:", squares, "\n")
+```
+
+## Mathematical Functions
+
+### 📊 Common Mathematical Functions
+
+```{r math_functions}
+cat("=== Common Mathematical Functions ===\n")
+
+# Absolute value
+values <- c(-10, -5, 0, 5, 10)
+abs_values <- abs(values)
+cat("Original values:", values, "\n")
+cat("Absolute values:", abs_values, "\n\n")
+
+# Ceiling and floor
+decimal_numbers <- c(2.1, 2.9, -1.1, -1.9)
+cat("Decimal numbers:", decimal_numbers, "\n")
+cat("Ceiling (round up):", ceiling(decimal_numbers), "\n")
+cat("Floor (round down):", floor(decimal_numbers), "\n")
+cat("Round to nearest:", round(decimal_numbers), "\n")
+
+# Sign function
+mixed_numbers <- c(-15, -3, 0, 7, 12)
+cat("\nMixed numbers:", mixed_numbers, "\n")
+cat("Sign function:", sign(mixed_numbers), "\n")
+
+# Maximum and minimum
+data_set <- c(23, 45, 12, 67, 34, 89, 15)
+cat("\nData set:", data_set, "\n")
+cat("Maximum:", max(data_set), "\n")
+cat("Minimum:", min(data_set), "\n")
+cat("Range:", range(data_set), "\n")
+```
+
+### 🔺 Trigonometric Functions
+
+```{r trigonometric}
+cat("=== Trigonometric Functions ===\n")
+
+# Angles in radians
+angles_rad <- c(0, pi/6, pi/4, pi/3, pi/2, pi)
+angles_deg <- angles_rad * 180/pi
+
+cat("Angles (degrees):", round(angles_deg, 1), "\n")
+cat("Angles (radians):", round(angles_rad, 3), "\n\n")
+
+# Sine, cosine, tangent
+sin_values <- sin(angles_rad)
+cos_values <- cos(angles_rad)
+tan_values <- tan(angles_rad)
+
+cat("Sine values:", round(sin_values, 3), "\n")
+cat("Cosine values:", round(cos_values, 3), "\n")
+cat("Tangent values:", round(tan_values[1:5], 3), "Inf\n")
+
+# Inverse trigonometric functions
+cat("\n=== Inverse Trigonometric Functions ===\n")
+test_values <- c(-1, -0.5, 0, 0.5, 1)
+
+asin_values <- asin(test_values) * 180/pi
+acos_values <- acos(test_values) * 180/pi
+atan_values <- atan(test_values) * 180/pi
+
+cat("Test values:", test_values, "\n")
+cat("Arcsine (degrees):", round(asin_values, 1), "\n")
+cat("Arccosine (degrees):", round(acos_values, 1), "\n")
+cat("Arctangent (degrees):", round(atan_values, 1), "\n")
+```
+
+### 📈 Logarithmic and Exponential Functions
+
+```{r logarithmic_exponential}
+cat("=== Logarithmic and Exponential Functions ===\n")
+
+# Natural logarithm
+values <- c(1, 2.718, 7.389, 20.086)
+ln_values <- log(values)
+cat("Values:", round(values, 3), "\n")
+cat("Natural log:", round(ln_values, 3), "\n")
+
+# Base-10 logarithm
+numbers <- c(1, 10, 100, 1000)
+log10_values <- log10(numbers)
+cat("\nNumbers:", numbers, "\n")
+cat("Log base 10:", log10_values, "\n")
+
+# Custom base logarithm
+cat("\nLog base 2 of powers of 2:\n")
+powers_of_2 <- c(2, 4, 8, 16, 32)
+log2_values <- log(powers_of_2, base = 2)
+cat("Powers of 2:", powers_of_2, "\n")
+cat("Log base 2:", log2_values, "\n")
+
+# Exponential function
+cat("\n=== Exponential Functions ===\n")
+exponents <- c(0, 1, 2, 3, 4)
+exp_values <- exp(exponents)
+cat("Exponents:", exponents, "\n")
+cat("e^x values:", round(exp_values, 3), "\n")
+
+# Relationship between log and exp
+cat("\nLog and exponential are inverse operations:\n")
+test_number <- 5
+cat("Original number:", test_number, "\n")
+cat("exp(log(5)):", exp(log(test_number)), "\n")
+cat("log(exp(5)):", log(exp(test_number)), "\n")
+```
+
+## Statistical Mathematical Functions
+
+### 📊 Sum, Mean, and Variance
+
+```{r statistical_functions}
+cat("=== Statistical Mathematical Functions ===\n")
+
+# Sample data
+grades <- c(85, 92, 78, 96, 88, 75, 93, 81, 87, 90)
+
+cat("Student grades:", grades, "\n")
+
+# Basic statistics
+total <- sum(grades)
+count <- length(grades)
+average <- mean(grades)
+median_grade <- median(grades)
+
+cat("Sum of grades:", total, "\n")
+cat("Number of students:", count, "\n")
+cat("Average grade:", round(average, 2), "\n")
+cat("Median grade:", median_grade, "\n")
+
+# Variance and standard deviation
+variance <- var(grades)
+std_dev <- sd(grades)
+
+cat("Variance:", round(variance, 2), "\n")
+cat("Standard deviation:", round(std_dev, 2), "\n")
+
+# Cumulative functions
+cat("\n=== Cumulative Functions ===\n")
+monthly_sales <- c(1200, 1500, 1100, 1800, 1600, 1400)
+cumulative_sum <- cumsum(monthly_sales)
+cumulative_mean <- cummean(monthly_sales)
+
+cat("Monthly sales:", monthly_sales, "\n")
+cat("Cumulative sales:", cumulative_sum, "\n")
+cat("Cumulative average:", round(cumulative_mean, 0), "\n")
+```
+
+## Advanced Mathematical Operations
+
+### 🔢 Factorial and Combinatorics
+
+```{r advanced_math}
+cat("=== Factorial and Combinatorics ===\n")
+
+# Factorial
+numbers <- 0:7
+factorials <- factorial(numbers)
+
+for(i in 1:length(numbers)) {
+  cat(numbers[i], "! =", factorials[i], "\n")
+}
+
+# Combinations and permutations
+cat("\n=== Combinations and Permutations ===\n")
+
+# Choose function (combinations)
+n <- 10
+r <- 3
+combinations <- choose(n, r)
+cat("C(10,3) = 10 choose 3 =", combinations, "\n")
+
+# Calculate manually for verification
+manual_comb <- factorial(n) / (factorial(r) * factorial(n - r))
+cat("Manual calculation:", manual_comb, "\n")
+
+# Lottery probability example
+cat("\nLottery Example:\n")
+total_numbers <- 49
+chosen_numbers <- 6
+lottery_odds <- choose(total_numbers, chosen_numbers)
+cat("Odds of winning 6/49 lottery: 1 in", format(lottery_odds, scientific = FALSE), "\n")
+```
+
+### 🎲 Random Number Generation
+
+```{r random_numbers}
+cat("=== Random Number Generation ===\n")
+
+# Set seed for reproducibility
+set.seed(123)
+
+# Uniform random numbers
+uniform_random <- runif(10, min = 0, max = 100)
+cat("10 random numbers (0-100):", round(uniform_random, 2), "\n")
+
+# Normal distribution random numbers
+normal_random <- rnorm(10, mean = 50, sd = 15)
+cat("10 normal random (mean=50, sd=15):", round(normal_random, 2), "\n")
+
+# Random integers
+random_integers <- sample(1:100, 10, replace = FALSE)
+cat("10 random integers (1-100):", random_integers, "\n")
+
+# Random sampling from a vector
+colors <- c("red", "blue", "green", "yellow", "purple")
+random_colors <- sample(colors, 8, replace = TRUE)
+cat("Random color selection:", random_colors, "\n")
+
+# Probability-based sampling
+cat("\n=== Weighted Random Sampling ===\n")
+outcomes <- c("A", "B", "C", "D")
+probabilities <- c(0.1, 0.3, 0.4, 0.2)
+weighted_sample <- sample(outcomes, 20, replace = TRUE, prob = probabilities)
+
+# Count occurrences
+outcome_counts <- table(weighted_sample)
+cat("Weighted sampling results:\n")
+print(outcome_counts)
+```
+
+## Practical Applications
+
+### 💰 Financial Mathematics
+
+```{r financial_math}
+cat("=== Financial Mathematics ===\n")
+
+# Simple interest
+principal <- 10000
+rate <- 0.05
+time <- 3
+
+simple_interest <- principal * rate * time
+total_simple <- principal + simple_interest
+
+cat("Simple Interest Calculation:\n")
+cat("Principal: $", principal, "\n")
+cat("Rate: ", rate*100, "%\n", sep="")
+cat("Time: ", time, " years\n")
+cat("Interest: $", simple_interest, "\n")
+cat("Total: $", total_simple, "\n\n")
+
+# Compound interest
+compound_total <- principal * (1 + rate)^time
+compound_interest <- compound_total - principal
+
+cat("Compound Interest Calculation:\n")
+cat("Interest: $", round(compound_interest, 2), "\n")
+cat("Total: $", round(compound_total, 2), "\n")
+cat("Difference: $", round(compound_interest - simple_interest, 2), "\n\n")
+
+# Mortgage payment calculation
+loan_amount <- 200000
+monthly_rate <- 0.04/12
+months <- 30*12
+
+monthly_payment <- loan_amount * (monthly_rate * (1 + monthly_rate)^months) / ((1 + monthly_rate)^months - 1)
+
+cat("Mortgage Calculation:\n")
+cat("Loan amount: $", format(loan_amount, big.mark=","), "\n")
+cat("Monthly payment: $", round(monthly_payment, 2), "\n")
+cat("Total paid: $", format(round(monthly_payment * months), big.mark=","), "\n")
+```
+
+### 🔬 Scientific Calculations
+
+```{r scientific_calculations}
+cat("=== Scientific Calculations ===\n")
+
+# Physics: Kinetic energy calculation
+mass <- c(5, 10, 15, 20)  # kg
+velocity <- c(10, 15, 20, 25)  # m/s
+
+kinetic_energy <- 0.5 * mass * velocity^2
+
+cat("Kinetic Energy Calculations:\n")
+for(i in 1:length(mass)) {
+  cat("Mass:", mass[i], "kg, Velocity:", velocity[i], "m/s, KE:", kinetic_energy[i], "J\n")
+}
+
+# Chemistry: pH calculations
+h_concentration <- c(1e-3, 1e-7, 1e-11)
+pH <- -log10(h_concentration)
+
+cat("\npH Calculations:\n")
+for(i in 1:length(h_concentration)) {
+  cat("[H+] =", h_concentration[i], "M, pH =", round(pH[i], 2), "\n")
+}
+
+# Statistics: Z-score calculations
+scores <- c(85, 92, 78, 96, 88)
+mean_score <- mean(scores)
+sd_score <- sd(scores)
+z_scores <- (scores - mean_score) / sd_score
+
+cat("\nZ-Score Calculations:\n")
+cat("Scores:", scores, "\n")
+cat("Mean:", round(mean_score, 2), "\n")
+cat("Standard Deviation:", round(sd_score, 2), "\n")
+cat("Z-scores:", round(z_scores, 2), "\n")
+```
+
+## Math with Missing Values
+
+### ❓ Handling NA Values
+
+```{r missing_values}
+cat("=== Handling Missing Values in Math ===\n")
+
+# Data with missing values
+data_with_na <- c(10, 15, NA, 20, 25, NA, 30)
+
+cat("Original data:", data_with_na, "\n")
+
+# Math operations with NA
+sum_with_na <- sum(data_with_na)
+mean_with_na <- mean(data_with_na)
+
+cat("Sum with NA:", sum_with_na, "\n")
+cat("Mean with NA:", mean_with_na, "\n")
+
+# Remove NA values
+sum_without_na <- sum(data_with_na, na.rm = TRUE)
+mean_without_na <- mean(data_with_na, na.rm = TRUE)
+
+cat("Sum without NA:", sum_without_na, "\n")
+cat("Mean without NA:", round(mean_without_na, 2), "\n")
+
+# Check for missing values
+cat("\nMissing value checks:\n")
+cat("Any NA values:", any(is.na(data_with_na)), "\n")
+cat("How many NA:", sum(is.na(data_with_na)), "\n")
+cat("Complete cases:", sum(complete.cases(data_with_na)), "\n")
+
+# Replace missing values
+data_filled <- data_with_na
+data_filled[is.na(data_filled)] <- mean_without_na
+
+cat("Data after filling NA with mean:", round(data_filled, 1), "\n")
+```
+
+## Best Practices and Summary
+
+### ✅ Math Best Practices
+
+```{r best_practices}
+cat("=== R Math Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Precision", "Performance", "Safety", "Readability", "Debugging"),
+  Practice = c(
+    "Use appropriate precision for calculations",
+    "Vectorize operations when possible",
+    "Handle missing values explicitly",
+    "Use meaningful variable names for math",
+    "Check for special values (Inf, NaN, NA)"
+  ),
+  Example = c(
+    "round(result, 2) for currency",
+    "x^2 instead of x*x for vectors", 
+    "mean(x, na.rm=TRUE)",
+    "compound_interest not ci",
+    "is.finite(), is.na(), is.infinite()"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Math Mistakes to Avoid ===\n")
+mistakes <- c(
+  "Integer division confusion (17/5 vs 17%/%5)",
+  "Forgetting to handle missing values",
+  "Using degrees instead of radians for trig functions", 
+  "Not checking for division by zero",
+  "Precision errors in floating point comparisons"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Demonstrate precision issues
+cat("\n=== Floating Point Precision Example ===\n")
+result1 <- 0.1 + 0.2
+result2 <- 0.3
+
+cat("0.1 + 0.2 =", result1, "\n")
+cat("0.3 =", result2, "\n")
+cat("Are they equal?", result1 == result2, "\n")
+cat("Correct comparison:", abs(result1 - result2) < 1e-10, "\n")
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "R supports all standard mathematical operations",
+  "Vector operations are performed element-wise",
+  "Use built-in functions for efficiency and accuracy",
+  "Handle missing values explicitly in calculations",
+  "Be aware of floating-point precision limitations",
+  "Mathematical functions work on vectors automatically",
+  "Set random seeds for reproducible results",
+  "Use appropriate functions for your data type"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Mathematical constants in R
+cat("\n=== Important Mathematical Constants ===\n")
+cat("π (pi):", pi, "\n")
+cat("e (exp(1)):", exp(1), "\n")
+cat("Machine epsilon (.Machine$double.eps):", .Machine$double.eps, "\n")
+cat("Largest finite number (.Machine$double.xmax):", .Machine$double.xmax, "\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Numbers](./R_Numbers.Rmd) - Working with numeric data
+- **Next**: [R Strings](./R_Strings.Rmd) - String manipulation and operations  
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice these mathematical concepts with your own data to master R's mathematical capabilities!* 🚀

@@ -1,0 +1,695 @@
+---
+title: "R Scatterplot - Visualizing Relationships Between Variables"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width=8, fig.height=6)
+```
+
+# 📊 R Scatterplot - Revealing Data Relationships
+
+## Introduction
+
+Scatterplots are one of the most powerful and widely used data visualizations. They excel at showing relationships between two continuous variables, helping us identify patterns, trends, correlations, and outliers. In R, we can create scatterplots using base R graphics or advanced packages like ggplot2. This tutorial covers everything from basic scatterplots to advanced customizations.
+
+## Basic Scatterplots
+
+### 🎯 Simple Scatterplot with plot()
+
+```{r basic_scatterplot}
+# Load sample data
+sample_data <- read.csv("../sample_data.csv")
+
+cat("=== Basic Scatterplot ===\n")
+cat("Dataset overview:\n")
+cat("Number of students:", nrow(sample_data), "\n")
+cat("Age range:", min(sample_data$age), "to", max(sample_data$age), "\n")
+cat("Score range:", min(sample_data$score), "to", max(sample_data$score), "\n")
+
+# Basic scatterplot
+plot(sample_data$age, sample_data$score,
+     main = "Student Age vs Test Score",
+     xlab = "Age (years)", 
+     ylab = "Test Score (%)",
+     pch = 19,           # Filled circles
+     col = "blue")
+
+# Add some basic statistics
+correlation <- cor(sample_data$age, sample_data$score)
+cat("\nCorrelation between age and score:", round(correlation, 3), "\n")
+
+# Add correlation text to plot
+text(max(sample_data$age) - 2, min(sample_data$score) + 5, 
+     paste("r =", round(correlation, 3)), 
+     cex = 1.2, col = "red")
+```
+
+### 🎨 Customizing Point Appearance
+
+```{r custom_points}
+# Create multiple scatterplots with different point styles
+par(mfrow = c(2, 2))
+
+# Different point shapes (pch)
+plot(sample_data$age, sample_data$score,
+     main = "Different Point Shapes",
+     xlab = "Age", ylab = "Score",
+     pch = 1, col = "blue", cex = 1.2)
+
+plot(sample_data$age, sample_data$score,
+     main = "Filled Circles",
+     xlab = "Age", ylab = "Score", 
+     pch = 19, col = "red", cex = 1.2)
+
+# Different colors and sizes
+plot(sample_data$age, sample_data$score,
+     main = "Colored by Performance",
+     xlab = "Age", ylab = "Score",
+     pch = 19, cex = 1.5,
+     col = ifelse(sample_data$score >= 85, "darkgreen", "orange"))
+
+# Add legend
+legend("topright", 
+       legend = c("High (≥85)", "Average (<85)"), 
+       col = c("darkgreen", "orange"), 
+       pch = 19, cex = 0.8)
+
+# Different sizes based on values
+plot(sample_data$age, sample_data$score,
+     main = "Size Proportional to Score",
+     xlab = "Age", ylab = "Score",
+     pch = 19, col = "purple",
+     cex = sample_data$score / 50)  # Scale size
+
+par(mfrow = c(1, 1))
+```
+
+### 📈 Adding Trend Lines
+
+```{r trend_lines}
+# Create scatterplot with various trend lines
+plot(sample_data$age, sample_data$score,
+     main = "Age vs Score with Trend Lines",
+     xlab = "Age (years)", 
+     ylab = "Test Score (%)",
+     pch = 19, col = "darkblue", cex = 1.2)
+
+# Linear trend line
+linear_model <- lm(score ~ age, data = sample_data)
+abline(linear_model, col = "red", lwd = 2)
+
+# Add smoothed trend line (loess)
+age_seq <- seq(min(sample_data$age), max(sample_data$age), length.out = 100)
+loess_model <- loess(score ~ age, data = sample_data)
+loess_pred <- predict(loess_model, newdata = data.frame(age = age_seq))
+lines(age_seq, loess_pred, col = "green", lwd = 2)
+
+# Add legend
+legend("bottomright",
+       legend = c("Data points", "Linear trend", "Smooth trend"),
+       col = c("darkblue", "red", "green"),
+       pch = c(19, NA, NA),
+       lty = c(NA, 1, 1),
+       lwd = c(NA, 2, 2),
+       cex = 0.8)
+
+# Display trend line equation and R-squared
+equation <- paste("y =", round(coef(linear_model)[2], 2), "x +", 
+                 round(coef(linear_model)[1], 2))
+r_squared <- round(summary(linear_model)$r.squared, 3)
+
+text(min(sample_data$age) + 1, max(sample_data$score) - 2,
+     paste(equation, "\nR² =", r_squared),
+     pos = 4, cex = 1, col = "red")
+```
+
+## Advanced Scatterplots with ggplot2
+
+### 🚀 ggplot2 Basic Scatterplots
+
+```{r ggplot2_basic, message=FALSE, warning=FALSE}
+# Load ggplot2
+if(!require(ggplot2)) {
+  cat("Installing ggplot2...\n")
+  install.packages("ggplot2", quiet = TRUE)
+  library(ggplot2)
+}
+
+cat("=== ggplot2 Scatterplots ===\n")
+
+# Basic ggplot2 scatterplot
+p1 <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(size = 3, color = "steelblue", alpha = 0.7) +
+  labs(title = "Age vs Test Score",
+       subtitle = "Basic ggplot2 scatterplot", 
+       x = "Age (years)",
+       y = "Test Score (%)") +
+  theme_minimal()
+
+print(p1)
+
+# Add performance categories
+sample_data$performance <- cut(sample_data$score, 
+                              breaks = c(0, 70, 85, 100),
+                              labels = c("Needs Improvement", "Good", "Excellent"))
+
+# Colored by categories
+p2 <- ggplot(sample_data, aes(x = age, y = score, color = performance)) +
+  geom_point(size = 4, alpha = 0.8) +
+  scale_color_manual(values = c("red", "orange", "darkgreen")) +
+  labs(title = "Student Performance by Age",
+       subtitle = "Color-coded by performance level",
+       x = "Age (years)", 
+       y = "Test Score (%)",
+       color = "Performance") +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+
+print(p2)
+```
+
+### 🎨 Advanced ggplot2 Customizations
+
+```{r ggplot2_advanced, message=FALSE, warning=FALSE}
+# Create age groups for more detailed analysis
+sample_data$age_group <- cut(sample_data$age,
+                            breaks = c(20, 25, 30, 35, 40),
+                            labels = c("21-25", "26-30", "31-35", "36-40"))
+
+# Multi-dimensional scatterplot
+p3 <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance, size = age), alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "black", linetype = "dashed") +
+  scale_color_manual(values = c("red", "orange", "darkgreen")) +
+  scale_size_continuous(range = c(2, 8), guide = "none") +
+  labs(title = "Comprehensive Age-Score Analysis",
+       subtitle = "Size represents age, color shows performance, with trend line",
+       x = "Age (years)",
+       y = "Test Score (%)", 
+       color = "Performance Level") +
+  theme_classic() +
+  theme(plot.title = element_text(size = 14, face = "bold"),
+        plot.subtitle = element_text(size = 12, color = "gray60"))
+
+print(p3)
+
+# Faceted scatterplot by age groups
+p4 <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance), size = 3, alpha = 0.8) +
+  geom_smooth(method = "lm", se = FALSE, color = "blue", size = 0.8) +
+  facet_wrap(~age_group, scales = "free_x") +
+  scale_color_manual(values = c("red", "orange", "darkgreen")) +
+  labs(title = "Age-Score Relationship by Age Groups",
+       x = "Age (years)",
+       y = "Test Score (%)",
+       color = "Performance") +
+  theme_bw() +
+  theme(strip.background = element_rect(fill = "lightblue"))
+
+print(p4)
+```
+
+### 📊 Interactive and Animated Elements
+
+```{r interactive_elements, message=FALSE, warning=FALSE}
+# Add statistical information to the plot
+# Calculate correlation by groups
+correlation_by_group <- aggregate(cbind(age, score) ~ age_group, 
+                                 data = sample_data, 
+                                 FUN = function(x) cor(sample_data$age[sample_data$age_group == unique(sample_data$age_group)[1]], 
+                                                      sample_data$score[sample_data$age_group == unique(sample_data$age_group)[1]]))
+
+# Advanced scatterplot with annotations
+p5 <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance), size = 4, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "black", alpha = 0.3) +
+  geom_smooth(method = "loess", se = FALSE, color = "red", linetype = "dashed") +
+  scale_color_manual(values = c("#E74C3C", "#F39C12", "#27AE60")) +
+  labs(title = "Advanced Scatterplot Analysis",
+       subtitle = paste("Linear and LOESS trends | Overall correlation: r =", 
+                        round(cor(sample_data$age, sample_data$score), 3)),
+       x = "Age (years)",
+       y = "Test Score (%)",
+       color = "Performance Level",
+       caption = "Data: Student test scores by age") +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+    plot.subtitle = element_text(size = 12, hjust = 0.5, color = "gray60"),
+    legend.position = "bottom",
+    panel.grid.minor = element_blank()
+  ) +
+  guides(color = guide_legend(override.aes = list(size = 5)))
+
+print(p5)
+
+# Summary statistics by performance level
+cat("\n=== Performance Level Statistics ===\n")
+performance_stats <- aggregate(cbind(age, score) ~ performance, 
+                              data = sample_data, 
+                              FUN = function(x) c(mean = mean(x), sd = sd(x), n = length(x)))
+
+for(level in unique(sample_data$performance)) {
+  level_data <- sample_data[sample_data$performance == level, ]
+  cat(sprintf("%s:\n", level))
+  cat(sprintf("  Count: %d students\n", nrow(level_data)))
+  cat(sprintf("  Age: %.1f ± %.1f years\n", mean(level_data$age), sd(level_data$age)))
+  cat(sprintf("  Score: %.1f ± %.1f%%\n", mean(level_data$score), sd(level_data$score)))
+  cat("\n")
+}
+```
+
+## Specialized Scatterplot Types
+
+### 🎯 Bubble Charts and Multiple Variables
+
+```{r bubble_charts}
+# Create additional variable for demonstration
+set.seed(123)
+sample_data$study_hours <- round(rnorm(nrow(sample_data), mean = 6, sd = 2))
+sample_data$study_hours[sample_data$study_hours < 1] <- 1
+sample_data$study_hours[sample_data$study_hours > 12] <- 12
+
+# Bubble chart: age vs score, bubble size = study hours
+bubble_plot <- ggplot(sample_data, aes(x = age, y = score, size = study_hours, color = performance)) +
+  geom_point(alpha = 0.7) +
+  scale_size_continuous(range = c(3, 12), 
+                       name = "Study Hours",
+                       breaks = c(2, 4, 6, 8, 10)) +
+  scale_color_manual(values = c("#E74C3C", "#F39C12", "#27AE60")) +
+  labs(title = "Bubble Chart: Age, Score, and Study Hours",
+       subtitle = "Bubble size represents weekly study hours",
+       x = "Age (years)",
+       y = "Test Score (%)",
+       color = "Performance") +
+  theme_minimal() +
+  guides(color = guide_legend(override.aes = list(size = 5)),
+         size = guide_legend(override.aes = list(alpha = 1)))
+
+print(bubble_plot)
+
+# Correlation matrix visualization
+cat("\n=== Correlation Analysis ===\n")
+numeric_data <- sample_data[, c("age", "score", "study_hours")]
+correlation_matrix <- cor(numeric_data)
+print(round(correlation_matrix, 3))
+
+# Create correlation heatmap-style scatterplot matrix
+if(!require(corrplot)) {
+  cat("Installing corrplot...\n")
+  install.packages("corrplot", quiet = TRUE)
+  library(corrplot)
+}
+
+# Scatterplot matrix
+pairs(numeric_data,
+      main = "Scatterplot Matrix",
+      pch = 19,
+      col = rainbow(nrow(sample_data), alpha = 0.6),
+      cex = 1.2)
+```
+
+### 📈 Marginal Distribution Plots
+
+```{r marginal_plots, message=FALSE, warning=FALSE}
+if(!require(ggExtra)) {
+  cat("Installing ggExtra...\n")
+  install.packages("ggExtra", quiet = TRUE)
+  library(ggExtra)
+}
+
+# Scatterplot with marginal histograms
+base_plot <- ggplot(sample_data, aes(x = age, y = score, color = performance)) +
+  geom_point(size = 3, alpha = 0.7) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  scale_color_manual(values = c("#E74C3C", "#F39C12", "#27AE60")) +
+  labs(title = "Scatterplot with Marginal Distributions",
+       x = "Age (years)",
+       y = "Test Score (%)") +
+  theme_minimal()
+
+# Add marginal histograms
+marginal_plot <- ggMarginal(base_plot, type = "histogram", 
+                           fill = "lightblue", alpha = 0.7,
+                           bins = 10)
+
+print(marginal_plot)
+
+# Alternative: marginal density plots
+density_plot <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance), size = 3, alpha = 0.8) +
+  geom_smooth(method = "lm", se = TRUE, alpha = 0.3) +
+  scale_color_manual(values = c("#E74C3C", "#F39C12", "#27AE60")) +
+  labs(title = "Scatterplot with Marginal Density Plots",
+       x = "Age (years)", 
+       y = "Test Score (%)") +
+  theme_classic()
+
+marginal_density <- ggMarginal(density_plot, type = "density",
+                              fill = "lightgreen", alpha = 0.5)
+
+print(marginal_density)
+```
+
+### 🎨 Advanced Styling and Themes
+
+```{r advanced_styling, message=FALSE, warning=FALSE}
+# Create a publication-ready scatterplot
+publication_plot <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance, size = study_hours), alpha = 0.8) +
+  geom_smooth(method = "lm", se = TRUE, color = "black", 
+              fill = "gray", alpha = 0.3, size = 1.2) +
+  scale_color_manual(
+    values = c("Needs Improvement" = "#E74C3C", 
+               "Good" = "#F39C12", 
+               "Excellent" = "#27AE60"),
+    name = "Performance Level"
+  ) +
+  scale_size_continuous(
+    range = c(2, 8), 
+    name = "Study Hours\n(per week)",
+    breaks = c(2, 4, 6, 8, 10)
+  ) +
+  labs(
+    title = "Student Performance Analysis",
+    subtitle = "Relationship between age, test scores, and study habits",
+    x = "Age (years)",
+    y = "Test Score (%)",
+    caption = "Note: Point size represents weekly study hours"
+  ) +
+  theme_classic() +
+  theme(
+    plot.title = element_text(size = 16, face = "bold", hjust = 0.5),
+    plot.subtitle = element_text(size = 12, hjust = 0.5, color = "gray60"),
+    axis.title = element_text(size = 12, face = "bold"),
+    axis.text = element_text(size = 10),
+    legend.position = "right",
+    legend.box = "vertical",
+    legend.background = element_rect(fill = "white", color = "gray80"),
+    panel.background = element_rect(fill = "white"),
+    panel.grid.major = element_line(color = "gray90", size = 0.5),
+    panel.grid.minor = element_blank(),
+    plot.background = element_rect(fill = "white")
+  ) +
+  guides(
+    color = guide_legend(override.aes = list(size = 4, alpha = 1)),
+    size = guide_legend(override.aes = list(alpha = 1))
+  )
+
+print(publication_plot)
+
+# Add statistical annotations
+cor_test <- cor.test(sample_data$age, sample_data$score)
+lm_model <- lm(score ~ age, data = sample_data)
+lm_summary <- summary(lm_model)
+
+cat("\n=== Statistical Summary ===\n")
+cat("Correlation coefficient: r =", round(cor_test$estimate, 3), "\n")
+cat("P-value:", format(cor_test$p.value, scientific = TRUE, digits = 3), "\n")
+cat("Linear model: Score =", round(coef(lm_model)[1], 2), "+", 
+    round(coef(lm_model)[2], 2), "× Age\n")
+cat("R-squared:", round(lm_summary$r.squared, 3), "\n")
+cat("Model p-value:", format(lm_summary$coefficients[2,4], scientific = TRUE, digits = 3), "\n")
+```
+
+## Scatterplot Matrices and Comparisons
+
+### 📊 Multiple Variable Comparisons
+
+```{r scatterplot_matrices}
+# Create more variables for demonstration
+sample_data$attendance <- round(runif(nrow(sample_data), min = 70, max = 100))
+sample_data$homework_score <- round(sample_data$score + rnorm(nrow(sample_data), mean = -5, sd = 8))
+sample_data$homework_score[sample_data$homework_score > 100] <- 100
+sample_data$homework_score[sample_data$homework_score < 0] <- 0
+
+# Select numeric variables for matrix
+numeric_vars <- sample_data[, c("age", "score", "study_hours", "attendance", "homework_score")]
+
+cat("=== Multiple Variable Analysis ===\n")
+cat("Variables included:\n")
+for(var in names(numeric_vars)) {
+  cat(sprintf("- %s: %.1f ± %.1f\n", var, mean(numeric_vars[[var]]), sd(numeric_vars[[var]])))
+}
+
+# Enhanced pairs plot with custom panel functions
+panel.smooth_custom <- function(x, y, ...) {
+  points(x, y, pch = 19, col = rainbow(length(x), alpha = 0.6))
+  abline(lm(y ~ x), col = "red", lwd = 2)
+  lines(lowess(x, y), col = "blue", lwd = 2)
+}
+
+panel.cor <- function(x, y, digits = 2, prefix = "", cex.cor = 2, ...) {
+  usr <- par("usr"); on.exit(par(usr))
+  par(usr = c(0, 1, 0, 1))
+  r <- abs(cor(x, y, use = "complete.obs"))
+  txt <- format(c(r, 0.123456789), digits = digits)[1]
+  txt <- paste0(prefix, txt)
+  text(0.5, 0.5, txt, cex = cex.cor * (0.8 + r * 0.4))
+}
+
+# Create comprehensive pairs plot
+pairs(numeric_vars,
+      main = "Scatterplot Matrix: Student Performance Variables",
+      lower.panel = panel.smooth_custom,
+      upper.panel = panel.cor,
+      pch = 19,
+      cex.main = 1.2)
+
+# Correlation heatmap
+correlation_matrix <- cor(numeric_vars)
+cat("\n=== Correlation Matrix ===\n")
+print(round(correlation_matrix, 3))
+
+# Visual correlation matrix
+corrplot(correlation_matrix, 
+         method = "color",
+         type = "upper", 
+         order = "hclust",
+         addCoef.col = "black",
+         tl.col = "black",
+         tl.srt = 45,
+         title = "Correlation Matrix Heatmap",
+         mar = c(0, 0, 2, 0))
+```
+
+### 🎯 Specialized Comparison Plots
+
+```{r specialized_comparisons, fig.width=12, fig.height=8}
+# Create comparison plots for different relationships
+p_list <- list()
+
+# 1. Age vs Score
+p_list[[1]] <- ggplot(sample_data, aes(x = age, y = score)) +
+  geom_point(aes(color = performance), size = 2, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Age vs Test Score", x = "Age", y = "Score") +
+  theme_minimal() + theme(legend.position = "none")
+
+# 2. Study Hours vs Score
+p_list[[2]] <- ggplot(sample_data, aes(x = study_hours, y = score)) +
+  geom_point(aes(color = performance), size = 2, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Study Hours vs Test Score", x = "Study Hours", y = "Score") +
+  theme_minimal() + theme(legend.position = "none")
+
+# 3. Attendance vs Score  
+p_list[[3]] <- ggplot(sample_data, aes(x = attendance, y = score)) +
+  geom_point(aes(color = performance), size = 2, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Attendance vs Test Score", x = "Attendance %", y = "Score") +
+  theme_minimal() + theme(legend.position = "none")
+
+# 4. Homework vs Test Score
+p_list[[4]] <- ggplot(sample_data, aes(x = homework_score, y = score)) +
+  geom_point(aes(color = performance), size = 2, alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE) +
+  labs(title = "Homework vs Test Score", x = "Homework Score", y = "Test Score") +
+  theme_minimal() + 
+  scale_color_manual(values = c("#E74C3C", "#F39C12", "#27AE60")) +
+  theme(legend.position = "bottom", legend.title = element_blank())
+
+# Arrange plots in grid
+if(!require(gridExtra)) {
+  cat("Installing gridExtra...\n")
+  install.packages("gridExtra", quiet = TRUE)
+  library(gridExtra)
+}
+
+grid.arrange(grobs = p_list, ncol = 2, nrow = 2,
+             top = "Comparative Analysis: Factors Affecting Test Scores")
+
+# Calculate and display all correlations
+correlations <- c(
+  "Age-Score" = cor(sample_data$age, sample_data$score),
+  "StudyHours-Score" = cor(sample_data$study_hours, sample_data$score), 
+  "Attendance-Score" = cor(sample_data$attendance, sample_data$score),
+  "Homework-Score" = cor(sample_data$homework_score, sample_data$score)
+)
+
+cat("\n=== Factor Correlations with Test Score ===\n")
+for(i in 1:length(correlations)) {
+  cat(sprintf("%-20s: r = %6.3f\n", names(correlations)[i], correlations[i]))
+}
+
+# Identify strongest predictors
+strongest_predictor <- names(correlations)[which.max(abs(correlations))]
+cat(sprintf("\nStrongest predictor: %s (r = %.3f)\n", 
+            strongest_predictor, correlations[strongest_predictor]))
+```
+
+## Best Practices and Summary
+
+### ✅ Scatterplot Best Practices
+
+```{r best_practices}
+cat("=== Scatterplot Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Design", "Design", "Analysis", "Analysis", "Presentation", "Presentation"),
+  Practice = c(
+    "Choose appropriate point size and transparency",
+    "Use color meaningfully to encode information",
+    "Always check for outliers and patterns", 
+    "Add trend lines when relationships exist",
+    "Include correlation coefficients when relevant",
+    "Label axes clearly with units"
+  ),
+  Benefit = c(
+    "Prevents overplotting and improves readability",
+    "Adds extra dimension of information",
+    "Identifies data quality issues and insights",
+    "Helps viewers see relationships clearly", 
+    "Quantifies relationship strength",
+    "Makes plot self-explanatory"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+# Demonstrate common mistakes to avoid
+cat("\n=== Common Mistakes to Avoid ===\n")
+mistakes <- c(
+  "Overplotting with too many dense points",
+  "Using color without clear meaning or legend",
+  "Ignoring outliers in trend analysis", 
+  "Inappropriate scale ranges that hide patterns",
+  "Missing axis labels or units",
+  "Adding trend lines to non-linear relationships"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Show examples of good vs bad practices
+par(mfrow = c(1, 2))
+
+# Bad example: overplotted, unclear
+set.seed(42)
+messy_data <- data.frame(
+  x = rnorm(1000, 50, 15),
+  y = rnorm(1000, 50, 15)
+)
+
+plot(messy_data$x, messy_data$y,
+     main = "❌ Poor Scatterplot",
+     pch = 19, cex = 1,
+     col = "black")
+
+# Good example: clear, informative
+plot(sample_data$age, sample_data$score,
+     main = "✅ Good Scatterplot",
+     xlab = "Age (years)",
+     ylab = "Test Score (%)",
+     pch = 19, 
+     col = alpha(c("red", "orange", "green")[as.numeric(sample_data$performance)], 0.7),
+     cex = 1.2)
+abline(lm(score ~ age, data = sample_data), col = "blue", lwd = 2)
+legend("topright", 
+       legend = levels(sample_data$performance),
+       col = c("red", "orange", "green"),
+       pch = 19, cex = 0.8)
+
+par(mfrow = c(1, 1))
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Scatterplots reveal relationships between continuous variables",
+  "Use transparency (alpha) to handle overplotting",
+  "Color and size can encode additional variables",
+  "Add trend lines to highlight relationships", 
+  "Check correlations to quantify relationships",
+  "Consider marginal distributions for complete picture",
+  "Use faceting to compare across groups",
+  "ggplot2 offers more flexibility than base R plots"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+cat("\n=== Scatterplot Functions Quick Reference ===\n")
+functions <- data.frame(
+  Function = c("plot(x, y)", "ggplot() + geom_point()", "geom_smooth()", "cor(x, y)", "pairs(data)", "abline(lm_model)"),
+  Purpose = c("Basic scatterplot", "ggplot2 scatterplot", "Add trend lines", "Calculate correlation", "Scatterplot matrix", "Add linear trend line"),
+  Package = c("base R", "ggplot2", "ggplot2", "base R", "base R", "base R"),
+  stringsAsFactors = FALSE
+)
+
+print(functions)
+
+# Final summary statistics
+cat("\n=== Final Dataset Summary ===\n")
+cat("Dataset dimensions:", nrow(sample_data), "rows ×", ncol(sample_data), "columns\n")
+cat("Key relationships identified:\n")
+
+key_relationships <- data.frame(
+  Variables = c("Age-Score", "Study Hours-Score", "Homework-Test Score", "Attendance-Score"),
+  Correlation = round(c(
+    cor(sample_data$age, sample_data$score),
+    cor(sample_data$study_hours, sample_data$score),
+    cor(sample_data$homework_score, sample_data$score),
+    cor(sample_data$attendance, sample_data$score)
+  ), 3),
+  Interpretation = c(
+    ifelse(cor(sample_data$age, sample_data$score) > 0, "Positive", "Negative"),
+    ifelse(cor(sample_data$study_hours, sample_data$score) > 0, "Positive", "Negative"), 
+    ifelse(cor(sample_data$homework_score, sample_data$score) > 0, "Positive", "Negative"),
+    ifelse(cor(sample_data$attendance, sample_data$score) > 0, "Positive", "Negative")
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(key_relationships)
+```
+
+## Summary
+
+Congratulations! You've mastered creating scatterplots in R. You now understand:
+
+- ✅ **Basic Scatterplots**: Using plot() and customizing points
+- ✅ **Advanced ggplot2**: Creating sophisticated visualizations  
+- ✅ **Trend Analysis**: Adding linear and smooth trend lines
+- ✅ **Multi-dimensional Plots**: Using color, size, and faceting
+- ✅ **Statistical Integration**: Correlations and model fitting
+- ✅ **Specialized Types**: Bubble charts, marginal plots, matrices
+- ✅ **Best Practices**: Design principles and common pitfalls
+
+## Next Steps
+
+Ready to explore more visualization techniques?
+
+👉 **Continue to**: [R Pie Charts](R_Pie_Charts.Rmd) to learn how to create and customize pie charts for categorical data visualization.
+
+---
+
+*"Scatterplots: Where every point tells a story, and together they reveal the bigger picture!"* 📊✨

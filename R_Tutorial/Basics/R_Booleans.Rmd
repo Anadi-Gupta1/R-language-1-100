@@ -1,0 +1,622 @@
+---
+title: "R Booleans - Logical Values and Operations"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# ✅ R Booleans - Mastering Logical Data
+
+## Introduction
+
+Boolean values (TRUE/FALSE) are fundamental in programming and data analysis. They represent logical states, enable decision-making in code, and are essential for filtering data, conditional statements, and logical operations. R provides comprehensive support for boolean operations, making them powerful tools for data manipulation and analysis.
+
+## Understanding Boolean Values
+
+### 🔴 Basic Boolean Values
+
+```{r boolean_basics}
+cat("=== Basic Boolean Values ===\n")
+
+# Creating boolean values
+is_raining <- TRUE
+is_sunny <- FALSE
+has_umbrella <- TRUE
+
+cat("Is it raining?", is_raining, "\n")
+cat("Is it sunny?", is_sunny, "\n")
+cat("Do I have an umbrella?", has_umbrella, "\n")
+
+# Check data type
+cat("\nData type of TRUE:", class(TRUE), "\n")
+cat("Data type of FALSE:", class(FALSE), "\n")
+
+# Boolean vectors
+weather_conditions <- c(TRUE, FALSE, TRUE, FALSE, TRUE)
+day_names <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
+
+cat("\nWeather conditions (TRUE = rain):", weather_conditions, "\n")
+cat("Days:", day_names, "\n")
+
+# Count TRUE/FALSE values
+rainy_days <- sum(weather_conditions)
+sunny_days <- sum(!weather_conditions)
+
+cat("Rainy days this week:", rainy_days, "\n")
+cat("Sunny days this week:", sunny_days, "\n")
+```
+
+### 🔢 Numeric Representation
+
+```{r boolean_numeric}
+cat("=== Boolean as Numbers ===\n")
+
+# Boolean to numeric conversion
+bool_values <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+numeric_values <- as.numeric(bool_values)
+
+cat("Boolean values:", bool_values, "\n")
+cat("As numbers:", numeric_values, "\n")
+
+# Numeric to boolean
+numbers <- c(0, 1, -5, 10, 0.5)
+as_boolean <- as.logical(numbers)
+
+cat("\nNumbers:", numbers, "\n")
+cat("As boolean:", as_boolean, "\n")
+cat("Note: 0 = FALSE, anything else = TRUE\n")
+
+# Practical example: counting
+survey_responses <- c(TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, TRUE)
+agreement_percentage <- mean(survey_responses) * 100
+
+cat("\nSurvey responses:", survey_responses, "\n")
+cat("Percentage who agreed:", agreement_percentage, "%\n")
+
+# Sum boolean values for counting
+students_present <- c(TRUE, TRUE, FALSE, TRUE, TRUE, FALSE, TRUE, FALSE)
+attendance_count <- sum(students_present)
+total_students <- length(students_present)
+attendance_rate <- mean(students_present)
+
+cat("\nAttendance tracking:\n")
+cat("Total students:", total_students, "\n")
+cat("Present:", attendance_count, "\n")
+cat("Absent:", total_students - attendance_count, "\n")
+cat("Attendance rate:", round(attendance_rate * 100, 1), "%\n")
+```
+
+## Comparison Operations
+
+### ⚖️ Comparison Operators
+
+```{r comparison_operators}
+cat("=== Comparison Operations ===\n")
+
+# Numeric comparisons
+x <- 10
+y <- 15
+z <- 10
+
+cat("x =", x, ", y =", y, ", z =", z, "\n\n")
+
+# Equal to
+cat("x == y:", x == y, "\n")
+cat("x == z:", x == z, "\n")
+
+# Not equal to
+cat("x != y:", x != y, "\n")
+cat("x != z:", x != z, "\n")
+
+# Less than and greater than
+cat("x < y:", x < y, "\n")
+cat("x > y:", x > y, "\n")
+cat("y > x:", y > x, "\n")
+
+# Less than or equal, greater than or equal
+cat("x <= z:", x <= z, "\n")
+cat("x >= z:", x >= z, "\n")
+
+# Vector comparisons
+grades <- c(85, 92, 78, 96, 88)
+passing_grade <- 80
+
+cat("\nStudent grades:", grades, "\n")
+cat("Passing grade:", passing_grade, "\n")
+cat("Passed (>= 80):", grades >= passing_grade, "\n")
+
+passed_students <- grades >= passing_grade
+passing_count <- sum(passed_students)
+cat("Number who passed:", passing_count, "out of", length(grades), "\n")
+```
+
+### 📊 String Comparisons
+
+```{r string_comparisons}
+cat("=== String Comparisons ===\n")
+
+# String equality
+name1 <- "John"
+name2 <- "john"
+name3 <- "John"
+
+cat("name1 =", name1, ", name2 =", name2, ", name3 =", name3, "\n")
+cat("name1 == name2:", name1 == name2, "(case sensitive)\n")
+cat("name1 == name3:", name1 == name3, "\n")
+
+# Case-insensitive comparison
+cat("tolower(name1) == tolower(name2):", tolower(name1) == tolower(name2), "\n")
+
+# Alphabetical comparisons
+fruit1 <- "apple"
+fruit2 <- "banana"
+cat("\nAlphabetical comparison:\n")
+cat("'", fruit1, "' < '", fruit2, "':", fruit1 < fruit2, "\n")
+cat("'", fruit2, "' < '", fruit1, "':", fruit2 < fruit1, "\n")
+
+# Vector string comparisons
+cities <- c("New York", "London", "Tokyo", "Paris")
+target_city <- "London"
+
+city_matches <- cities == target_city
+cat("\nCities:", cities, "\n")
+cat("Matches 'London':", city_matches, "\n")
+cat("Found London at position:", which(city_matches), "\n")
+```
+
+## Logical Operations
+
+### 🔗 AND, OR, NOT Operations
+
+```{r logical_operations}
+cat("=== Logical Operations ===\n")
+
+# Basic logical operations
+a <- TRUE
+b <- FALSE
+
+cat("a =", a, ", b =", b, "\n\n")
+
+# AND operation (&)
+cat("a & b (AND):", a & b, "\n")
+cat("a & a:", a & a, "\n")
+cat("b & b:", b & b, "\n")
+
+# OR operation (|)
+cat("\na | b (OR):", a | b, "\n")
+cat("a | a:", a | a, "\n")
+cat("b | b:", b | b, "\n")
+
+# NOT operation (!)
+cat("\n!a (NOT):", !a, "\n")
+cat("!b:", !b, "\n")
+
+# Practical example: Weather conditions
+temperature <- 75
+humidity <- 60
+is_raining <- FALSE
+
+is_comfortable <- (temperature >= 65 & temperature <= 80) & humidity < 70 & !is_raining
+
+cat("\nWeather check:\n")
+cat("Temperature:", temperature, "°F\n")
+cat("Humidity:", humidity, "%\n")
+cat("Is raining:", is_raining, "\n")
+cat("Is comfortable?", is_comfortable, "\n")
+```
+
+### 🎯 Vectorized Logical Operations
+
+```{r vectorized_logical}
+cat("=== Vectorized Logical Operations ===\n")
+
+# Test scores analysis
+math_scores <- c(85, 92, 78, 96, 88, 75, 90)
+english_scores <- c(88, 85, 82, 90, 85, 80, 87)
+student_names <- c("Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace")
+
+cat("Math scores:", math_scores, "\n")
+cat("English scores:", english_scores, "\n")
+
+# Students who passed both subjects (>= 80)
+passed_math <- math_scores >= 80
+passed_english <- english_scores >= 80
+passed_both <- passed_math & passed_english
+
+cat("\nPassed Math:", passed_math, "\n")
+cat("Passed English:", passed_english, "\n")
+cat("Passed Both:", passed_both, "\n")
+
+# Names of students who passed both
+successful_students <- student_names[passed_both]
+cat("Students who passed both subjects:", paste(successful_students, collapse = ", "), "\n")
+
+# Students who failed at least one subject
+failed_one <- !passed_math | !passed_english
+struggling_students <- student_names[failed_one]
+cat("Students needing help:", paste(struggling_students, collapse = ", "), "\n")
+
+# Excellent students (>= 90 in both subjects)
+excellent_math <- math_scores >= 90
+excellent_english <- english_scores >= 90
+top_performers <- excellent_math & excellent_english
+
+cat("Top performers:", paste(student_names[top_performers], collapse = ", "), "\n")
+```
+
+## Conditional Logic with Booleans
+
+### 🔀 If-Else with Booleans
+
+```{r conditional_logic}
+cat("=== Conditional Logic with Booleans ===\n")
+
+# Simple conditional logic
+age <- 25
+has_license <- TRUE
+has_car <- FALSE
+
+can_drive_legally <- age >= 16 & has_license
+can_drive_independently <- can_drive_legally & has_car
+
+cat("Age:", age, "\n")
+cat("Has license:", has_license, "\n")
+cat("Has car:", has_car, "\n")
+
+if(can_drive_legally) {
+  cat("✅ Can legally drive\n")
+} else {
+  cat("❌ Cannot legally drive\n")
+}
+
+if(can_drive_independently) {
+  cat("✅ Can drive independently\n")
+} else {
+  cat("❌ Cannot drive independently\n")
+}
+
+# Complex conditional logic
+temperature <- 85
+humidity <- 70
+wind_speed <- 5
+has_sunscreen <- TRUE
+
+is_hot <- temperature > 80
+is_humid <- humidity > 65
+is_windy <- wind_speed > 10
+is_protected <- has_sunscreen
+
+beach_conditions <- is_hot & !is_humid & !is_windy & is_protected
+
+cat("\nBeach day conditions:\n")
+cat("Temperature:", temperature, "°F (hot:", is_hot, ")\n")
+cat("Humidity:", humidity, "% (humid:", is_humid, ")\n")
+cat("Wind speed:", wind_speed, "mph (windy:", is_windy, ")\n")
+cat("Has sunscreen:", is_protected, "\n")
+
+if(beach_conditions) {
+  cat("🏖️ Perfect beach day!\n")
+} else {
+  cat("🏠 Maybe stay indoors today\n")
+}
+```
+
+## Boolean Functions and Utilities
+
+### 🛠️ Useful Boolean Functions
+
+```{r boolean_functions}
+cat("=== Boolean Functions ===\n")
+
+# Test data
+test_values <- c(TRUE, FALSE, TRUE, FALSE, TRUE)
+mixed_data <- c(TRUE, FALSE, NA, TRUE, FALSE)
+
+cat("Test values:", test_values, "\n")
+cat("Mixed data (with NA):", mixed_data, "\n\n")
+
+# any() - returns TRUE if any value is TRUE
+cat("any(test_values):", any(test_values), "\n")
+cat("any(FALSE, FALSE, FALSE):", any(FALSE, FALSE, FALSE), "\n")
+
+# all() - returns TRUE if all values are TRUE
+cat("all(test_values):", all(test_values), "\n")
+cat("all(TRUE, TRUE, TRUE):", all(TRUE, TRUE, TRUE), "\n")
+
+# Handling NA values
+cat("\nHandling NA values:\n")
+cat("any(mixed_data):", any(mixed_data), "\n")
+cat("any(mixed_data, na.rm=TRUE):", any(mixed_data, na.rm=TRUE), "\n")
+cat("all(mixed_data):", all(mixed_data), "\n")
+cat("all(mixed_data, na.rm=TRUE):", all(mixed_data, na.rm=TRUE), "\n")
+
+# which() - returns positions of TRUE values
+true_positions <- which(test_values)
+cat("\nPositions of TRUE values:", true_positions, "\n")
+
+false_positions <- which(!test_values)
+cat("Positions of FALSE values:", false_positions, "\n")
+```
+
+### 🔍 Filtering with Booleans
+
+```{r boolean_filtering}
+cat("=== Filtering with Booleans ===\n")
+
+# Student data
+students <- data.frame(
+  name = c("Alice", "Bob", "Charlie", "Diana", "Eve", "Frank"),
+  age = c(20, 22, 19, 21, 23, 20),
+  gpa = c(3.8, 3.2, 3.9, 3.5, 3.1, 3.7),
+  major = c("Math", "CS", "Math", "Biology", "CS", "Physics"),
+  stringsAsFactors = FALSE
+)
+
+print(students)
+
+# Filter high-performing students (GPA >= 3.5)
+high_performers <- students$gpa >= 3.5
+cat("\nHigh performers (GPA >= 3.5):\n")
+print(students[high_performers, ])
+
+# Filter by multiple conditions
+math_or_cs <- students$major %in% c("Math", "CS")
+young_stem <- students$age <= 21 & math_or_cs
+
+cat("\nYoung STEM students (age <= 21, Math or CS major):\n")
+print(students[young_stem, ])
+
+# Complex filtering
+excellent_students <- students$gpa >= 3.7 & students$age >= 20
+cat("\nExcellent older students:\n")
+print(students[excellent_students, c("name", "gpa", "age")])
+```
+
+## Practical Applications
+
+### 📊 Data Quality Checks
+
+```{r data_quality}
+cat("=== Data Quality Checks ===\n")
+
+# Simulate messy dataset
+messy_data <- data.frame(
+  id = c(1, 2, 3, 4, 5, 6),
+  name = c("John", "", "Alice", "Bob", NA, "Eve"),
+  age = c(25, -5, 30, 150, 35, 28),
+  email = c("john@email.com", "invalid", "alice@test.com", "", "eve@work.org", NA),
+  stringsAsFactors = FALSE
+)
+
+cat("Original messy data:\n")
+print(messy_data)
+
+# Data quality checks using booleans
+has_name <- !is.na(messy_data$name) & messy_data$name != ""
+valid_age <- !is.na(messy_data$age) & messy_data$age >= 0 & messy_data$age <= 120
+has_email <- !is.na(messy_data$email) & messy_data$email != ""
+valid_email <- grepl("@", messy_data$email, na.rm = TRUE)
+
+# Create quality summary
+quality_check <- data.frame(
+  id = messy_data$id,
+  has_name = has_name,
+  valid_age = valid_age, 
+  has_email = has_email,
+  valid_email = valid_email
+)
+
+print(quality_check)
+
+# Overall data quality
+complete_record <- has_name & valid_age & has_email & valid_email
+cat("\nComplete valid records:\n")
+print(messy_data[complete_record, ])
+
+# Quality statistics
+cat("\nData Quality Summary:\n")
+cat("Records with name:", sum(has_name), "/", nrow(messy_data), "\n")
+cat("Records with valid age:", sum(valid_age), "/", nrow(messy_data), "\n")
+cat("Records with email:", sum(has_email), "/", nrow(messy_data), "\n")
+cat("Records with valid email:", sum(valid_email, na.rm=TRUE), "/", nrow(messy_data), "\n")
+cat("Complete valid records:", sum(complete_record), "/", nrow(messy_data), "\n")
+```
+
+### 🎯 Business Logic Example
+
+```{r business_logic}
+cat("=== Business Logic Example ===\n")
+
+# E-commerce order processing
+orders <- data.frame(
+  order_id = 1001:1010,
+  customer_type = c("premium", "regular", "premium", "regular", "vip", "regular", "premium", "vip", "regular", "premium"),
+  order_amount = c(150, 75, 200, 50, 500, 30, 180, 300, 90, 250),
+  has_coupon = c(TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE),
+  is_rush = c(FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE, FALSE, FALSE, TRUE),
+  stringsAsFactors = FALSE
+)
+
+print(orders)
+
+# Business rules using booleans
+is_premium <- orders$customer_type %in% c("premium", "vip")
+large_order <- orders$order_amount >= 100
+eligible_discount <- is_premium | orders$has_coupon
+free_shipping <- large_order | is_premium
+
+# Shipping cost calculation
+rush_fee <- orders$is_rush & !free_shipping
+shipping_cost <- ifelse(free_shipping, 0, 
+                       ifelse(rush_fee, 15, 10))
+
+# Processing priority
+high_priority <- orders$customer_type == "vip" | (large_order & orders$is_rush)
+
+# Results summary
+order_summary <- data.frame(
+  order_id = orders$order_id,
+  customer_type = orders$customer_type,
+  amount = orders$order_amount,
+  free_shipping = free_shipping,
+  shipping_cost = shipping_cost,
+  high_priority = high_priority
+)
+
+print(order_summary)
+
+cat("\nBusiness Metrics:\n")
+cat("Orders with free shipping:", sum(free_shipping), "/", nrow(orders), "\n")
+cat("High priority orders:", sum(high_priority), "/", nrow(orders), "\n")
+cat("Average shipping cost: $", round(mean(shipping_cost), 2), "\n")
+```
+
+## Advanced Boolean Operations
+
+### 🔧 Complex Boolean Logic
+
+```{r complex_boolean}
+cat("=== Complex Boolean Logic ===\n")
+
+# Employee evaluation system
+employees <- data.frame(
+  name = c("Alice", "Bob", "Charlie", "Diana", "Eve"),
+  years_experience = c(5, 2, 8, 3, 6),
+  performance_rating = c(4.5, 3.2, 4.8, 3.8, 4.1),
+  has_degree = c(TRUE, FALSE, TRUE, TRUE, FALSE),
+  department = c("Engineering", "Sales", "Engineering", "Marketing", "Sales"),
+  stringsAsFactors = FALSE
+)
+
+print(employees)
+
+# Complex promotion criteria
+experienced <- employees$years_experience >= 4
+high_performer <- employees$performance_rating >= 4.0
+qualified <- employees$has_degree
+senior_dept <- employees$department %in% c("Engineering", "Marketing")
+
+# Different promotion tracks
+technical_promotion <- experienced & high_performer & qualified & (employees$department == "Engineering")
+management_promotion <- experienced & high_performer & senior_dept
+fast_track <- high_performer & qualified & (employees$years_experience >= 3)
+
+# Promotion decisions
+promotion_eligible <- technical_promotion | management_promotion | fast_track
+
+promotion_results <- data.frame(
+  name = employees$name,
+  technical_track = technical_promotion,
+  management_track = management_promotion,
+  fast_track = fast_track,
+  eligible = promotion_eligible
+)
+
+print(promotion_results)
+
+cat("\nPromotion Summary:\n")
+cat("Technical track:", sum(technical_promotion), "employees\n")
+cat("Management track:", sum(management_promotion), "employees\n") 
+cat("Fast track:", sum(fast_track), "employees\n")
+cat("Total eligible:", sum(promotion_eligible), "employees\n")
+```
+
+## Best Practices and Summary
+
+### ✅ Boolean Best Practices
+
+```{r boolean_best_practices}
+cat("=== Boolean Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Clarity", "Performance", "Safety", "Logic", "Testing"),
+  Practice = c(
+    "Use meaningful variable names for booleans",
+    "Use vectorized operations with booleans",
+    "Always handle NA values in logical operations",
+    "Use parentheses to clarify complex logic",
+    "Test boolean conditions with edge cases"
+  ),
+  Example = c(
+    "is_valid not iv, has_permission not hp",
+    "any(x > 0) vs loop checking",
+    "is.na(x) | x > 0 instead of x > 0",
+    "(a & b) | (c & d) instead of a & b | c & d",
+    "Test with TRUE, FALSE, NA, empty vectors"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Boolean Mistakes to Avoid ===\n")
+mistakes <- c(
+  "Using = instead of == for comparison",
+  "Not handling NA values in logical operations", 
+  "Confusing & vs && (vector vs scalar operations)",
+  "Forgetting operator precedence in complex expressions",
+  "Using floating-point equality without tolerance"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Demonstrate floating-point comparison issue
+cat("\n=== Floating Point Comparison Example ===\n")
+x <- 0.1 + 0.2
+y <- 0.3
+
+cat("x = 0.1 + 0.2 =", x, "\n")
+cat("y = 0.3 =", y, "\n")
+cat("x == y:", x == y, "\n")
+cat("Correct: abs(x - y) < 1e-10:", abs(x - y) < 1e-10, "\n")
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "TRUE and FALSE are R's boolean constants",
+  "Comparison operators return boolean values",
+  "Logical operators: & (AND), | (OR), ! (NOT)",
+  "any() checks if any value is TRUE",
+  "all() checks if all values are TRUE", 
+  "Booleans convert to 1 (TRUE) and 0 (FALSE)",
+  "Use booleans for filtering and conditional logic",
+  "Always consider NA values in boolean operations"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Boolean function reference
+cat("\n=== Essential Boolean Functions ===\n")
+boolean_functions <- data.frame(
+  Function = c("==", "!=", "&", "|", "!", "any()", "all()", "which()"),
+  Purpose = c("Equal to", "Not equal", "AND", "OR", "NOT", "Any TRUE?", "All TRUE?", "Find TRUE positions"),
+  Example = c("5 == 5", "5 != 3", "TRUE & FALSE", "TRUE | FALSE", "!TRUE", "any(c(T,F))", "all(c(T,T))", "which(c(T,F,T))"),
+  Result = c("TRUE", "TRUE", "FALSE", "TRUE", "FALSE", "TRUE", "TRUE", "1 3"),
+  stringsAsFactors = FALSE
+)
+
+print(boolean_functions)
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Strings](./R_Strings.Rmd) - Text manipulation and operations
+- **Next**: [R Operators](./R_Operators.Rmd) - All about R operators
+- **Home**: [Tutorial Home](./R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice boolean operations with real data to master logical thinking in R!* 🚀

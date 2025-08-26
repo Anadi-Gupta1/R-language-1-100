@@ -1,0 +1,585 @@
+---
+title: "R Vectors - Your First Data Structure"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 📋 R Vectors - The Building Blocks of R
+
+## Introduction
+
+Vectors are the most fundamental data structure in R. In fact, even single values in R are vectors of length 1! Understanding vectors is crucial because they form the foundation for all other R data structures like matrices, data frames, and lists. This tutorial will teach you everything about creating, manipulating, and working with vectors.
+
+## What Are Vectors?
+
+### 🎯 Understanding Vectors
+
+A vector is a sequence of elements of the same data type. Think of it as a row or column of data:
+
+```{r vector_concept}
+# Single values are actually vectors of length 1
+single_number <- 5
+cat("Single number:", single_number, "- Length:", length(single_number), "\n")
+
+# Multiple values create longer vectors
+multiple_numbers <- c(1, 2, 3, 4, 5)
+cat("Multiple numbers:", multiple_numbers, "- Length:", length(multiple_numbers), "\n")
+
+# Different types of vectors
+numbers <- c(1, 2, 3, 4, 5)           # Numeric vector
+names <- c("Alice", "Bob", "Charlie")  # Character vector
+flags <- c(TRUE, FALSE, TRUE)          # Logical vector
+
+cat("\nExamples of different vector types:\n")
+cat("Numbers:", numbers, "- Type:", typeof(numbers), "\n")
+cat("Names:", names, "- Type:", typeof(names), "\n")
+cat("Flags:", flags, "- Type:", typeof(flags), "\n")
+```
+
+### 🏗️ Creating Vectors
+
+The `c()` function (combine) is the most common way to create vectors:
+
+```{r creating_vectors}
+# Using c() function
+grades <- c(85, 92, 78, 96, 89)
+subjects <- c("Math", "Science", "History", "English", "Art")
+passed <- c(TRUE, TRUE, TRUE, TRUE, TRUE)
+
+cat("=== Creating Vectors with c() ===\n")
+cat("Grades:", grades, "\n")
+cat("Subjects:", subjects, "\n") 
+cat("Passed:", passed, "\n")
+
+# Empty vectors
+empty_numeric <- numeric(0)
+empty_character <- character(0)
+empty_logical <- logical(0)
+
+cat("\nEmpty vectors:\n")
+cat("Empty numeric length:", length(empty_numeric), "\n")
+cat("Empty character length:", length(empty_character), "\n")
+cat("Empty logical length:", length(empty_logical), "\n")
+
+# Vectors with repeated elements
+repeated_ones <- rep(1, 5)
+repeated_words <- rep("hello", 3)
+repeated_pattern <- rep(c(1, 2), times = 3)
+
+cat("\nUsing rep() function:\n")
+cat("Repeated ones:", repeated_ones, "\n")
+cat("Repeated words:", repeated_words, "\n")
+cat("Repeated pattern:", repeated_pattern, "\n")
+```
+
+## Types of Vectors
+
+### 🔢 Numeric Vectors
+
+Working with numbers:
+
+```{r numeric_vectors}
+# Different ways to create numeric vectors
+temperatures <- c(20.5, 22.1, 19.8, 21.3, 23.7)
+prices <- c(10.99, 25.50, 5.25, 99.95)
+sequence_num <- 1:10                    # Sequence from 1 to 10
+decimal_seq <- seq(0, 1, by = 0.2)     # Sequence with step
+
+cat("=== Numeric Vectors ===\n")
+cat("Temperatures:", temperatures, "\n")
+cat("Prices:", prices, "\n")
+cat("Sequence 1:10:", sequence_num, "\n")
+cat("Decimal sequence:", decimal_seq, "\n")
+
+# Numeric vector operations
+total_temp <- sum(temperatures)
+avg_temp <- mean(temperatures)
+max_price <- max(prices)
+min_price <- min(prices)
+
+cat("\nNumeric operations:\n")
+cat("Total temperature:", total_temp, "\n")
+cat("Average temperature:", round(avg_temp, 2), "\n")
+cat("Max price: $", max_price, "\n")
+cat("Min price: $", min_price, "\n")
+```
+
+### 📝 Character Vectors
+
+Working with text:
+
+```{r character_vectors}
+# Character vectors
+cities <- c("New York", "London", "Tokyo", "Sydney")
+colors <- c("red", "green", "blue", "yellow", "purple")
+mixed_text <- c("Hello", "123", "TRUE", "3.14")
+
+cat("=== Character Vectors ===\n")
+cat("Cities:", cities, "\n")
+cat("Colors:", colors, "\n")
+cat("Mixed text:", mixed_text, "\n")
+
+# Character vector properties
+cat("\nCharacter vector properties:\n")
+cat("Number of cities:", length(cities), "\n")
+cat("Characters in first city:", nchar(cities[1]), "\n")
+cat("All are characters:", all(is.character(cities)), "\n")
+
+# Character operations
+upper_cities <- toupper(cities)
+lower_colors <- tolower(colors)
+first_letters <- substr(cities, 1, 1)
+
+cat("\nCharacter operations:\n")
+cat("Uppercase cities:", upper_cities, "\n")
+cat("Lowercase colors:", lower_colors, "\n")
+cat("First letters:", first_letters, "\n")
+```
+
+### ✅ Logical Vectors
+
+Working with TRUE/FALSE:
+
+```{r logical_vectors}
+# Logical vectors
+test_results <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+survey_responses <- c(TRUE, TRUE, FALSE, TRUE, FALSE, TRUE)
+
+cat("=== Logical Vectors ===\n")
+cat("Test results:", test_results, "\n")
+cat("Survey responses:", survey_responses, "\n")
+
+# Logical operations
+passed_count <- sum(test_results)  # TRUE = 1, FALSE = 0
+pass_rate <- mean(test_results)
+all_passed <- all(test_results)
+any_passed <- any(test_results)
+
+cat("\nLogical vector analysis:\n")
+cat("Number passed:", passed_count, "\n")
+cat("Pass rate:", round(pass_rate * 100, 1), "%\n")
+cat("All passed:", all_passed, "\n")
+cat("Any passed:", any_passed, "\n")
+
+# Creating logical vectors from conditions
+scores <- c(85, 72, 91, 68, 95, 78)
+passing_grades <- scores >= 75
+high_achievers <- scores >= 90
+
+cat("\nLogical vectors from conditions:\n")
+cat("Scores:", scores, "\n")
+cat("Passing (>=75):", passing_grades, "\n")
+cat("High achievers (>=90):", high_achievers, "\n")
+```
+
+## Vector Operations
+
+### 🧮 Arithmetic Operations
+
+R performs operations element-wise on vectors:
+
+```{r arithmetic_operations}
+# Vector arithmetic
+vec1 <- c(10, 20, 30, 40)
+vec2 <- c(1, 2, 3, 4)
+scalar <- 5
+
+cat("=== Vector Arithmetic ===\n")
+cat("vec1:", vec1, "\n")
+cat("vec2:", vec2, "\n")
+cat("scalar:", scalar, "\n\n")
+
+# Element-wise operations
+addition <- vec1 + vec2
+subtraction <- vec1 - vec2  
+multiplication <- vec1 * vec2
+division <- vec1 / vec2
+
+cat("Element-wise operations:\n")
+cat("vec1 + vec2:", addition, "\n")
+cat("vec1 - vec2:", subtraction, "\n")
+cat("vec1 * vec2:", multiplication, "\n")
+cat("vec1 / vec2:", division, "\n")
+
+# Operations with scalars
+scalar_add <- vec1 + scalar
+scalar_multiply <- vec1 * scalar
+
+cat("\nOperations with scalars:\n")
+cat("vec1 + 5:", scalar_add, "\n")
+cat("vec1 * 5:", scalar_multiply, "\n")
+```
+
+### 🔄 Vector Recycling
+
+When vectors of different lengths are used together:
+
+```{r vector_recycling}
+# Vector recycling
+long_vec <- c(10, 20, 30, 40, 50, 60)
+short_vec <- c(1, 2)
+
+cat("=== Vector Recycling ===\n")
+cat("Long vector:", long_vec, "\n")
+cat("Short vector:", short_vec, "\n")
+
+# The shorter vector is recycled (repeated)
+recycled_result <- long_vec + short_vec
+cat("Addition result:", recycled_result, "\n")
+cat("What happened: c(10+1, 20+2, 30+1, 40+2, 50+1, 60+2)\n")
+
+# Warning case - vectors of different lengths that don't divide evenly
+vec_6 <- c(1, 2, 3, 4, 5, 6)
+vec_4 <- c(10, 20, 30, 40)
+
+# This would generate a warning
+cat("\nUneven recycling example:\n")
+cat("Vector of 6:", vec_6, "\n")
+cat("Vector of 4:", vec_4, "\n")
+# In practice, this would show a warning about partial recycling
+```
+
+## Vector Indexing and Subsetting
+
+### 🎯 Accessing Vector Elements
+
+Multiple ways to access specific elements:
+
+```{r vector_indexing}
+# Sample vector for indexing examples
+fruits <- c("apple", "banana", "cherry", "date", "elderberry")
+numbers <- c(10, 25, 30, 45, 50, 65, 70)
+
+cat("=== Vector Indexing ===\n")
+cat("Fruits:", fruits, "\n")
+cat("Numbers:", numbers, "\n\n")
+
+# Positive indexing (1-based in R)
+cat("Positive indexing:\n")
+cat("First fruit:", fruits[1], "\n")
+cat("Third fruit:", fruits[3], "\n")
+cat("Second and fourth fruits:", fruits[c(2, 4)], "\n")
+cat("First three numbers:", numbers[1:3], "\n")
+
+# Negative indexing (exclude elements)
+cat("\nNegative indexing (exclude elements):\n")
+cat("All except first:", fruits[-1], "\n")
+cat("All except first and last:", fruits[-c(1, 5)], "\n")
+cat("All except positions 2-4:", numbers[-(2:4)], "\n")
+
+# Logical indexing
+cat("\nLogical indexing:\n")
+long_fruits <- nchar(fruits) > 5
+cat("Fruits with >5 characters:", fruits[long_fruits], "\n")
+cat("Numbers greater than 40:", numbers[numbers > 40], "\n")
+```
+
+### 🔍 Advanced Subsetting
+
+```{r advanced_subsetting}
+# More complex subsetting examples
+student_scores <- c(85, 72, 91, 68, 95, 78, 88, 92)
+names(student_scores) <- c("Alice", "Bob", "Carol", "David", "Eva", "Frank", "Grace", "Henry")
+
+cat("=== Advanced Subsetting ===\n")
+cat("Student scores:\n")
+print(student_scores)
+
+# Subsetting by names
+cat("\nSubsetting by names:\n")
+cat("Alice's score:", student_scores["Alice"], "\n")
+cat("Alice and Carol:", student_scores[c("Alice", "Carol")], "\n")
+
+# Complex logical conditions
+high_achievers <- student_scores[student_scores >= 90]
+middle_performers <- student_scores[student_scores >= 75 & student_scores < 90]
+needs_help <- student_scores[student_scores < 75]
+
+cat("\nPerformance categories:\n")
+cat("High achievers (>=90):", high_achievers, "\n")
+cat("Middle performers (75-89):", middle_performers, "\n")
+cat("Needs help (<75):", needs_help, "\n")
+
+# Which function for positions
+cat("\nFinding positions:\n")
+cat("Positions of high achievers:", which(student_scores >= 90), "\n")
+cat("Names of high achievers:", names(student_scores)[student_scores >= 90], "\n")
+```
+
+## Vector Manipulation
+
+### ✏️ Modifying Vectors
+
+```{r vector_modification}
+# Creating and modifying vectors
+shopping_list <- c("apples", "bread", "milk", "eggs")
+quantities <- c(5, 1, 2, 12)
+
+cat("=== Vector Modification ===\n")
+cat("Original shopping list:", shopping_list, "\n")
+cat("Original quantities:", quantities, "\n")
+
+# Adding elements
+shopping_list <- c(shopping_list, "cheese", "butter")
+quantities <- c(quantities, 1, 1)
+
+cat("\nAfter adding items:\n")
+cat("Shopping list:", shopping_list, "\n")
+cat("Quantities:", quantities, "\n")
+
+# Modifying specific elements
+shopping_list[2] <- "whole grain bread"  # Change element
+quantities[quantities == 1] <- 2        # Change all 1s to 2s
+
+cat("\nAfter modifications:\n")
+cat("Shopping list:", shopping_list, "\n")
+cat("Quantities:", quantities, "\n")
+
+# Inserting elements at specific positions
+# Insert "yogurt" at position 3
+shopping_list <- c(shopping_list[1:2], "yogurt", shopping_list[3:length(shopping_list)])
+quantities <- c(quantities[1:2], 3, quantities[3:length(quantities)])
+
+cat("\nAfter inserting yogurt at position 3:\n")
+cat("Shopping list:", shopping_list, "\n")
+cat("Quantities:", quantities, "\n")
+```
+
+### 🗑️ Removing Elements
+
+```{r vector_removal}
+# Removing vector elements
+test_scores <- c(85, 72, 91, 68, 95, 78, 88, 45, 92)
+student_names <- c("Alice", "Bob", "Carol", "David", "Eva", "Frank", "Grace", "Henry", "Ivy")
+
+cat("=== Removing Vector Elements ===\n")
+cat("Original scores:", test_scores, "\n")
+cat("Original names:", student_names, "\n")
+
+# Remove by position
+scores_no_first <- test_scores[-1]
+scores_no_last_two <- test_scores[-(8:9)]
+
+cat("\nRemoving by position:\n")
+cat("Remove first:", scores_no_first, "\n")
+cat("Remove last two:", scores_no_last_two, "\n")
+
+# Remove by condition
+passing_scores <- test_scores[test_scores >= 70]
+passing_names <- student_names[test_scores >= 70]
+
+cat("\nRemoving failing scores (<70):\n")
+cat("Passing scores:", passing_scores, "\n")
+cat("Passing students:", passing_names, "\n")
+
+# Remove specific values
+scores_no_outliers <- test_scores[test_scores != 45]  # Remove the 45
+cat("\nRemoving outlier (45):", scores_no_outliers, "\n")
+```
+
+## Named Vectors
+
+### 🏷️ Working with Named Vectors
+
+```{r named_vectors}
+# Creating named vectors
+ages <- c(Alice = 25, Bob = 30, Carol = 28, David = 35)
+temperatures <- c("Monday" = 20, "Tuesday" = 22, "Wednesday" = 19, "Thursday" = 25, "Friday" = 23)
+
+cat("=== Named Vectors ===\n")
+cat("Ages:\n")
+print(ages)
+cat("\nTemperatures:\n")
+print(temperatures)
+
+# Access by names
+cat("\nAccessing by names:\n")
+cat("Alice's age:", ages["Alice"], "\n")
+cat("Monday's temperature:", temperatures["Monday"], "\n")
+cat("Alice and Carol's ages:", ages[c("Alice", "Carol")], "\n")
+
+# Getting names and values
+cat("\nVector components:\n")
+cat("Names of ages:", names(ages), "\n")
+cat("Values of ages:", as.vector(ages), "\n")
+
+# Adding names to existing vectors
+scores <- c(95, 87, 92, 78)
+names(scores) <- c("Math", "Science", "English", "History")
+
+cat("\nAdding names to existing vector:\n")
+print(scores)
+
+# Removing names
+scores_no_names <- unname(scores)
+cat("Vector without names:", scores_no_names, "\n")
+```
+
+## Working with the Sample Dataset
+
+### 📊 Practical Vector Examples
+
+```{r sample_dataset}
+# Load the sample dataset
+sample_data <- read.csv("../sample_data.csv")
+
+cat("=== Working with Sample Dataset ===\n")
+cat("Dataset preview:\n")
+print(head(sample_data))
+
+# Extract columns as vectors
+ids <- sample_data$id
+names <- sample_data$name
+ages <- sample_data$age
+scores <- sample_data$score
+
+cat("\nExtracted vectors:\n")
+cat("IDs (first 10):", head(ids, 10), "\n")
+cat("Names (first 5):", head(names, 5), "\n")
+cat("Ages (first 10):", head(ages, 10), "\n")
+cat("Scores (first 10):", head(scores, 10), "\n")
+
+# Vector analysis of the data
+cat("\nVector analysis:\n")
+cat("Number of students:", length(ids), "\n")
+cat("Age range:", min(ages), "to", max(ages), "\n")
+cat("Average age:", round(mean(ages), 1), "\n")
+cat("Average score:", round(mean(scores), 1), "\n")
+
+# Finding specific information using vectors
+high_scorers <- names[scores >= 90]
+young_students <- names[ages <= 25]
+top_student <- names[which.max(scores)]
+
+cat("\nVector-based analysis:\n")
+cat("High scorers (>=90):", high_scorers, "\n")
+cat("Young students (<=25):", young_students, "\n")
+cat("Top student:", top_student, "with score", max(scores), "\n")
+```
+
+## Vector Functions and Summary
+
+### 🛠️ Useful Vector Functions
+
+```{r vector_functions}
+# Sample data for function examples
+sample_vector <- c(12, 45, 23, 67, 34, 89, 56, 78, 23, 45)
+
+cat("=== Useful Vector Functions ===\n")
+cat("Sample vector:", sample_vector, "\n\n")
+
+# Basic functions
+cat("Basic functions:\n")
+cat("Length:", length(sample_vector), "\n")
+cat("Sum:", sum(sample_vector), "\n")
+cat("Mean:", round(mean(sample_vector), 2), "\n")
+cat("Median:", median(sample_vector), "\n")
+cat("Min:", min(sample_vector), "\n")
+cat("Max:", max(sample_vector), "\n")
+cat("Range:", range(sample_vector), "\n")
+cat("Standard deviation:", round(sd(sample_vector), 2), "\n")
+
+# Sorting and ordering
+cat("\nSorting and ordering:\n")
+cat("Sorted (ascending):", sort(sample_vector), "\n")
+cat("Sorted (descending):", sort(sample_vector, decreasing = TRUE), "\n")
+cat("Order (indices):", order(sample_vector), "\n")
+cat("Rank:", rank(sample_vector), "\n")
+
+# Unique and duplicates
+cat("\nUnique values and duplicates:\n")
+cat("Unique values:", unique(sample_vector), "\n")
+cat("Duplicate values:", sample_vector[duplicated(sample_vector)], "\n")
+cat("Number of unique:", length(unique(sample_vector)), "\n")
+
+# Other useful functions
+cat("\nOther useful functions:\n")
+cat("Reverse:", rev(sample_vector), "\n")
+cat("Cumulative sum:", cumsum(sample_vector[1:5]), "...\n")
+cat("Differences:", diff(sample_vector[1:5]), "...\n")
+```
+
+## Summary and Best Practices
+
+### ✅ Vector Best Practices
+
+```{r best_practices}
+cat("=== Vector Best Practices ===\n\n")
+
+# 1. Use appropriate vector types
+cat("1. Use appropriate vector types:\n")
+student_ids <- 1:5                              # Integer for IDs
+student_names <- c("A", "B", "C", "D", "E")    # Character for names
+passed_exams <- c(T, F, T, T, F)               # Logical for yes/no
+
+cat("   Student IDs:", student_ids, "(", class(student_ids), ")\n")
+cat("   Student names:", student_names, "(", class(student_names), ")\n")  
+cat("   Passed exams:", passed_exams, "(", class(passed_exams), ")\n")
+
+# 2. Use vectorized operations instead of loops
+cat("\n2. Use vectorized operations:\n")
+numbers <- 1:5
+cat("   Numbers:", numbers, "\n")
+cat("   Squared (vectorized):", numbers^2, "\n")
+
+# 3. Name your vectors when appropriate
+cat("\n3. Use named vectors for clarity:\n")
+monthly_sales <- c(Jan = 1000, Feb = 1200, Mar = 950)
+print(monthly_sales)
+
+# 4. Check vector properties
+cat("\n4. Always check vector properties:\n")
+mystery_vector <- c("1", "2", "3")
+cat("   Mystery vector:", mystery_vector, "\n")
+cat("   Type:", typeof(mystery_vector), "- might need conversion\n")
+
+# 5. Handle missing values
+cat("\n5. Handle missing values properly:\n")
+data_with_na <- c(1, 2, NA, 4, 5)
+cat("   Data with NA:", data_with_na, "\n")
+cat("   Mean ignoring NA:", mean(data_with_na, na.rm = TRUE), "\n")
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Vectors are sequences of elements of the same type",
+  "Use c() to combine elements into vectors", 
+  "R is 1-indexed (first element is [1])",
+  "Vectors support element-wise operations",
+  "Use logical vectors for filtering data",
+  "Named vectors provide better code clarity",
+  "Vector recycling happens with different length vectors",
+  "Many R functions work naturally with vectors"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+cat("\n=== Common Vector Operations Summary ===\n")
+operations <- data.frame(
+  Operation = c("Create", "Access", "Modify", "Filter", "Analyze"),
+  Function = c("c(), rep(), seq()", "[i], [name]", "vec[i] <- value", "vec[condition]", "sum(), mean(), length()"),
+  Example = c("c(1,2,3)", "vec[1]", "vec[2] <- 10", "vec[vec > 5]", "mean(vec)"),
+  stringsAsFactors = FALSE
+)
+print(operations)
+```
+
+## Next Steps
+
+Excellent! You've mastered R vectors - the fundamental building blocks of R data structures. 
+
+👉 **Continue to**: [R Lists](R_Lists.Rmd) to learn about more flexible data containers that can hold different types of data.
+
+---
+
+*"Vectors are to R what words are to sentences - essential building blocks!"* 📋✨

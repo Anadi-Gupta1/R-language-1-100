@@ -1,0 +1,1224 @@
+---
+title: "R Factors - Categorical Data Management"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🏷️ R Factors - Mastering Categorical Data Management
+
+## Introduction
+
+Factors are R's way of handling categorical data - variables that take on a limited number of distinct values called levels. They are fundamental for statistical analysis, data visualization, and machine learning in R. Factors can represent both nominal data (categories without order like colors or genders) and ordinal data (categories with meaningful order like education levels or satisfaction ratings). Understanding factors is crucial for proper statistical analysis and avoiding common data analysis pitfalls. This comprehensive tutorial covers everything you need to know about creating, manipulating, and analyzing factors in R.
+
+## Understanding Factors
+
+### 🔍 Factor Basics
+
+```{r factor_basics}
+cat("=== Understanding Factors ===\n")
+
+# What are factors?
+cat("Factors represent categorical data with:\n")
+cat("• Limited set of possible values (levels)\n")
+cat("• Can be nominal (no order) or ordinal (ordered)\n")
+cat("• Stored efficiently as integers with level labels\n")
+cat("• Essential for statistical modeling in R\n\n")
+
+# Create simple factor
+colors <- c("red", "blue", "green", "blue", "red", "green", "blue")
+cat("Character vector:", colors, "\n")
+
+color_factor <- factor(colors)
+cat("As factor:", as.character(color_factor), "\n")
+cat("Factor levels:", levels(color_factor), "\n")
+cat("Internal structure (integers):", as.numeric(color_factor), "\n")
+
+# Factor properties
+cat("\nFactor properties:\n")
+cat("Class:", class(color_factor), "\n")
+cat("Type:", typeof(color_factor), "\n")
+cat("Is factor?", is.factor(color_factor), "\n")
+cat("Length:", length(color_factor), "\n")
+cat("Number of levels:", nlevels(color_factor), "\n")
+
+# Structure
+cat("\nFactor structure:\n")
+str(color_factor)
+
+# Compare with character vector
+cat("\nStorage comparison:\n")
+cat("Character vector size:", object.size(colors), "bytes\n")
+cat("Factor size:", object.size(color_factor), "bytes\n")
+
+# Table of factor values
+cat("\nFrequency table:\n")
+print(table(color_factor))
+
+# Factors vs characters in analysis
+cat("\nFactor benefits for analysis:\n")
+summary(color_factor)  # Factor summary shows counts
+cat("\nCharacter summary (less informative):\n")
+summary(colors)  # Character summary shows length and class
+```
+
+### 📊 Types of Factors
+
+```{r types_of_factors}
+cat("=== Types of Factors ===\n")
+
+# Nominal factors (no inherent order)
+cat("1. NOMINAL FACTORS (no inherent order):\n")
+
+# Gender
+gender <- factor(c("Male", "Female", "Female", "Male", "Male", "Female"))
+cat("Gender factor:", as.character(gender), "\n")
+cat("Levels:", levels(gender), "\n")
+
+# Marital status
+marital_status <- factor(c("Single", "Married", "Divorced", "Single", "Married"))
+cat("Marital status:", as.character(marital_status), "\n")
+cat("Levels:", levels(marital_status), "\n")
+
+# Car brands
+car_brands <- factor(c("Toyota", "Honda", "Ford", "Toyota", "BMW", "Honda"))
+cat("Car brands:", as.character(car_brands), "\n")
+cat("Levels:", levels(car_brands), "\n")
+
+cat("\n2. ORDINAL FACTORS (meaningful order):\n")
+
+# Education levels (ordered)
+education <- factor(
+  c("High School", "Bachelor", "Master", "PhD", "Bachelor", "High School"),
+  levels = c("High School", "Bachelor", "Master", "PhD"),
+  ordered = TRUE
+)
+cat("Education (ordered):", as.character(education), "\n")
+cat("Levels:", levels(education), "\n")
+cat("Is ordered?", is.ordered(education), "\n")
+
+# Satisfaction ratings
+satisfaction <- factor(
+  c("Poor", "Good", "Excellent", "Good", "Poor", "Excellent"),
+  levels = c("Poor", "Fair", "Good", "Very Good", "Excellent"),
+  ordered = TRUE
+)
+cat("Satisfaction:", as.character(satisfaction), "\n")
+cat("Levels:", levels(satisfaction), "\n")
+
+# Size categories
+sizes <- factor(
+  c("Medium", "Large", "Small", "Large", "Small"),
+  levels = c("Small", "Medium", "Large", "Extra Large"),
+  ordered = TRUE
+)
+cat("Sizes:", as.character(sizes), "\n")
+cat("Levels:", levels(sizes), "\n")
+
+# Demonstrate ordering
+cat("\nOrdered factor comparisons:\n")
+cat("High School < Bachelor:", education[1] < education[2], "\n")
+cat("PhD > Master:", education[4] > education[3], "\n")
+cat("Poor < Excellent:", satisfaction[1] < satisfaction[3], "\n")
+
+# Show factor summaries
+cat("\nFactor summaries:\n")
+cat("Education summary:\n")
+print(summary(education))
+
+cat("\nSatisfaction summary:\n")
+print(summary(satisfaction))
+
+# Factors with unused levels
+cat("\n3. FACTORS WITH UNUSED LEVELS:\n")
+partial_satisfaction <- satisfaction[satisfaction != "Poor"]
+cat("After removing 'Poor' ratings:\n")
+print(summary(partial_satisfaction))
+cat("Levels still include 'Poor':", "Poor" %in% levels(partial_satisfaction), "\n")
+```
+
+## Creating Factors
+
+### 🏗️ Basic Factor Creation
+
+```{r basic_factor_creation}
+cat("=== Basic Factor Creation ===\n")
+
+# Create factor from character vector
+responses <- c("Yes", "No", "Maybe", "Yes", "No", "Yes", "Maybe")
+response_factor <- factor(responses)
+cat("Response factor:\n")
+print(response_factor)
+cat("Levels:", levels(response_factor), "\n")
+
+# Create factor with specified levels
+response_factor2 <- factor(responses, levels = c("No", "Maybe", "Yes"))
+cat("\nWith custom level order:\n")
+print(response_factor2)
+cat("Levels:", levels(response_factor2), "\n")
+
+# Create factor with additional levels
+response_factor3 <- factor(responses, levels = c("No", "Maybe", "Yes", "Definitely"))
+cat("\nWith additional unused level:\n")
+print(response_factor3)
+print(table(response_factor3))  # Shows unused level
+
+# Create ordered factor
+importance <- factor(
+  c("Low", "High", "Medium", "High", "Low", "Medium"),
+  levels = c("Low", "Medium", "High"),
+  ordered = TRUE
+)
+cat("\nOrdered importance factor:\n")
+print(importance)
+cat("Is ordered:", is.ordered(importance), "\n")
+
+# Create factor from numeric data
+grades <- c(1, 2, 3, 2, 1, 3, 2, 1)
+grade_labels <- c("Poor", "Good", "Excellent")
+grade_factor <- factor(grades, labels = grade_labels)
+cat("\nFactor from numeric codes:\n")
+print(grade_factor)
+
+# Create factor with labels different from levels
+numeric_data <- c(1, 2, 3, 1, 2, 3)
+labeled_factor <- factor(numeric_data, 
+                        levels = 1:3, 
+                        labels = c("Beginner", "Intermediate", "Advanced"))
+cat("\nFactor with custom labels:\n")
+print(labeled_factor)
+
+# Generate factor data
+set.seed(123)
+random_colors <- sample(c("Red", "Green", "Blue"), 10, replace = TRUE)
+random_factor <- factor(random_colors)
+cat("\nRandom factor data:\n")
+print(random_factor)
+print(table(random_factor))
+
+# Create factor from logical data
+logical_data <- c(TRUE, FALSE, TRUE, TRUE, FALSE)
+logical_factor <- factor(logical_data, labels = c("No", "Yes"))
+cat("\nFactor from logical data:\n")
+print(logical_factor)
+
+# Create empty factor with levels
+empty_factor <- factor(character(0), levels = c("A", "B", "C"))
+cat("\nEmpty factor with predefined levels:\n")
+print(empty_factor)
+cat("Levels:", levels(empty_factor), "\n")
+```
+
+### 🎯 Advanced Factor Creation
+
+```{r advanced_factor_creation}
+cat("=== Advanced Factor Creation ===\n")
+
+# Create factors from various data types
+cat("Creating factors from different data types:\n")
+
+# From dates (converted to character first)
+dates <- as.Date(c("2023-01-01", "2023-02-01", "2023-01-01", "2023-03-01"))
+month_factor <- factor(format(dates, "%B"))
+cat("Month factor from dates:", as.character(month_factor), "\n")
+
+# From cut() function for continuous data
+set.seed(456)
+scores <- runif(20, 0, 100)
+score_categories <- cut(scores, 
+                       breaks = c(0, 60, 80, 100),
+                       labels = c("Fail", "Pass", "Excellent"),
+                       include.lowest = TRUE)
+cat("Score categories from continuous data:\n")
+print(table(score_categories))
+
+# From quantiles
+income <- c(25000, 45000, 65000, 85000, 35000, 55000, 75000, 95000)
+income_quartiles <- cut(income,
+                       breaks = quantile(income, probs = c(0, 0.25, 0.5, 0.75, 1)),
+                       labels = c("Q1", "Q2", "Q3", "Q4"),
+                       include.lowest = TRUE)
+cat("Income quartiles:\n")
+print(income_quartiles)
+
+# Interaction factors
+treatment <- factor(c("A", "B", "A", "B", "A", "B"))
+gender <- factor(c("M", "F", "M", "F", "M", "F"))
+interaction_factor <- interaction(treatment, gender)
+cat("Interaction factor (treatment:gender):\n")
+print(interaction_factor)
+
+# Nested factors
+region <- factor(c("North", "North", "South", "South", "North", "South"))
+city <- factor(c("NYC", "Boston", "Atlanta", "Miami", "NYC", "Atlanta"))
+nested_factor <- factor(paste(region, city, sep = ":"))
+cat("Nested factor (region:city):\n")
+print(nested_factor)
+
+# Factors with special characters and spaces
+messy_data <- c("Category A", "Category-B", "Category_C", "Category A", "Category-B")
+clean_factor <- factor(messy_data)
+cat("Factor with special characters:\n")
+print(clean_factor)
+
+# Multiple level factors
+multi_level <- expand.grid(
+  Color = c("Red", "Blue", "Green"),
+  Size = c("Small", "Large"),
+  Type = c("A", "B")
+)
+combined_factor <- with(multi_level, interaction(Color, Size, Type))
+cat("Multi-level factor combinations (first 10):\n")
+print(head(combined_factor, 10))
+print(table(combined_factor)[1:6])
+
+# Factors from external data patterns
+# Simulate survey responses
+set.seed(789)
+n_responses <- 50
+survey_responses <- data.frame(
+  age_group = sample(c("18-25", "26-35", "36-45", "46-55", "55+"), n_responses, 
+                    replace = TRUE, prob = c(0.2, 0.3, 0.25, 0.15, 0.1)),
+  education = sample(c("High School", "Bachelor", "Master", "PhD"), n_responses,
+                    replace = TRUE, prob = c(0.4, 0.35, 0.2, 0.05)),
+  income_level = sample(c("Low", "Medium", "High"), n_responses,
+                       replace = TRUE, prob = c(0.3, 0.5, 0.2))
+)
+
+# Convert to proper factors
+survey_responses$age_group <- factor(survey_responses$age_group, 
+                                   levels = c("18-25", "26-35", "36-45", "46-55", "55+"),
+                                   ordered = TRUE)
+survey_responses$education <- factor(survey_responses$education,
+                                   levels = c("High School", "Bachelor", "Master", "PhD"),
+                                   ordered = TRUE)
+survey_responses$income_level <- factor(survey_responses$income_level,
+                                      levels = c("Low", "Medium", "High"),
+                                      ordered = TRUE)
+
+cat("Survey data structure:\n")
+str(survey_responses)
+cat("\nSample responses:\n")
+print(head(survey_responses, 8))
+```
+
+## Factor Levels and Labels
+
+### 🏷️ Working with Levels
+
+```{r working_with_levels}
+cat("=== Working with Factor Levels ===\n")
+
+# Basic level operations
+original_factor <- factor(c("Apple", "Banana", "Cherry", "Apple", "Banana"))
+cat("Original factor:", as.character(original_factor), "\n")
+cat("Original levels:", levels(original_factor), "\n")
+
+# View levels
+cat("\nLevel operations:\n")
+cat("Number of levels:", nlevels(original_factor), "\n")
+cat("Level names:", levels(original_factor), "\n")
+
+# Change level order
+reordered_factor <- factor(original_factor, levels = c("Banana", "Cherry", "Apple"))
+cat("Reordered levels:", levels(reordered_factor), "\n")
+print(table(reordered_factor))
+
+# Add new levels
+levels(original_factor) <- c(levels(original_factor), "Date", "Elderberry")
+cat("After adding levels:", levels(original_factor), "\n")
+print(table(original_factor))  # New levels show as 0 count
+
+# Remove unused levels
+used_factor <- original_factor[original_factor %in% c("Apple", "Banana")]
+cat("Subset factor still has all levels:", levels(used_factor), "\n")
+
+# Drop unused levels
+clean_factor <- droplevels(used_factor)
+cat("After dropping unused levels:", levels(clean_factor), "\n")
+
+# Rename levels
+renamed_factor <- original_factor
+levels(renamed_factor) <- c("Red_Apple", "Yellow_Banana", "Red_Cherry", "Brown_Date", "Purple_Elderberry")
+cat("Renamed levels:", levels(renamed_factor), "\n")
+print(renamed_factor[1:5])
+
+# Combine levels
+combined_factor <- original_factor
+levels(combined_factor)[c(1, 3)] <- "Red_Fruits"  # Combine Apple and Cherry
+cat("Combined levels:", levels(combined_factor), "\n")
+print(table(combined_factor))
+
+# Recode levels using a named vector
+fruit_mapping <- c("Apple" = "Fruit", "Banana" = "Fruit", "Cherry" = "Fruit")
+recoded_factor <- factor(original_factor, labels = fruit_mapping[levels(original_factor)])
+cat("Recoded factor:", as.character(recoded_factor[1:3]), "\n")
+
+cat("\nAdvanced level manipulations:\n")
+
+# Conditional level changes
+condition_factor <- factor(c("Small", "Medium", "Large", "Small", "Large"))
+# Change all "Small" to "Tiny"
+levels(condition_factor)[levels(condition_factor) == "Small"] <- "Tiny"
+cat("Conditional change:", levels(condition_factor), "\n")
+
+# Pattern-based level changes  
+pattern_factor <- factor(c("Type_A1", "Type_B2", "Type_A3", "Type_B4"))
+cat("Original pattern levels:", levels(pattern_factor), "\n")
+# Simplify by removing numbers
+new_levels <- gsub("\\d+", "", levels(pattern_factor))
+levels(pattern_factor) <- new_levels  
+cat("Simplified levels:", levels(pattern_factor), "\n")
+
+# Level frequency-based operations
+freq_factor <- factor(sample(c("Common", "Rare", "Very_Rare"), 20, 
+                           replace = TRUE, prob = c(0.7, 0.25, 0.05)))
+freq_table <- table(freq_factor)
+cat("Frequency table:\n")
+print(freq_table)
+
+# Reorder by frequency
+freq_ordered <- factor(freq_factor, levels = names(sort(freq_table, decreasing = TRUE)))
+cat("Levels ordered by frequency:", levels(freq_ordered), "\n")
+```
+
+### 🎨 Level Labels and Customization
+
+```{r level_labels}
+cat("=== Level Labels and Customization ===\n")
+
+# Create factor with meaningful labels
+raw_data <- c(1, 2, 3, 1, 2, 3, 2, 1)
+cat("Raw numeric data:", raw_data, "\n")
+
+# Method 1: Using labels parameter
+satisfaction_factor <- factor(raw_data, 
+                            levels = 1:3, 
+                            labels = c("Dissatisfied", "Neutral", "Satisfied"))
+cat("With labels:", as.character(satisfaction_factor), "\n")
+
+# Method 2: Creating with character data and custom levels
+priority_data <- c("H", "M", "L", "H", "L", "M")
+priority_factor <- factor(priority_data,
+                         levels = c("L", "M", "H"),
+                         labels = c("Low Priority", "Medium Priority", "High Priority"))
+cat("Priority factor:", as.character(priority_factor), "\n")
+
+# Method 3: Post-creation label assignment
+status_factor <- factor(c("A", "B", "C", "A", "B"))
+levels(status_factor) <- c("Active", "Pending", "Completed")
+cat("Status factor:", as.character(status_factor), "\n")
+
+# Complex labeling scenarios
+cat("\nComplex labeling scenarios:\n")
+
+# Multi-word labels with special characters
+complex_data <- c("cat1", "cat2", "cat3", "cat1", "cat2")
+complex_factor <- factor(complex_data,
+                        levels = c("cat1", "cat2", "cat3"),
+                        labels = c("Category #1 (Primary)", 
+                                 "Category #2 (Secondary)",
+                                 "Category #3 (Tertiary)"))
+cat("Complex labels:\n")
+print(complex_factor)
+
+# Numbered categories
+numbered_factor <- factor(1:5, labels = paste("Level", 1:5))
+cat("Numbered categories:", levels(numbered_factor), "\n")
+
+# Date-based labels
+month_numbers <- c(1, 3, 7, 12, 1, 7)
+month_factor <- factor(month_numbers, 
+                      levels = 1:12,
+                      labels = month.name)
+cat("Month factor:", as.character(month_factor), "\n")
+
+# Abbreviated vs full labels
+abbrev_factor <- factor(c("Mon", "Tue", "Wed", "Mon", "Tue"),
+                       levels = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+                       labels = c("Monday", "Tuesday", "Wednesday", "Thursday", 
+                                "Friday", "Saturday", "Sunday"))
+cat("Day factor:", as.character(abbrev_factor), "\n")
+
+# Conditional labeling based on data
+score_data <- c(95, 87, 76, 92, 68, 84)
+grade_factor <- cut(score_data,
+                   breaks = c(0, 60, 70, 80, 90, 100),
+                   labels = c("F", "D", "C", "B", "A"),
+                   include.lowest = TRUE)
+cat("Grade assignments:", as.character(grade_factor), "\n")
+
+# Multi-level descriptive labels
+product_codes <- c("P1S", "P2M", "P3L", "P1S", "P2M")
+product_factor <- factor(product_codes,
+                        levels = c("P1S", "P1M", "P1L", "P2S", "P2M", "P2L", "P3S", "P3M", "P3L"),
+                        labels = c("Product1-Small", "Product1-Medium", "Product1-Large",
+                                 "Product2-Small", "Product2-Medium", "Product2-Large", 
+                                 "Product3-Small", "Product3-Medium", "Product3-Large"))
+cat("Product factor:\n")
+print(product_factor)
+print(summary(product_factor))
+
+# Dynamic label creation
+categories <- c("tech", "finance", "health", "tech", "finance")
+cat_factor <- factor(categories)
+# Create dynamic labels
+levels(cat_factor) <- paste0(toupper(substring(levels(cat_factor), 1, 1)),
+                            substring(levels(cat_factor), 2),
+                            " Sector")
+cat("Dynamic labels:", levels(cat_factor), "\n")
+```
+
+## Factor Operations
+
+### 🔄 Modifying Factors
+
+```{r modifying_factors}
+cat("=== Modifying Factors ===\n")
+
+# Base factor for demonstrations
+base_factor <- factor(c("A", "B", "C", "A", "B", "C", "A"))
+cat("Base factor:", as.character(base_factor), "\n")
+cat("Original levels:", levels(base_factor), "\n")
+
+# Adding elements to factors
+cat("\nAdding elements:\n")
+extended_factor <- c(base_factor, factor("D"))  # This creates issues!
+cat("Problematic addition result:", extended_factor, "\n")  # Shows underlying integers
+
+# Correct way to add elements
+extended_factor_correct <- factor(c(as.character(base_factor), "D"))
+cat("Correct addition:", as.character(extended_factor_correct), "\n")
+cat("New levels:", levels(extended_factor_correct), "\n")
+
+# Alternative correct approach
+new_levels <- c(levels(base_factor), "D")
+extended_factor2 <- factor(c(as.character(base_factor), "D"), levels = new_levels)
+cat("Alternative approach:", as.character(extended_factor2), "\n")
+
+# Removing elements from factors
+cat("\nRemoving elements:\n")
+reduced_factor <- base_factor[base_factor != "B"]
+cat("After removing 'B':", as.character(reduced_factor), "\n")
+cat("Levels still include 'B':", levels(reduced_factor), "\n")
+
+# Drop unused levels
+cleaned_factor <- droplevels(reduced_factor)
+cat("After dropping unused levels:", levels(cleaned_factor), "\n")
+
+# Replacing factor values
+cat("\nReplacing values:\n")
+modified_factor <- base_factor
+modified_factor[modified_factor == "A"] <- "X"
+cat("Replace A with X:", as.character(modified_factor), "\n")
+
+# Safe replacement (check if level exists first)
+safe_factor <- base_factor
+if ("D" %in% levels(safe_factor)) {
+  safe_factor[safe_factor == "A"] <- "D"  
+} else {
+  levels(safe_factor) <- c(levels(safe_factor), "D")
+  safe_factor[safe_factor == "A"] <- "D"
+}
+cat("Safe replacement A->D:", as.character(safe_factor), "\n")
+
+# Merging factors
+cat("\nMerging factors:\n")
+factor1 <- factor(c("X", "Y", "Z"))
+factor2 <- factor(c("A", "B", "X"))
+
+cat("Factor 1:", as.character(factor1), "| Levels:", levels(factor1), "\n")
+cat("Factor 2:", as.character(factor2), "| Levels:", levels(factor2), "\n")
+
+# Merge with all levels
+all_levels <- union(levels(factor1), levels(factor2))
+merged_factor <- factor(c(as.character(factor1), as.character(factor2)), 
+                       levels = all_levels)
+cat("Merged factor:", as.character(merged_factor), "\n")
+cat("Merged levels:", levels(merged_factor), "\n")
+
+# Conditional modifications
+cat("\nConditional modifications:\n")
+grades <- factor(c("A", "B", "C", "D", "F", "B", "A", "C"))
+cat("Original grades:", as.character(grades), "\n")
+
+# Convert F to D (grade forgiveness policy)
+modified_grades <- grades
+levels(modified_grades)[levels(modified_grades) == "F"] <- "D"
+cat("After grade forgiveness:", as.character(modified_grades), "\n")
+cat("New levels:", levels(modified_grades), "\n")
+
+# Complex conditional logic
+performance <- factor(c("Excellent", "Good", "Poor", "Good", "Fair", "Excellent"))
+cat("Performance ratings:", as.character(performance), "\n")
+
+# Reclassify: combine "Fair" and "Good" into "Satisfactory"
+reclassified <- performance
+levels(reclassified) <- c("Excellent", "Satisfactory", "Poor", "Satisfactory")
+cat("Reclassified:", as.character(reclassified), "\n")
+cat("Final levels:", levels(reclassified), "\n")
+
+# Using forcats package approach (if available)
+cat("\nUsing base R for factor manipulation:\n")
+example_factor <- factor(c("apple", "banana", "cherry", "apple"))
+
+# Reverse level order
+reversed_levels <- factor(example_factor, levels = rev(levels(example_factor)))
+cat("Reversed levels:", levels(reversed_levels), "\n")
+
+# Frequency-based reordering
+freq_table <- table(example_factor)
+freq_order <- factor(example_factor, levels = names(sort(freq_table, decreasing = TRUE)))
+cat("Frequency ordered levels:", levels(freq_order), "\n")
+```
+
+### 🧮 Factor Arithmetic and Comparisons
+
+```{r factor_arithmetic}
+cat("=== Factor Arithmetic and Comparisons ===\n")
+
+# Ordered factors for comparisons
+satisfaction <- factor(c("Low", "Medium", "High", "Medium", "Low", "High"),
+                      levels = c("Low", "Medium", "High"),
+                      ordered = TRUE)
+cat("Satisfaction levels:", as.character(satisfaction), "\n")
+cat("Is ordered:", is.ordered(satisfaction), "\n")
+
+# Comparison operations on ordered factors
+cat("\nComparisons with ordered factors:\n")
+cat("Low < Medium:", satisfaction[1] < satisfaction[2], "\n")
+cat("High > Medium:", satisfaction[3] > satisfaction[2], "\n")
+cat("Medium >= Medium:", satisfaction[2] >= satisfaction[4], "\n")
+cat("Low != High:", satisfaction[1] != satisfaction[3], "\n")
+
+# Logical operations
+cat("\nLogical operations:\n")
+high_satisfaction <- satisfaction == "High"
+cat("High satisfaction positions:", which(high_satisfaction), "\n")
+
+not_low <- satisfaction != "Low"
+cat("Not low satisfaction:", sum(not_low), "out of", length(satisfaction), "\n")
+
+# Subset based on comparisons
+above_low <- satisfaction[satisfaction > "Low"]
+cat("Above low satisfaction:", as.character(above_low), "\n")
+
+# Unordered factors - equality only
+colors <- factor(c("Red", "Blue", "Green", "Red", "Blue"))
+cat("\nUnordered factor comparisons:\n")
+cat("Red == Red:", colors[1] == colors[4], "\n")
+cat("Red != Blue:", colors[1] != colors[2], "\n")
+
+# This would cause an error with unordered factors:
+# cat("Red < Blue:", colors[1] < colors[2], "\n")  # Error!
+
+# Mathematical operations with factors
+cat("\nMathematical operations:\n")
+
+# Factors can't be used directly in math operations
+numeric_factor <- factor(c("1", "2", "3", "2", "1"))
+cat("Factor with numeric labels:", as.character(numeric_factor), "\n")
+
+# Convert to numeric for calculations
+numeric_values <- as.numeric(as.character(numeric_factor))
+cat("As numeric values:", numeric_values, "\n")
+cat("Sum:", sum(numeric_values), "\n")
+cat("Mean:", mean(numeric_values), "\n")
+
+# Alternatively, use numeric levels
+numeric_factor2 <- factor(c(1, 2, 3, 2, 1))
+numeric_from_levels <- as.numeric(numeric_factor2)  # Uses underlying integer codes
+cat("Using level codes:", numeric_from_levels, "\n")
+
+# Proper conversion for numeric factors
+proper_numeric <- as.numeric(levels(numeric_factor))[numeric_factor]
+cat("Proper numeric conversion:", proper_numeric, "\n")
+
+# Factor combinations and interactions
+cat("\nFactor combinations:\n")
+treatment <- factor(c("A", "B", "A", "B"))
+gender <- factor(c("M", "F", "M", "F"))
+
+# Interaction
+interaction_result <- interaction(treatment, gender)
+cat("Treatment × Gender interaction:", as.character(interaction_result), "\n")
+
+# Cross-tabulation
+cross_tab <- table(treatment, gender)
+cat("Cross-tabulation:\n")
+print(cross_tab)
+
+# Proportions
+prop_table <- prop.table(cross_tab)
+cat("Proportions:\n")
+print(round(prop_table, 2))
+
+# Chi-square test preparation
+cat("\nPreparing for statistical tests:\n")
+chisq_result <- chisq.test(cross_tab)
+cat("Chi-square p-value:", round(chisq_result$p.value, 4), "\n")
+
+# Factor-based subsetting
+cat("\nFactor-based subsetting:\n")
+data_values <- c(10, 20, 30, 40, 50, 60)
+categories <- factor(c("A", "B", "A", "B", "A", "B"))
+
+A_values <- data_values[categories == "A"]
+B_values <- data_values[categories == "B"]
+cat("A values:", A_values, "\n")
+cat("B values:", B_values, "\n")
+cat("Mean A:", mean(A_values), "\n")
+cat("Mean B:", mean(B_values), "\n")
+```
+
+## Factor Analysis and Applications
+
+### 📊 Statistical Analysis with Factors
+
+```{r statistical_analysis}
+cat("=== Statistical Analysis with Factors ===\n")
+
+# Generate sample data for analysis
+set.seed(555)
+n <- 100
+
+# Create factors for analysis
+gender <- factor(sample(c("Male", "Female"), n, replace = TRUE))
+education <- factor(sample(c("High School", "Bachelor", "Master", "PhD"), n, 
+                          replace = TRUE, prob = c(0.4, 0.35, 0.2, 0.05)),
+                   levels = c("High School", "Bachelor", "Master", "PhD"),
+                   ordered = TRUE)
+department <- factor(sample(c("Sales", "Marketing", "IT", "HR"), n, replace = TRUE))
+
+# Generate dependent variable influenced by factors
+base_salary <- 40000
+salary <- base_salary + 
+  ifelse(gender == "Male", 2000, 0) +  # Gender effect
+  c(0, 8000, 15000, 25000)[as.numeric(education)] +  # Education effect  
+  c(5000, 3000, 12000, 1000)[as.numeric(department)] +  # Department effect
+  rnorm(n, 0, 5000)  # Random variation
+
+# Create data frame
+employee_data <- data.frame(
+  Gender = gender,
+  Education = education, 
+  Department = department,
+  Salary = round(salary, 0)
+)
+
+cat("Employee data structure:\n")
+str(employee_data)
+cat("\nFirst 10 observations:\n")
+print(head(employee_data, 10))
+
+# Descriptive statistics by factors
+cat("\nDescriptive statistics:\n")
+
+# Summary by gender
+cat("Salary by Gender:\n")
+gender_summary <- aggregate(Salary ~ Gender, employee_data, 
+                           function(x) c(Mean = mean(x), SD = sd(x), Count = length(x)))
+print(gender_summary)
+
+# Summary by education
+cat("\nSalary by Education:\n")
+education_summary <- aggregate(Salary ~ Education, employee_data,
+                             function(x) c(Mean = mean(x), SD = sd(x), Count = length(x)))
+print(education_summary)
+
+# Summary by department
+cat("\nSalary by Department:\n") 
+dept_summary <- aggregate(Salary ~ Department, employee_data,
+                         function(x) c(Mean = mean(x), SD = sd(x), Count = length(x)))
+print(dept_summary)
+
+# Cross-tabulations
+cat("\nCross-tabulations:\n")
+cat("Gender × Education:\n")
+print(table(employee_data$Gender, employee_data$Education))
+
+cat("\nGender × Department:\n")
+print(table(employee_data$Gender, employee_data$Department))
+
+cat("\nEducation × Department:\n")
+print(addmargins(table(employee_data$Education, employee_data$Department)))
+
+# Statistical tests
+cat("\nStatistical tests:\n")
+
+# ANOVA for salary differences
+cat("One-way ANOVA - Salary by Education:\n")
+education_anova <- aov(Salary ~ Education, data = employee_data)
+print(summary(education_anova))
+
+cat("\nOne-way ANOVA - Salary by Department:\n")
+dept_anova <- aov(Salary ~ Department, data = employee_data)  
+print(summary(dept_anova))
+
+# T-test for gender differences
+cat("\nT-test - Salary by Gender:\n")
+gender_ttest <- t.test(Salary ~ Gender, data = employee_data)
+print(gender_ttest)
+
+# Two-way ANOVA
+cat("\nTwo-way ANOVA - Salary by Gender and Education:\n")
+twoway_anova <- aov(Salary ~ Gender * Education, data = employee_data)
+print(summary(twoway_anova))
+
+# Multiple comparison tests
+cat("\nTukey HSD for Education differences:\n")
+if(summary(education_anova)[[1]][["Pr(>F)"]][1] < 0.05) {
+  tukey_result <- TukeyHSD(education_anova)
+  print(tukey_result)
+}
+
+# Chi-square tests for independence
+cat("\nChi-square test - Gender vs Department independence:\n")
+gender_dept_chisq <- chisq.test(table(employee_data$Gender, employee_data$Department))
+print(gender_dept_chisq)
+
+# Effect size calculations
+cat("\nEffect size (eta-squared) for Education:\n")
+SS_education <- summary(education_anova)[[1]]["Education", "Sum Sq"]
+SS_total <- sum(summary(education_anova)[[1]][, "Sum Sq"])
+eta_squared <- SS_education / SS_total
+cat("Eta-squared:", round(eta_squared, 3), "\n")
+
+# Proportion tests
+cat("\nProportion analysis:\n")
+cat("Proportion of PhD holders by gender:\n")
+phd_by_gender <- table(employee_data$Gender, employee_data$Education == "PhD")
+print(prop.table(phd_by_gender, 1))
+
+# Advanced analysis - Linear modeling
+cat("\nLinear regression with factors:\n")
+salary_model <- lm(Salary ~ Gender + Education + Department, data = employee_data)
+print(summary(salary_model))
+
+# Model diagnostics
+cat("\nModel R-squared:", round(summary(salary_model)$r.squared, 3), "\n")
+cat("Adjusted R-squared:", round(summary(salary_model)$adj.r.squared, 3), "\n")
+```
+
+### 📈 Data Visualization Preparation
+
+```{r visualization_preparation}
+cat("=== Data Visualization Preparation ===\n")
+
+# Factors are essential for proper visualization
+# Let's prepare data for various plot types
+
+# Sample data for visualization
+vis_data <- employee_data
+
+# Level reordering for better visualization
+cat("Reordering factors for visualization:\n")
+
+# Reorder departments by mean salary (for better plotting)
+dept_means <- aggregate(Salary ~ Department, vis_data, mean)
+dept_order <- dept_means$Department[order(dept_means$Salary, decreasing = TRUE)]
+vis_data$Department <- factor(vis_data$Department, levels = dept_order)
+
+cat("Departments ordered by salary:", levels(vis_data$Department), "\n")
+
+# Create visualization summaries
+cat("\nVisualization data summaries:\n")
+
+# Summary for bar plots
+bar_data <- aggregate(Salary ~ Department + Gender, vis_data, mean)
+cat("Data for grouped bar plot:\n")
+print(bar_data)
+
+# Summary for box plots (already in right format)
+cat("\nData ready for box plots by factors\n")
+
+# Create contingency tables for heatmaps
+contingency <- table(vis_data$Education, vis_data$Department)
+cat("Contingency table for heatmap:\n")
+print(contingency)
+
+# Proportion tables
+prop_gender_edu <- prop.table(table(vis_data$Gender, vis_data$Education), 1)
+cat("\nEducation proportions by gender:\n")
+print(round(prop_gender_edu, 2))
+
+# Data for stacked bar charts
+stacked_data <- as.data.frame(table(vis_data$Department, vis_data$Education))
+names(stacked_data) <- c("Department", "Education", "Count")
+cat("\nData for stacked bar chart:\n")
+print(head(stacked_data, 8))
+
+# Factor level colors and aesthetics
+cat("\nFactor levels and plotting aesthetics:\n")
+n_gender <- nlevels(vis_data$Gender)
+n_education <- nlevels(vis_data$Education) 
+n_department <- nlevels(vis_data$Department)
+
+cat("Number of levels - Gender:", n_gender, "Education:", n_education, "Department:", n_department, "\n")
+
+# Create color mappings
+gender_colors <- c("Male" = "lightblue", "Female" = "pink")
+education_colors <- rainbow(n_education)
+names(education_colors) <- levels(vis_data$Education)
+department_colors <- heat.colors(n_department)
+names(department_colors) <- levels(vis_data$Department)
+
+cat("Gender colors:", paste(names(gender_colors), "=", gender_colors, collapse = ", "), "\n")
+cat("Education colors:", paste(names(education_colors), "=", education_colors, collapse = ", "), "\n")
+
+# Statistical summaries for error bars
+summary_stats <- aggregate(Salary ~ Gender + Education, vis_data, 
+                          function(x) c(Mean = mean(x), SE = sd(x)/sqrt(length(x))))
+cat("\nSummary statistics with standard errors:\n")
+print(head(summary_stats, 6))
+
+# Prepare data for different plot types
+cat("\nPlot-ready data formats:\n")
+
+# For base R plots
+plot_means <- tapply(vis_data$Salary, vis_data$Department, mean)
+cat("Department means for barplot:", round(plot_means, 0), "\n")
+
+# For grouped analysis
+grouped_means <- tapply(vis_data$Salary, list(vis_data$Gender, vis_data$Education), mean, na.rm = TRUE)
+cat("Grouped means matrix (Gender × Education):\n")
+print(round(grouped_means, 0))
+
+# Missing value handling for factors
+cat("\nMissing value considerations:\n")
+test_factor_na <- factor(c("A", "B", NA, "A", "C"))
+cat("Factor with NA:", as.character(test_factor_na), "\n")
+cat("NA handling in table:", "\n")
+print(table(test_factor_na, useNA = "ifany"))
+
+# Factor level validation for plotting
+cat("\nFactor validation for plotting:\n")
+validation_checks <- list(
+  "All factors are factors" = all(sapply(vis_data[c("Gender", "Education", "Department")], is.factor)),
+  "No empty levels in Gender" = all(table(vis_data$Gender) > 0),
+  "No empty levels in Education" = all(table(vis_data$Education) > 0),
+  "No empty levels in Department" = all(table(vis_data$Department) > 0),
+  "Education is ordered" = is.ordered(vis_data$Education)
+)
+
+for(check in names(validation_checks)) {
+  cat(check, ":", validation_checks[[check]], "\n")
+}
+```
+
+### 🎯 Real-World Applications
+
+```{r real_world_applications}
+cat("=== Real-World Applications ===\n")
+
+# Application 1: Market Research Survey Analysis
+cat("APPLICATION 1: Market Research Survey\n")
+set.seed(666)
+
+# Simulate market research data
+n_respondents <- 200
+market_data <- data.frame(
+  Age_Group = factor(sample(c("18-25", "26-35", "36-45", "46-55", "55+"), 
+                           n_respondents, replace = TRUE,
+                           prob = c(0.15, 0.25, 0.3, 0.2, 0.1)),
+                    levels = c("18-25", "26-35", "36-45", "46-55", "55+"),
+                    ordered = TRUE),
+  
+  Income = factor(sample(c("Low", "Medium", "High"), n_respondents, replace = TRUE,
+                        prob = c(0.3, 0.5, 0.2)),
+                 levels = c("Low", "Medium", "High"), ordered = TRUE),
+  
+  Product_Satisfaction = factor(sample(c("Very Unsatisfied", "Unsatisfied", "Neutral", 
+                                        "Satisfied", "Very Satisfied"), 
+                                      n_respondents, replace = TRUE,
+                                      prob = c(0.05, 0.15, 0.25, 0.4, 0.15)),
+                               levels = c("Very Unsatisfied", "Unsatisfied", "Neutral", 
+                                        "Satisfied", "Very Satisfied"),
+                               ordered = TRUE),
+  
+  Brand_Preference = factor(sample(c("Brand_A", "Brand_B", "Brand_C", "No_Preference"), 
+                                  n_respondents, replace = TRUE,
+                                  prob = c(0.35, 0.3, 0.2, 0.15))),
+  
+  Purchase_Intent = factor(sample(c("Definitely Won't", "Probably Won't", "Might", 
+                                   "Probably Will", "Definitely Will"),
+                                 n_respondents, replace = TRUE,
+                                 prob = c(0.1, 0.15, 0.3, 0.35, 0.1)),
+                          levels = c("Definitely Won't", "Probably Won't", "Might", 
+                                   "Probably Will", "Definitely Will"),
+                          ordered = TRUE)
+)
+
+cat("Market research data structure:\n")
+str(market_data)
+
+# Key insights from factor analysis
+cat("\nMarket Research Insights:\n")
+
+# Customer satisfaction by age group
+satisfaction_by_age <- table(market_data$Age_Group, market_data$Product_Satisfaction)
+cat("Satisfaction by Age Group:\n")
+print(addmargins(satisfaction_by_age))
+
+# Brand preference by income
+brand_by_income <- prop.table(table(market_data$Income, market_data$Brand_Preference), 1)
+cat("\nBrand preference by Income (proportions):\n")
+print(round(brand_by_income, 2))
+
+# Purchase intent analysis
+high_intent <- market_data$Purchase_Intent %in% c("Probably Will", "Definitely Will")
+cat("\nHigh purchase intent by demographics:\n")
+cat("By Age Group:\n")
+print(prop.table(table(market_data$Age_Group, high_intent), 1)[,2])
+
+cat("\nBy Income:\n") 
+print(prop.table(table(market_data$Income, high_intent), 1)[,2])
+
+# Application 2: Medical Study Analysis
+cat("\nAPPLICATION 2: Medical Study Analysis\n")
+
+# Simulate clinical trial data
+n_patients <- 150
+medical_data <- data.frame(
+  Treatment_Group = factor(rep(c("Placebo", "Drug_A", "Drug_B"), each = 50)),
+  
+  Severity = factor(sample(c("Mild", "Moderate", "Severe"), n_patients, replace = TRUE,
+                          prob = c(0.4, 0.4, 0.2)),
+                   levels = c("Mild", "Moderate", "Severe"), ordered = TRUE),
+  
+  Response = factor(sample(c("No Response", "Partial Response", "Complete Response"), 
+                          n_patients, replace = TRUE, prob = c(0.3, 0.45, 0.25))),
+  
+  Side_Effects = factor(sample(c("None", "Mild", "Moderate", "Severe"), 
+                              n_patients, replace = TRUE, prob = c(0.4, 0.35, 0.2, 0.05)),
+                       levels = c("None", "Mild", "Moderate", "Severe"), ordered = TRUE)
+)
+
+cat("Medical study data structure:\n")
+str(medical_data)
+
+# Clinical analysis
+cat("\nClinical Analysis Results:\n")
+
+# Treatment efficacy
+efficacy_table <- table(medical_data$Treatment_Group, medical_data$Response)
+cat("Treatment efficacy:\n")
+print(efficacy_table)
+
+# Response rates
+response_rates <- prop.table(efficacy_table, 1)
+cat("\nResponse rates by treatment:\n")
+print(round(response_rates, 2))
+
+# Safety analysis
+safety_table <- table(medical_data$Treatment_Group, medical_data$Side_Effects)
+cat("\nSafety profile:\n")
+print(safety_table)
+
+# Efficacy by severity
+severity_efficacy <- table(medical_data$Severity, medical_data$Response)
+cat("\nEfficacy by baseline severity:\n")
+print(severity_efficacy)
+
+# Statistical significance testing
+cat("\nStatistical tests:\n")
+efficacy_chisq <- chisq.test(efficacy_table)
+cat("Treatment efficacy chi-square p-value:", round(efficacy_chisq$p.value, 4), "\n")
+
+safety_chisq <- chisq.test(safety_table)
+cat("Safety profile chi-square p-value:", round(safety_chisq$p.value, 4), "\n")
+
+# Application 3: Educational Assessment
+cat("\nAPPLICATION 3: Educational Assessment\n")
+
+# Simulate educational data
+n_students <- 300
+education_data <- data.frame(
+  School_Type = factor(sample(c("Public", "Private", "Charter"), n_students, 
+                             replace = TRUE, prob = c(0.6, 0.25, 0.15))),
+  
+  Grade_Level = factor(sample(c("Elementary", "Middle", "High"), n_students, 
+                             replace = TRUE, prob = c(0.4, 0.3, 0.3)),
+                      levels = c("Elementary", "Middle", "High"), ordered = TRUE),
+  
+  Performance_Level = factor(sample(c("Below Basic", "Basic", "Proficient", "Advanced"), 
+                                   n_students, replace = TRUE, 
+                                   prob = c(0.15, 0.3, 0.4, 0.15)),
+                            levels = c("Below Basic", "Basic", "Proficient", "Advanced"),
+                            ordered = TRUE),
+  
+  Socioeconomic_Status = factor(sample(c("Low", "Medium", "High"), n_students, 
+                                      replace = TRUE, prob = c(0.3, 0.5, 0.2)),
+                               levels = c("Low", "Medium", "High"), ordered = TRUE)
+)
+
+cat("Educational assessment data structure:\n")
+str(education_data)
+
+# Educational insights
+cat("\nEducational Analysis:\n")
+
+# Performance by school type
+performance_by_school <- prop.table(table(education_data$School_Type, 
+                                         education_data$Performance_Level), 1)
+cat("Performance distribution by school type:\n")
+print(round(performance_by_school, 2))
+
+# Achievement gaps
+high_performance <- education_data$Performance_Level %in% c("Proficient", "Advanced")
+cat("\nHigh performance rates:\n")
+cat("By School Type:\n")
+print(prop.table(table(education_data$School_Type, high_performance), 1)[,2])
+
+cat("By Socioeconomic Status:\n")
+print(prop.table(table(education_data$Socioeconomic_Status, high_performance), 1)[,2])
+
+cat("By Grade Level:\n")
+print(prop.table(table(education_data$Grade_Level, high_performance), 1)[,2])
+
+# Three-way analysis
+three_way <- table(education_data$School_Type, 
+                   education_data$Socioeconomic_Status, 
+                   education_data$Performance_Level)
+cat("\nThree-way contingency table (School Type × SES × Performance):\n")
+print(ftable(three_way))
+```
+
+## Best Practices and Summary
+
+### ✅ Factor Best Practices
+
+```{r factor_best_practices}
+cat("=== Factor Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Creation", "Levels", "Operations", "Analysis", "Conversion", "Visualization"),
+  Practice = c(
+    "Always specify levels explicitly for consistency",
+    "Use meaningful, ordered levels for ordinal data", 
+    "Check factor structure before combining factors",
+    "Use appropriate tests for categorical data",
+    "Be careful when converting factors to numeric",
+    "Reorder factor levels for better plots"
+  ),
+  Example = c(
+    "factor(data, levels=c('Low','Med','High'))",
+    "ordered=TRUE for meaningful orderings",
+    "levels(f1) vs levels(f2) before c(f1,f2)",
+    "chisq.test() for independence, aov() for differences",
+    "as.numeric(as.character(f)) not as.numeric(f)",
+    "factor(f, levels=names(sort(table(f))))"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Factor Mistakes ===\n")
+mistakes <- c(
+  "Combining factors without checking level compatibility",
+  "Using as.numeric() directly on factors with numeric labels", 
+  "Not dropping unused levels after subsetting",
+  "Forgetting that factors are stored as integers internally",
+  "Not using ordered factors for ordinal data",
+  "Creating factors when character vectors would be better",
+  "Not checking for NA values in factor operations"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Factor vs other data types comparison
+cat("\n=== When to Use Factors ===\n")
+comparison <- data.frame(
+  Data_Type = c("Factor", "Character", "Numeric", "Logical"),
+  Best_For = c("Categorical data", "Text data", "Continuous data", "Binary data"),
+  Statistical_Use = c("ANOVA, chi-square", "Text analysis", "Regression", "Binary tests"),
+  Memory = c("Efficient", "Less efficient", "Efficient", "Very efficient"),
+  Ordering = c("Can be ordered", "Alphabetical only", "Natural", "TRUE > FALSE"),
+  Example = c("Survey responses", "Names, addresses", "Age, income", "Yes/No answers"),
+  stringsAsFactors = FALSE
+)
+
+print(comparison)
+```
+
+### 🎯 Key Takeaways
+
+```{r factor_key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Factors represent categorical data with defined levels",
+  "Use ordered=TRUE for ordinal data with meaningful sequence",
+  "Always specify levels explicitly for consistency",
+  "Factors are stored as integers with level labels",
+  "droplevels() removes unused levels after subsetting",
+  "Be careful when converting factors to numeric values",
+  "Factors are essential for proper statistical analysis",
+  "Use meaningful level names for better interpretation",
+  "Check factor structure before combining different factors"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Essential factor functions reference
+cat("\n=== Essential Factor Functions ===\n")
+factor_functions <- data.frame(
+  Function = c("factor()", "levels()", "nlevels()", "ordered()", "droplevels()", "table()", "cut()", "interaction()"),
+  Purpose = c("Create factor", "Get/set levels", "Count levels", "Create ordered", "Remove unused", "Frequency table", "Categorize continuous", "Combine factors"),
+  Example = c("factor(x, levels=...)", "levels(f)", "nlevels(f)", "ordered(x)", "droplevels(f)", "table(f)", "cut(x, breaks=3)", "interaction(f1,f2)"),
+  Result = c("Factor object", "Level names", "Number count", "Ordered factor", "Clean factor", "Contingency table", "Categorized factor", "Combined levels"),
+  stringsAsFactors = FALSE
+)
+
+print(factor_functions)
+
+# Statistical analysis functions for factors
+cat("\n=== Statistical Functions for Factors ===\n")
+stats_functions <- data.frame(
+  Function = c("aov()", "chisq.test()", "prop.table()", "aggregate()", "summary()", "TukeyHSD()"),
+  Purpose = c("ANOVA", "Independence test", "Proportions", "Group statistics", "Factor summary", "Multiple comparisons"),
+  Usage = c("aov(y ~ factor)", "chisq.test(table(f1,f2))", "prop.table(table(f))", "aggregate(y ~ f, FUN=mean)", "summary(factor)", "TukeyHSD(aov_result)"),
+  When_To_Use = c("Compare means", "Test associations", "Analyze proportions", "Group summaries", "Explore data", "Post-hoc testing"),
+  stringsAsFactors = FALSE
+)
+
+print(stats_functions)
+
+# Memory and performance tips
+cat("\n=== Performance and Memory Tips ===\n")
+performance_tips <- c(
+  "Factors use less memory than characters for repeated values",
+  "Pre-define levels to avoid unexpected orderings", 
+  "Use droplevels() after subsetting to clean up",
+  "Convert to character before string operations",
+  "Use ordered factors for meaningful comparisons",
+  "Avoid frequent level modifications on large factors"
+)
+
+for(i in 1:length(performance_tips)) {
+  cat("🚀", performance_tips[i], "\n")
+}
+
+cat("\n🎯 **Master factors for proper categorical data analysis!**\n")
+cat("📊 **Essential for statistical modeling and data visualization!**\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Arrays](./R_Arrays.Rmd) - Multi-dimensional data structures
+- **Next**: [R Data Frames](./R_Data_Frames.Rmd) - Working with data frames  
+- **Home**: [Tutorial Home](../R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice with factors to master categorical data analysis and statistical modeling!* 🚀

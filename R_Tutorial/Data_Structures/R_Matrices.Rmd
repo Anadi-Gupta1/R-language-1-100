@@ -1,0 +1,837 @@
+---
+title: "R Matrices - Working with Two-Dimensional Data"
+author: "R Tutorial"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# 🔢 R Matrices - Mastering Two-Dimensional Data Structures
+
+## Introduction
+
+Matrices are fundamental two-dimensional data structures in R that store elements of the same data type (homogeneous) arranged in rows and columns. They are essential for mathematical computations, statistical analysis, and data manipulation. Unlike data frames, matrices can only contain one data type, making them efficient for numerical computations. This tutorial will teach you everything about creating, manipulating, and using matrices in R.
+
+## Creating Matrices
+
+### 🏗️ Basic Matrix Creation
+
+```{r basic_matrix_creation}
+cat("=== Basic Matrix Creation ===\n")
+
+# Create matrix using matrix() function
+mat1 <- matrix(1:12, nrow = 3, ncol = 4)
+cat("Matrix 1 (3x4):\n")
+print(mat1)
+
+# Create matrix by column (default)
+mat2 <- matrix(1:12, nrow = 3, ncol = 4, byrow = FALSE)
+cat("\nMatrix 2 (filled by column - default):\n")
+print(mat2)
+
+# Create matrix by row
+mat3 <- matrix(1:12, nrow = 3, ncol = 4, byrow = TRUE)
+cat("\nMatrix 3 (filled by row):\n")
+print(mat3)
+
+# Create matrix with specific values
+values <- c(10, 20, 30, 40, 50, 60)
+mat4 <- matrix(values, nrow = 2, ncol = 3)
+cat("\nMatrix 4 (2x3 with specific values):\n")
+print(mat4)
+
+# Create matrix with repeated values
+mat5 <- matrix(5, nrow = 3, ncol = 4)
+cat("\nMatrix 5 (3x4 filled with 5s):\n")
+print(mat5)
+
+# Create matrix from vector with dimensions
+vec <- 1:20
+mat6 <- matrix(vec, nrow = 4, ncol = 5)
+cat("\nMatrix 6 (4x5 from vector 1:20):\n")
+print(mat6)
+```
+
+### 🎯 Alternative Matrix Creation Methods
+
+```{r alternative_creation}
+cat("=== Alternative Matrix Creation Methods ===\n")
+
+# Using rbind() - row bind
+row1 <- c(1, 2, 3, 4)
+row2 <- c(5, 6, 7, 8)
+row3 <- c(9, 10, 11, 12)
+
+mat_rbind <- rbind(row1, row2, row3)
+cat("Matrix created with rbind():\n")
+print(mat_rbind)
+
+# Using cbind() - column bind
+col1 <- c(1, 4, 7)
+col2 <- c(2, 5, 8)
+col3 <- c(3, 6, 9)
+col4 <- c(10, 11, 12)
+
+mat_cbind <- cbind(col1, col2, col3, col4)
+cat("\nMatrix created with cbind():\n")
+print(mat_cbind)
+
+# Creating diagonal matrix
+diag_mat <- diag(c(1, 2, 3, 4))
+cat("\nDiagonal matrix:\n")
+print(diag_mat)
+
+# Creating identity matrix
+identity_mat <- diag(4)  # 4x4 identity matrix
+cat("\nIdentity matrix (4x4):\n")
+print(identity_mat)
+
+# Creating matrix with specific patterns
+zero_mat <- matrix(0, nrow = 3, ncol = 3)
+cat("\nZero matrix (3x3):\n")
+print(zero_mat)
+
+ones_mat <- matrix(1, nrow = 2, ncol = 5)
+cat("\nOnes matrix (2x5):\n")
+print(ones_mat)
+
+# Random matrices
+set.seed(123)
+random_mat <- matrix(rnorm(12), nrow = 3, ncol = 4)
+cat("\nRandom matrix (normal distribution):\n")
+print(round(random_mat, 2))
+
+uniform_mat <- matrix(runif(15, min = 1, max = 10), nrow = 3, ncol = 5)
+cat("\nRandom matrix (uniform distribution 1-10):\n")
+print(round(uniform_mat, 1))
+```
+
+## Matrix Properties and Information
+
+### 📊 Matrix Attributes
+
+```{r matrix_properties}
+cat("=== Matrix Properties and Attributes ===\n")
+
+# Sample matrix for exploration
+sample_mat <- matrix(1:24, nrow = 4, ncol = 6, byrow = TRUE)
+cat("Sample matrix (4x6):\n")
+print(sample_mat)
+
+# Basic properties
+cat("\nMatrix properties:\n")
+cat("Dimensions:", dim(sample_mat), "\n")
+cat("Number of rows:", nrow(sample_mat), "\n")
+cat("Number of columns:", ncol(sample_mat), "\n")
+cat("Total elements:", length(sample_mat), "\n")
+cat("Data type:", typeof(sample_mat), "\n")
+cat("Class:", class(sample_mat), "\n")
+
+# Structure information
+cat("\nMatrix structure:\n")
+str(sample_mat)
+
+# Check if object is a matrix
+cat("Is it a matrix?", is.matrix(sample_mat), "\n")
+cat("Is it numeric?", is.numeric(sample_mat), "\n")
+
+# Summary statistics
+cat("\nSummary statistics:\n")
+print(summary(sample_mat))
+
+# More detailed statistics
+cat("Minimum value:", min(sample_mat), "\n")
+cat("Maximum value:", max(sample_mat), "\n")
+cat("Mean:", round(mean(sample_mat), 2), "\n")
+cat("Standard deviation:", round(sd(sample_mat), 2), "\n")
+cat("Sum of all elements:", sum(sample_mat), "\n")
+
+# Row and column statistics
+cat("\nRow sums:", rowSums(sample_mat), "\n")
+cat("Column sums:", colSums(sample_mat), "\n")
+cat("Row means:", round(rowMeans(sample_mat), 2), "\n")
+cat("Column means:", round(colMeans(sample_mat), 2), "\n")
+```
+
+### 🏷️ Matrix Names and Labels
+
+```{r matrix_names}
+cat("=== Matrix Names and Labels ===\n")
+
+# Create matrix with row and column names
+grades_mat <- matrix(c(85, 92, 78, 88, 91, 84, 76, 89, 94, 87, 83, 90),
+                     nrow = 4, ncol = 3, byrow = TRUE)
+
+# Add row names (students)
+rownames(grades_mat) <- c("Alice", "Bob", "Charlie", "Diana")
+
+# Add column names (subjects)  
+colnames(grades_mat) <- c("Math", "Science", "English")
+
+cat("Grade matrix with names:\n")
+print(grades_mat)
+
+# Access names
+cat("\nRow names:", rownames(grades_mat), "\n")
+cat("Column names:", colnames(grades_mat), "\n")
+cat("Dimension names:\n")
+print(dimnames(grades_mat))
+
+# Create matrix with dimnames directly
+sales_data <- matrix(c(120, 135, 142, 128, 156, 148, 134, 162, 139, 145, 158, 172),
+                     nrow = 3, ncol = 4,
+                     dimnames = list(
+                       Store = c("Downtown", "Mall", "Online"),
+                       Quarter = c("Q1", "Q2", "Q3", "Q4")
+                     ))
+
+cat("\nSales data matrix:\n")
+print(sales_data)
+
+# Modify names
+new_store_names <- c("Central_Store", "Shopping_Mall", "E_Commerce")
+rownames(sales_data) <- new_store_names
+cat("\nMatrix with updated row names:\n")
+print(sales_data)
+
+# Remove names
+no_names_mat <- sales_data
+dimnames(no_names_mat) <- NULL
+cat("\nMatrix with names removed:\n")
+print(no_names_mat)
+```
+
+## Matrix Indexing and Subsetting
+
+### 🎯 Accessing Matrix Elements
+
+```{r matrix_indexing}
+cat("=== Matrix Indexing and Subsetting ===\n")
+
+# Sample matrix for indexing examples
+index_mat <- matrix(1:20, nrow = 4, ncol = 5, byrow = TRUE)
+rownames(index_mat) <- paste("Row", 1:4)
+colnames(index_mat) <- paste("Col", 1:5)
+
+cat("Sample matrix for indexing:\n")
+print(index_mat)
+
+# Single element access
+cat("\nSingle element access:\n")
+cat("Element at [2,3]:", index_mat[2, 3], "\n")
+cat("Element at [1,1]:", index_mat[1, 1], "\n")
+cat("Element at [4,5]:", index_mat[4, 5], "\n")
+
+# Row access
+cat("\nRow access:\n")
+cat("Row 2:", index_mat[2, ], "\n")
+cat("Row 4:", index_mat[4, ], "\n")
+
+# Column access
+cat("\nColumn access:\n") 
+cat("Column 3:", index_mat[, 3], "\n")
+cat("Column 1:", index_mat[, 1], "\n")
+
+# Multiple rows and columns
+cat("\nMultiple rows and columns:\n")
+subset1 <- index_mat[c(1, 3), c(2, 4, 5)]
+cat("Rows 1,3 and Columns 2,4,5:\n")
+print(subset1)
+
+# Range indexing
+cat("\nRange indexing:\n")
+subset2 <- index_mat[2:4, 1:3]
+cat("Rows 2-4 and Columns 1-3:\n")
+print(subset2)
+
+# Named indexing
+cat("\nNamed indexing:\n")
+cat("Row 'Row 2':", index_mat["Row 2", ], "\n")
+cat("Column 'Col 3':", index_mat[, "Col 3"], "\n")
+
+subset3 <- index_mat[c("Row 1", "Row 3"), c("Col 2", "Col 4")]
+cat("Named subset:\n")
+print(subset3)
+```
+
+### 🔍 Conditional Indexing
+
+```{r conditional_indexing}
+cat("=== Conditional Indexing ===\n")
+
+# Matrix for conditional examples
+cond_mat <- matrix(c(12, 8, 15, 6, 20, 4, 18, 11, 9, 16, 7, 13), 
+                   nrow = 3, ncol = 4, byrow = TRUE)
+cat("Matrix for conditional indexing:\n")
+print(cond_mat)
+
+# Logical conditions
+cat("\nConditional selection:\n")
+greater_than_10 <- cond_mat > 10
+cat("Elements greater than 10 (logical matrix):\n")
+print(greater_than_10)
+
+# Extract elements meeting condition
+elements_gt_10 <- cond_mat[cond_mat > 10]
+cat("Elements greater than 10:", elements_gt_10, "\n")
+
+# Multiple conditions
+between_8_and_15 <- cond_mat >= 8 & cond_mat <= 15
+elements_between <- cond_mat[between_8_and_15]
+cat("Elements between 8 and 15:", elements_between, "\n")
+
+# Find positions of elements
+cat("\nFind positions:\n")
+positions_gt_15 <- which(cond_mat > 15, arr.ind = TRUE)
+cat("Positions of elements > 15:\n")
+print(positions_gt_15)
+
+# Replace elements based on condition
+modified_mat <- cond_mat
+modified_mat[modified_mat < 10] <- 0
+cat("Matrix with elements < 10 replaced by 0:\n")
+print(modified_mat)
+
+# Row-wise and column-wise conditions
+cat("\nRow and column conditions:\n")
+row_means <- rowMeans(cond_mat)
+cat("Row means:", round(row_means, 2), "\n")
+
+high_mean_rows <- cond_mat[rowMeans(cond_mat) > 11, ]
+cat("Rows with mean > 11:\n")
+print(high_mean_rows)
+
+col_sums <- colSums(cond_mat)
+cat("Column sums:", col_sums, "\n")
+
+high_sum_cols <- cond_mat[, colSums(cond_mat) > 30]
+cat("Columns with sum > 30:\n")
+print(high_sum_cols)
+```
+
+## Matrix Operations
+
+### ⚙️ Basic Matrix Operations
+
+```{r basic_matrix_operations}
+cat("=== Basic Matrix Operations ===\n")
+
+# Sample matrices for operations
+A <- matrix(c(1, 2, 3, 4, 5, 6), nrow = 2, ncol = 3, byrow = TRUE)
+B <- matrix(c(2, 4, 6, 8, 10, 12), nrow = 2, ncol = 3, byrow = TRUE)
+
+cat("Matrix A:\n")
+print(A)
+cat("\nMatrix B:\n")
+print(B)
+
+# Element-wise operations
+cat("\nElement-wise operations:\n")
+cat("A + B:\n")
+print(A + B)
+
+cat("\nA - B:\n")
+print(A - B)
+
+cat("\nA * B (element-wise):\n")
+print(A * B)
+
+cat("\nA / B (element-wise):\n")
+print(A / B)
+
+cat("\nA ^ 2 (element-wise power):\n")
+print(A^2)
+
+# Scalar operations
+cat("\nScalar operations:\n")
+cat("A + 10:\n")
+print(A + 10)
+
+cat("\nA * 3:\n")
+print(A * 3)
+
+cat("\nA / 2:\n")
+print(A / 2)
+
+# Mathematical functions
+cat("\nMathematical functions on matrices:\n")
+C <- matrix(c(1, 4, 9, 16, 25, 36), nrow = 2, ncol = 3)
+cat("Matrix C:\n")
+print(C)
+
+cat("\nsqrt(C):\n")
+print(sqrt(C))
+
+cat("\nlog(C):\n")
+print(round(log(C), 2))
+
+cat("\nexp(A):\n")
+print(round(exp(A), 2))
+```
+
+### 🔢 Matrix Algebra
+
+```{r matrix_algebra}
+cat("=== Matrix Algebra ===\n")
+
+# Matrices for algebra operations
+M1 <- matrix(c(1, 2, 3, 4), nrow = 2, ncol = 2)
+M2 <- matrix(c(5, 6, 7, 8), nrow = 2, ncol = 2)
+
+cat("Matrix M1 (2x2):\n")
+print(M1)
+cat("\nMatrix M2 (2x2):\n")
+print(M2)
+
+# Matrix multiplication
+cat("\nMatrix multiplication M1 %*% M2:\n")
+mult_result <- M1 %*% M2
+print(mult_result)
+
+# Matrix transpose
+cat("\nTranspose of M1:\n")
+M1_transpose <- t(M1)
+print(M1_transpose)
+
+# Matrix determinant
+cat("\nDeterminant of M1:", det(M1), "\n")
+cat("Determinant of M2:", det(M2), "\n")
+
+# Matrix inverse
+cat("\nInverse of M1:\n")
+if (det(M1) != 0) {
+  M1_inverse <- solve(M1)
+  print(M1_inverse)
+  
+  # Verify inverse (should give identity matrix)
+  cat("\nVerification M1 %*% inverse(M1):\n")
+  identity_check <- M1 %*% M1_inverse
+  print(round(identity_check, 10))
+} else {
+  cat("M1 is not invertible (determinant = 0)\n")
+}
+
+# Eigenvalues and eigenvectors
+cat("\nEigenvalues and eigenvectors of M1:\n")
+eigen_result <- eigen(M1)
+cat("Eigenvalues:", eigen_result$values, "\n")
+cat("Eigenvectors:\n")
+print(eigen_result$vectors)
+
+# Rectangular matrix operations
+R1 <- matrix(c(1, 2, 3, 4, 5, 6), nrow = 2, ncol = 3)
+R2 <- matrix(c(7, 8, 9, 10, 11, 12), nrow = 3, ncol = 2)
+
+cat("\nRectangular matrix R1 (2x3):\n")
+print(R1)
+cat("\nRectangular matrix R2 (3x2):\n")
+print(R2)
+
+cat("\nMatrix multiplication R1 %*% R2 (2x2 result):\n")
+rect_mult <- R1 %*% R2
+print(rect_mult)
+
+cat("\nMatrix multiplication R2 %*% R1 (3x3 result):\n")
+rect_mult2 <- R2 %*% R1
+print(rect_mult2)
+```
+
+### 🔄 Matrix Manipulation
+
+```{r matrix_manipulation}
+cat("=== Matrix Manipulation ===\n")
+
+# Base matrix for manipulation
+base_mat <- matrix(1:12, nrow = 3, ncol = 4, byrow = TRUE)
+cat("Base matrix (3x4):\n")
+print(base_mat)
+
+# Adding rows
+new_row <- c(13, 14, 15, 16)
+expanded_mat <- rbind(base_mat, new_row)
+cat("\nMatrix after adding a row:\n")
+print(expanded_mat)
+
+# Adding columns
+new_col <- c(5, 10, 15, 20)
+expanded_mat2 <- cbind(expanded_mat, new_col)
+cat("\nMatrix after adding a column:\n")
+print(expanded_mat2)
+
+# Removing rows
+reduced_mat <- expanded_mat2[-2, ]  # Remove row 2
+cat("\nMatrix after removing row 2:\n")
+print(reduced_mat)
+
+# Removing columns
+reduced_mat2 <- reduced_mat[, -c(1, 3)]  # Remove columns 1 and 3
+cat("\nMatrix after removing columns 1 and 3:\n")
+print(reduced_mat2)
+
+# Matrix reshaping
+cat("\nMatrix reshaping:\n")
+original <- matrix(1:12, nrow = 3, ncol = 4)
+cat("Original matrix (3x4):\n")
+print(original)
+
+# Reshape to different dimensions
+reshaped <- matrix(original, nrow = 2, ncol = 6)
+cat("Reshaped to 2x6:\n")
+print(reshaped)
+
+reshaped2 <- matrix(original, nrow = 6, ncol = 2)
+cat("Reshaped to 6x2:\n")
+print(reshaped2)
+
+# Array to vector conversion
+as_vector <- as.vector(original)
+cat("As vector:", as_vector, "\n")
+
+# Vector to different matrix shape
+new_shape <- matrix(as_vector, nrow = 4, ncol = 3, byrow = TRUE)
+cat("Reshaped vector to 4x3 (by row):\n")
+print(new_shape)
+```
+
+## Applied Matrix Operations
+
+### 📊 Data Analysis with Matrices
+
+```{r data_analysis_matrices}
+cat("=== Data Analysis with Matrices ===\n")
+
+# Student grades matrix
+grades <- matrix(c(
+  85, 92, 78, 88, 91,  # Alice
+  76, 84, 89, 82, 87,  # Bob  
+  94, 89, 95, 91, 93,  # Charlie
+  81, 76, 83, 79, 85,  # Diana
+  88, 91, 86, 90, 89   # Eve
+), nrow = 5, ncol = 5, byrow = TRUE)
+
+rownames(grades) <- c("Alice", "Bob", "Charlie", "Diana", "Eve")
+colnames(grades) <- c("Math", "Science", "English", "History", "Art")
+
+cat("Student grades matrix:\n")
+print(grades)
+
+# Statistical analysis
+cat("\nStatistical Analysis:\n")
+
+# Student performance
+student_averages <- rowMeans(grades)
+cat("Student averages:\n")
+for (i in 1:length(student_averages)) {
+  cat(sprintf("%-8s: %.1f\n", names(student_averages)[i], student_averages[i]))
+}
+
+# Subject difficulty
+subject_averages <- colMeans(grades)
+cat("\nSubject averages:\n")
+for (i in 1:length(subject_averages)) {
+  cat(sprintf("%-8s: %.1f\n", names(subject_averages)[i], subject_averages[i]))
+}
+
+# Best and worst performers
+best_student <- names(student_averages)[which.max(student_averages)]
+worst_student <- names(student_averages)[which.min(student_averages)]
+cat("\nBest performing student:", best_student, "(", round(max(student_averages), 1), ")\n")
+cat("Needs improvement:", worst_student, "(", round(min(student_averages), 1), ")\n")
+
+# Easiest and hardest subjects
+easiest_subject <- names(subject_averages)[which.max(subject_averages)]
+hardest_subject <- names(subject_averages)[which.min(subject_averages)]
+cat("\nEasiest subject:", easiest_subject, "(", round(max(subject_averages), 1), ")\n")
+cat("Hardest subject:", hardest_subject, "(", round(min(subject_averages), 1), ")\n")
+
+# Grade distribution
+cat("\nGrade distribution:\n")
+grade_counts <- table(cut(grades, breaks = c(0, 60, 70, 80, 90, 100), 
+                         labels = c("F", "D", "C", "B", "A")))
+print(grade_counts)
+
+# Correlation matrix
+cat("\nSubject correlation matrix:\n")
+subject_correlations <- cor(grades)
+print(round(subject_correlations, 2))
+
+# Find students excelling in multiple subjects
+cat("\nStudents with grades >= 90:\n")
+high_achievers <- which(grades >= 90, arr.ind = TRUE)
+for (i in 1:nrow(high_achievers)) {
+  student <- rownames(grades)[high_achievers[i, 1]]
+  subject <- colnames(grades)[high_achievers[i, 2]]
+  grade <- grades[high_achievers[i, 1], high_achievers[i, 2]]
+  cat(student, "scored", grade, "in", subject, "\n")
+}
+```
+
+### 💼 Business Analytics Example
+
+```{r business_analytics}
+cat("=== Business Analytics with Matrices ===\n")
+
+# Quarterly sales data by region
+sales_matrix <- matrix(c(
+  120, 135, 142, 128,  # North region
+  156, 148, 134, 162,  # South region
+  139, 145, 158, 172,  # East region
+  118, 126, 133, 140   # West region
+), nrow = 4, ncol = 4, byrow = TRUE)
+
+rownames(sales_matrix) <- c("North", "South", "East", "West")
+colnames(sales_matrix) <- c("Q1", "Q2", "Q3", "Q4")
+
+cat("Quarterly sales by region (in thousands):\n")
+print(sales_matrix)
+
+# Regional analysis
+regional_totals <- rowSums(sales_matrix)
+regional_averages <- rowMeans(sales_matrix)
+
+cat("\nRegional Performance:\n")
+for (i in 1:length(regional_totals)) {
+  region <- names(regional_totals)[i]
+  total <- regional_totals[i]
+  average <- regional_averages[i]
+  cat(sprintf("%-5s: Total = $%dk, Average = $%.1fk\n", region, total, average))
+}
+
+# Quarterly analysis
+quarterly_totals <- colSums(sales_matrix)
+quarterly_averages <- colMeans(sales_matrix)
+
+cat("\nQuarterly Performance:\n")
+for (i in 1:length(quarterly_totals)) {
+  quarter <- names(quarterly_totals)[i]
+  total <- quarterly_totals[i]
+  average <- quarterly_averages[i]
+  cat(sprintf("%-2s: Total = $%dk, Average = $%.1fk\n", quarter, total, average))
+}
+
+# Growth analysis
+cat("\nQuarter-over-quarter growth by region:\n")
+for (i in 1:nrow(sales_matrix)) {
+  region <- rownames(sales_matrix)[i]
+  cat(region, "region:\n")
+  
+  for (j in 2:ncol(sales_matrix)) {
+    current_q <- colnames(sales_matrix)[j]
+    previous_q <- colnames(sales_matrix)[j-1]
+    
+    current_sales <- sales_matrix[i, j]
+    previous_sales <- sales_matrix[i, j-1]
+    
+    growth_rate <- ((current_sales - previous_sales) / previous_sales) * 100
+    direction <- ifelse(growth_rate > 0, "📈", ifelse(growth_rate < 0, "📉", "➡️"))
+    
+    cat(sprintf("  %s to %s: %+.1f%% %s\n", previous_q, current_q, growth_rate, direction))
+  }
+  cat("\n")
+}
+
+# Market share analysis
+total_market <- sum(sales_matrix)
+regional_share <- (regional_totals / total_market) * 100
+
+cat("Regional market share:\n")
+for (i in 1:length(regional_share)) {
+  region <- names(regional_share)[i]
+  share <- regional_share[i]
+  cat(sprintf("%-5s: %.1f%%\n", region, share))
+}
+
+# Performance matrix (normalized)
+cat("\nPerformance matrix (scaled 0-100):\n")
+min_sales <- min(sales_matrix)
+max_sales <- max(sales_matrix)
+normalized_sales <- ((sales_matrix - min_sales) / (max_sales - min_sales)) * 100
+
+print(round(normalized_sales, 1))
+```
+
+### 🧮 Mathematical Applications
+
+```{r mathematical_applications}
+cat("=== Mathematical Applications ===\n")
+
+# Linear system solving: Ax = b
+cat("Solving linear system of equations:\n")
+cat("2x + 3y = 7\n")
+cat("4x - y = 1\n")
+
+# Coefficient matrix A
+A <- matrix(c(2, 3, 4, -1), nrow = 2, ncol = 2, byrow = TRUE)
+cat("\nCoefficient matrix A:\n")
+print(A)
+
+# Constants vector b
+b <- c(7, 1)
+cat("Constants vector b:", b, "\n")
+
+# Solve the system
+solution <- solve(A, b)
+cat("Solution: x =", solution[1], ", y =", solution[2], "\n")
+
+# Verify the solution
+verification1 <- 2*solution[1] + 3*solution[2]
+verification2 <- 4*solution[1] - solution[2]
+cat("Verification: 2x + 3y =", verification1, "(should be 7)\n")
+cat("Verification: 4x - y =", verification2, "(should be 1)\n")
+
+# Distance matrix calculation
+cat("\nDistance matrix calculation:\n")
+points <- matrix(c(
+  0, 0,    # Point A
+  3, 4,    # Point B  
+  1, 2,    # Point C
+  5, 1     # Point D
+), nrow = 4, ncol = 2, byrow = TRUE)
+
+rownames(points) <- c("A", "B", "C", "D")
+colnames(points) <- c("X", "Y")
+
+cat("Points coordinates:\n")
+print(points)
+
+# Calculate distance matrix
+n_points <- nrow(points)
+distance_matrix <- matrix(0, nrow = n_points, ncol = n_points)
+rownames(distance_matrix) <- rownames(points)
+colnames(distance_matrix) <- rownames(points)
+
+for (i in 1:n_points) {
+  for (j in 1:n_points) {
+    if (i != j) {
+      dx <- points[i, 1] - points[j, 1]
+      dy <- points[i, 2] - points[j, 2]
+      distance_matrix[i, j] <- sqrt(dx^2 + dy^2)
+    }
+  }
+}
+
+cat("\nDistance matrix:\n")
+print(round(distance_matrix, 2))
+
+# Covariance matrix example
+cat("\nCovariance matrix example:\n")
+set.seed(42)
+data_matrix <- matrix(rnorm(30), nrow = 10, ncol = 3)
+colnames(data_matrix) <- c("Variable1", "Variable2", "Variable3")
+
+cat("Sample data matrix (first 5 rows):\n")
+print(round(data_matrix[1:5, ], 2))
+
+# Calculate covariance matrix
+cov_matrix <- cov(data_matrix)
+cat("\nCovariance matrix:\n")
+print(round(cov_matrix, 3))
+
+# Calculate correlation matrix
+cor_matrix <- cor(data_matrix)
+cat("\nCorrelation matrix:\n")
+print(round(cor_matrix, 3))
+```
+
+## Best Practices and Summary
+
+### ✅ Matrix Best Practices
+
+```{r matrix_best_practices}
+cat("=== Matrix Best Practices ===\n\n")
+
+best_practices <- data.frame(
+  Category = c("Creation", "Indexing", "Operations", "Memory", "Naming"),
+  Practice = c(
+    "Use appropriate creation method for your data",
+    "Use meaningful row and column names",
+    "Check dimensions before matrix operations",
+    "Pre-allocate matrices for large computations",
+    "Use descriptive variable names for matrices"
+  ),
+  Example = c(
+    "matrix() for regular, diag() for diagonal",
+    "rownames(), colnames() for identification",
+    "dim(A) == dim(B) before A + B",
+    "result <- matrix(0, nrow=n, ncol=m)",
+    "grade_matrix not gm"
+  ),
+  stringsAsFactors = FALSE
+)
+
+print(best_practices)
+
+cat("\n=== Common Matrix Mistakes ===\n")
+mistakes <- c(
+  "Confusing element-wise (*) and matrix (%*%) multiplication",
+  "Not checking matrix dimensions before operations",
+  "Using matrices when data frames would be better",
+  "Forgetting that matrices are homogeneous (same data type)",
+  "Not handling non-invertible matrices in solve()"
+)
+
+for(i in 1:length(mistakes)) {
+  cat("❌", mistakes[i], "\n")
+}
+
+# Matrix vs Data Frame comparison
+cat("\n=== Matrix vs Data Frame ===\n")
+comparison <- data.frame(
+  Aspect = c("Data Types", "Performance", "Column Names", "Statistical Ops", "Indexing"),
+  Matrix = c("Homogeneous", "Fast for math", "Optional", "Built for math", "[row, col]"),
+  Data_Frame = c("Heterogeneous", "Slower", "Required", "Good", "$column, [,]"),
+  Use_When = c("Same type data", "Math operations", "Simple labels", "Linear algebra", "Numeric only"),
+  stringsAsFactors = FALSE
+)
+
+print(comparison)
+```
+
+### 🎯 Key Takeaways
+
+```{r key_takeaways}
+cat("=== Key Takeaways ===\n\n")
+
+takeaways <- c(
+  "Matrices store homogeneous data in 2D structure",
+  "Create with matrix(), rbind(), cbind(), or diag()",
+  "Access elements with [row, col] notation",
+  "Use %*% for matrix multiplication, * for element-wise",
+  "Add names with rownames() and colnames()",
+  "Matrices are efficient for mathematical computations",
+  "Check dimensions before matrix operations",
+  "Use solve() for matrix inverse and linear systems"
+)
+
+for(i in 1:length(takeaways)) {
+  cat("✅", takeaways[i], "\n")
+}
+
+# Essential matrix functions reference
+cat("\n=== Essential Matrix Functions ===\n")
+matrix_functions <- data.frame(
+  Function = c("matrix()", "dim()", "t()", "%*%", "solve()", "det()", "eigen()", "diag()"),
+  Purpose = c("Create matrix", "Get dimensions", "Transpose", "Matrix multiply", "Inverse/solve", "Determinant", "Eigenvalues", "Diagonal matrix"),
+  Example = c("matrix(1:6, 2, 3)", "dim(m)", "t(m)", "A %*% B", "solve(A)", "det(A)", "eigen(A)", "diag(3)"),
+  Result = c("2x3 matrix", "c(2, 3)", "Transposed", "Matrix product", "Inverse matrix", "Scalar", "List", "3x3 identity"),
+  stringsAsFactors = FALSE
+)
+
+print(matrix_functions)
+
+cat("\n🎯 **Master matrices for efficient numerical computations and linear algebra!**\n")
+```
+
+---
+
+## Navigation
+
+- **Previous**: [R Data Frames](./R_Data_Frames.Rmd) - Working with data frames
+- **Next**: [R Arrays](./R_Arrays.Rmd) - Multi-dimensional arrays
+- **Home**: [Tutorial Home](../R_Home.Rmd) - Return to main menu
+
+---
+
+*This tutorial is part of the comprehensive R Programming Tutorial series. Practice with matrices to become proficient in numerical computing and linear algebra operations!* 🚀
